@@ -747,7 +747,6 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
             { item: "flare", weight: 0.01 },
             { item: "mosin_nagant", weight: 0.01 },
             { item: "vector", weight: 0.008 },
-            { item: "as_val", weight: 0.008 },
             { item: "deagle", weight: 0.008 },
             { item: "model_89", weight: 0.005 },
             { item: "vks", weight: 0.005 },
@@ -829,7 +828,6 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
             { item: "shak12", weight: 0.95 },
             { item: "tango_51", weight: 0.9 },
             { item: "stoner_63", weight: 0.9 },
-            { item: "as_val", weight: 0.9 },
             { item: "model_89", weight: 0.6 },
             { item: "vks", weight: 0.6 },
             { item: "flare", weight: 0.1 }
@@ -841,6 +839,7 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
             { item: "pp19", weight: 1 },
             { item: "negev", weight: 1 },
             { item: "mg5", weight: 1 },
+            { item: "as_val", weight: 0.75 },
             { item: "mk18", weight: 0.5 },
             { item: "l115a1", weight: 0.5 },
             { item: "dual_rsh12", weight: 0.5 },
