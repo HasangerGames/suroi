@@ -1056,7 +1056,7 @@ export const Obstacles = new ObjectDefinitions<ObstacleDefinition>(([
         spawnHitbox: new CircleHitbox(8.5),
         rotationMode: RotationMode.Full,
         variations: 2,
-        winterVariations: 2,
+        winterVariations: 1,
         leavesVariations: 2,
         frames: {
             base: "birch_tree_trunk",
@@ -7792,7 +7792,7 @@ export const Obstacles = new ObjectDefinitions<ObstacleDefinition>(([
 
                     // SCREW TREES (seriously why.)
                     ...(isTree && def.frames?.leaves ? {
-                        base: idString,
+                        base: `${idString}_trunk`,
                         leaves: undefined
                     } : {}) // dont know what to do atp
                 },

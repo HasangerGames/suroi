@@ -10,9 +10,11 @@ public/img/game/buildings/barn
 public/img/game/buildings/bombed_armory
 public/img/game/buildings/breached_dam
 public/img/game/buildings/green_house
+public/img/game/buildings/green_house_normal
 public/img/game/buildings/hay_shed
 public/img/game/buildings/hay_shed_fall
 public/img/game/buildings/lighthouse
+public/img/game/buildings/lighthouse_normal
 public/img/game/buildings/lodge
 public/img/game/buildings/outhouse
 public/img/game/buildings/plumpkin_bunker
@@ -23,6 +25,7 @@ public/img/game/buildings/tent
 public/img/game/buildings/tugboat_red
 public/img/game/buildings/tugboat_white
 public/img/game/buildings/warehouse
+public/img/game/buildings/warehouse_normal
 
 public/img/game/loot/loot_background_perk.svg
 
@@ -127,6 +130,7 @@ public/img/game/obstacles/pallet
 public/img/game/obstacles/pan_stove
 public/img/game/obstacles/pebble
 public/img/game/obstacles/pine_tree
+public/img/game/obstacles/pine_tree_normal
 public/img/game/obstacles/pipe
 public/img/game/obstacles/plumpkin
 public/img/game/obstacles/pole

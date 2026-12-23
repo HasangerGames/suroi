@@ -17,6 +17,7 @@ public/img/game/buildings/hunting_stand
 public/img/game/buildings/moose_bunker
 public/img/game/buildings/outhouse
 public/img/game/buildings/porta_potty
+public/img/game/buildings/porta_potty_normal
 public/img/game/buildings/sawmill
 public/img/game/buildings/shooting_range
 public/img/game/buildings/small_bridge_hunted

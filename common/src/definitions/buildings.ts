@@ -465,27 +465,6 @@ const container = (
                 {
                     key: "snow_decal_container_closed_2",
                     position: Vec(4.4, -6.5)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, -7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-1.9, -13.525),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.1, 1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.65, -7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
                 }
             ],
             [
@@ -495,37 +474,9 @@ const container = (
                     rotation: Math.PI
                 },
                 {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, -7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-1.9, -13.525),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.1, 1)
-                },
-                {
                     key: "snow_decal_container_open1_2",
                     position: Vec(1.8, 10),
                     rotation: Math.PI / 2
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.6, 7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(1.8, 13.525),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.1, 1)
                 }
             ]
         ]),
@@ -539,27 +490,6 @@ const container = (
                 {
                     key: "snow_decal_container_closed_2",
                     position: Vec(4.4, -6.5)
-                },
-                {
-                    key: "container_snow_cover_patch_tinted_d",
-                    position: Vec(6.7, 7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
-                },
-                {
-                    key: "container_snow_cover_patch_tinted_d",
-                    position: Vec(1.9, 13.525),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.1, 1)
-                },
-                {
-                    key: "container_snow_cover_patch_tinted_d",
-                    position: Vec(6.6, -7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
                 }
             ],
             [
@@ -570,30 +500,9 @@ const container = (
                     scale: Vec(-1, 1)
                 },
                 {
-                    key: "container_snow_cover_patch_tinted_d",
-                    position: Vec(6.65, -7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
-                },
-                {
                     key: "snow_decal_container_open1_2",
                     position: Vec(1.8, 10),
                     rotation: Math.PI / 2
-                },
-                {
-                    key: "container_snow_cover_patch_tinted_d",
-                    position: Vec(6.6, 7),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.5, 1)
-                },
-                {
-                    key: "container_snow_cover_patch_tinted_d", // d stands for darker
-                    position: Vec(1.8, 13.525),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.1, 1)
                 }
             ]
         ]),
@@ -607,48 +516,6 @@ const container = (
                 {
                     key: "snow_decal_container_open1_2",
                     position: Vec(3.25, -8.5)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.7, -8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(1, -13.6),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.7, 8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(5.9, 13.65),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.25, 1.4)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(4.5, 13),
-                    tint: tint,
-                    rotation: 45,
-                    scale: Vec(0.2125, 1.1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(0, 12.4),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.95, 1.4)
                 }
             ],
             [
@@ -661,48 +528,6 @@ const container = (
                     key: "snow_decal_container_open1_2",
                     position: Vec(-2, -10),
                     rotation: -Math.PI / 2
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, -8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-1, -13.6),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.7, 8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(5.9, 13.65),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.25, 1.4)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(4.5, 13),
-                    tint: tint,
-                    rotation: 45,
-                    scale: Vec(0.2125, 1.1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(0, 12.4),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.95, 1.4)
                 }
             ]
         ]),
@@ -715,20 +540,6 @@ const container = (
                 key: "snow_decal_container_open2_1",
                 position: Vec(-5, 2.5),
                 rotation: Math.PI
-            },
-            {
-                key: "container_snow_cover_patch",
-                position: Vec(-6.7, 4.5),
-                tint: tint,
-                rotation: Math.PI / 2,
-                scale: Vec(1.5, 1)
-            },
-            {
-                key: "container_snow_cover_patch",
-                position: Vec(6.65, -7),
-                tint: tint,
-                rotation: Math.PI / 2,
-                scale: Vec(1.5, 1)
             }
         ],
         damaged_reversed: pickRandomInArray([
@@ -741,48 +552,6 @@ const container = (
                 {
                     key: "snow_decal_container_open1_2",
                     position: Vec(3.25, -8.5)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.7, -8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(1, -13.6),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.7, 8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(5.9, 13.65),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.25, 1.4)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(4.5, 13),
-                    tint: tint,
-                    rotation: 45,
-                    scale: Vec(0.2125, 1.1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(0, 12.4),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.95, 1.4)
                 }
             ],
             [ // S2-A <//>
@@ -795,48 +564,6 @@ const container = (
                     key: "snow_decal_container_open1_2",
                     position: Vec(-2, -10),
                     rotation: -Math.PI / 2
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, -9.9),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(0.8, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-1, -13.6),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(6.7, 8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(5.9, 13.65),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.25, 1.4)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(4.5, 13),
-                    tint: tint,
-                    rotation: 45,
-                    scale: Vec(0.2125, 1.1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(0, 12.4),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.95, 1.4)
                 }
             ]
         ]),
@@ -852,48 +579,6 @@ const container = (
                     key: "snow_decal_container_open1_2",
                     position: Vec(-3.25, -8.5),
                     scale: Vec(-1, 1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, -8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-1, -13.6),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, 8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-5.9, 13.65),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.25, 1.4)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-4.5, 13),
-                    tint: tint,
-                    rotation: -45,
-                    scale: Vec(0.2127, 1.11)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(0, 12.4),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.95, 1.4)
                 }
             ],
             [ // S1-CB <//>
@@ -907,52 +592,10 @@ const container = (
                     key: "snow_decal_container_open1_2",
                     position: Vec(-2, -10),
                     rotation: -Math.PI / 2
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, -9.9),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(0.8, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-1, -13.6),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-6.7, 8),
-                    tint: tint,
-                    rotation: Math.PI / 2,
-                    scale: Vec(1.25, 1.25)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(-5.9, 13.65),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.25, 1.4)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(4.5, 13),
-                    tint: tint,
-                    rotation: 45,
-                    scale: Vec(0.2125, 1.1)
-                },
-                {
-                    key: "container_snow_cover_patch",
-                    position: Vec(0, 12.4),
-                    tint: tint,
-                    rotation: Math.PI,
-                    scale: Vec(0.95, 1.4)
                 }
             ]
         ])
-    };
+    } as const;
 
     const hitboxes: Record<ContainerVariation, Hitbox> = {
         closed: RectangleHitbox.fromRect(14, 28),
@@ -1067,7 +710,12 @@ const container = (
                 // Also, we need to figure out how to make the containers inside the hyperion non-snow variations. Probably gonna need to use
                 // a similar way to obstacle [outdoors] method with the _winter part.
                 // gas can container has the same snow decals as the closed damaged variant
-            // ..._snowDecalDefinitions[variant === "gas_can" ? "closed_damaged" : variant] // TEMP. Remove when winter ends. FIX ME IM A MESS
+          ..._snowDecalDefinitions[(console.log(variant), {
+            gas_can: "closed_damaged",
+            damaged1: "damaged",
+            damaged2: "damaged",
+            nsd: "open1"
+            } as Record<ContainerVariation, keyof typeof _snowDecalDefinitions>)[variant] ?? variant] // TEMP. Remove when winter ends. FIX ME IM A MESS
             // TODO Detect mode somehow
             // ...(GameConstants.modeName === "winter" ? snowDecalDefinitions[open] : [])
         ],
@@ -1263,7 +911,7 @@ const truckContainer = (
                 tint
             },
             // winter mode: snow decals because tinted ceiling
-            // ...snowDecalDefinitions[model]
+            ..._snowDecalDefinitions[model]
 
         ],
         ceilingHitbox: new GroupHitbox(
