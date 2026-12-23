@@ -14,20 +14,20 @@
   "license": "GPL-3.0",
   "devDependencies": {
     "@jest/globals": "^29.7.0",
-    "@swc/core": "^1.15.43",
-    "@swc/helpers": "^0.5.23",
-    "@types/node": "^22.20.1",
+    "@swc/core": "^1.16.32",
+    "@swc/helpers": "^0.5.24",
+    "@types/node": "^22.20.8",
     "@types/svg-parser": "^2.0.6",
-    "@types/ws": "^8.18.1",
+    "@types/ws": "^8.18.2",
     "nodemon": "^3.1.14",
-    "ts-jest": "^29.4.11",
-    "tsc-alias": "^1.9.0",
+    "ts-jest": "^29.4.15",
+    "tsc-alias": "^1.9.12",
     "tsconfig-paths": "^4.2.0",
     "typescript": "^5.9.3"
   },
   "dependencies": {
-    "svg-parser": "^2.0.4",
+    "svg-parser": "^2.1.0",
     "ts-node": "^10.9.2",
-    "ws": "^8.21.0"
+    "ws": "^8.23.4"
   }
 }
