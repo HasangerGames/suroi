@@ -1296,14 +1296,7 @@ This file is a report of all errors and missing keys in the translation files of
 
 ## 🇫🇷 Français (87% Complete) - fr.hjson
 
-### Invalid Keys
-
-- Key `msg_cannot_use_radio` is not a valid key
-- Key `msg_radio_overused` is not a valid key
-- Key `radio` is not a valid key
-- Key `flues` is not a valid key
-- Key `mp40` is not a valid key
-- Key `m16a4` is not a valid key
+### (No Invalid Keys)
 
 ### Undefined Keys
 
