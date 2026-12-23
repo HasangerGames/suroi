@@ -211,6 +211,12 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
+## 🇸🇦 العربية (100% Complete) - ar.hjson
+
+### (No Invalid Keys)
+
+### (No Undefined Keys)
+
 ## 🇧🇷 Português (Brasil) (86% Complete) - br.hjson
 
 ### Invalid Keys

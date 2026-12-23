@@ -791,7 +791,11 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
         if (!primaryItem) return;
         const primaryDefinition = primaryItem.definition;
 
-        primaryItem.ammo = primaryDefinition.capacity;
+        if (this.hasPerk("extended_mags") && primaryDefinition.extendedCapacity !== undefined) {
+            primaryItem.ammo = primaryDefinition.extendedCapacity;
+        } else {
+            primaryItem.ammo = primaryDefinition.capacity;
+        }
 
         if (!Ammos.fromString(primaryDefinition.ammoType).ephemeral) {
             this.inventory.items.setItem(
@@ -1280,7 +1284,8 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
         );
 
         // Find and resolve collisions
-        this.nearObjects = this.game.grid.intersectsHitbox(this._hitbox, this.layer);
+        // Reuse this.nearObjects (already consumed earlier this tick) to avoid allocating a new set every tick
+        this.game.grid.intersectsHitbox(this._hitbox, this.layer, this.nearObjects);
 
         for (let step = 0; step < 10; step++) {
             let collided = false;
