@@ -323,6 +323,7 @@ if (!Cluster.isPrimary) {
             }
         },
         websocket: {
+
             open(socket: Bun.ServerWebSocket<PlayerSocketData>) {
                 const data = socket.data;
                 data.player = game.addPlayer(socket);
@@ -332,9 +333,9 @@ if (!Cluster.isPrimary) {
                 // data.player.sendGameOverPacket(false); // uncomment to test game over screen
             },
 
-            message(socket: Bun.ServerWebSocket<PlayerSocketData>, message: Buffer) {
+            message(socket: Bun.ServerWebSocket<PlayerSocketData>, message: string | Buffer<ArrayBufferLike>) {
                 try {
-                    game.onMessage(socket.data.player, message.buffer as ArrayBuffer);
+                    game.onMessage(socket.data.player, (message as Buffer<ArrayBuffer>).buffer);
                 } catch (e) {
                     console.warn("Error parsing message:", e);
                 }

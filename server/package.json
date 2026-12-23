@@ -1,5 +1,6 @@
 {
   "name": "@suroi/server",
+  "type": "module",
   "description": "",
   "private": true,
   "main": "src/server.ts",
@@ -13,7 +14,7 @@
     "@types/bun": "^1.5.0",
     "@types/node": "^24.19.5",
     "json-schema-to-typescript": "^15.0.4",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "croner": "^9.1.0"

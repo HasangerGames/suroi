@@ -6,7 +6,7 @@
   "private": true,
   "scripts": {
     "build:client": "bunx --bun vite build",
-    "dev": "vite"
+    "dev": "bunx --bun vite"
   },
   "license": "GPL-3.0",
   "devDependencies": {
@@ -27,7 +27,7 @@
     "sass": "^1.109.0",
     "svelte": "^5.63.0",
     "svgo": "^3.3.5",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^6.4.6",
     "vite-plugin-minify": "^2.1.0"
   },

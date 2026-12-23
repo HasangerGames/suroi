@@ -1,15 +1,17 @@
 {
   "compilerOptions": {
     "target": "esnext",
-    "module": "esnext",
-    "moduleResolution": "node",
+    "module": "preserve",
+    "moduleResolution": "bundler",
     "outDir": "./dist",
+    "rootDir": "..",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "resolveJsonModule": true,
     "sourceMap": true,
     "strictNullChecks": true,
     "skipLibCheck": true,
+    "types": ["node", "bun"],
     "strict": true,
     "paths": {
       "@common/*": ["../common/src/*"]

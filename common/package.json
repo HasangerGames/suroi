@@ -1,5 +1,6 @@
 {
   "name": "@suroi/common",
+  "type": "module",
   "description": "",
   "private": true,
   "scripts": {},
@@ -7,6 +8,6 @@
   "license": "GPL-3.0",
   "devDependencies": {
     "@types/node": "^22.20.8",
-    "typescript": "^5.9.3"
+    "typescript": "^7.1.2"
   }
 }
