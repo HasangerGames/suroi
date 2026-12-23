@@ -2892,7 +2892,10 @@ export const Buildings = new ObjectDefinitions<BuildingDefinition>([
                 idString: "porta_potty",
                 position: Vec(59.75, -27.6)
             }
-        ]
+      ],
+      lootSpawners: IS_CLIENT ? undefined : [
+        { table: "refinery_office_floor", position: Vec(-21, 28) }
+      ]
     },
     {
         idString: "red_house",

@@ -41,6 +41,7 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
             ]
         ],
         river_chest: [
+            [{ item: "lily_lurker", weight: 1 }],
             [{ table: "river_chest_guns", weight: 1 }],
             [{ table: "river_chest_guns", weight: 1 }],
             [
@@ -60,7 +61,8 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
                 { table: "special_guns", weight: 1 },
                 { table: "special_equipment", weight: 0.65 },
                 { table: "special_scopes", weight: 0.3 },
-                { table: "special_healing_items", weight: 0.15 }
+                { table: "special_healing_items", weight: 0.15 },
+                { item: "aegis_jumpsuit", weight: 0.08 }
             ]
         },
         frozen_crate: [
@@ -130,7 +132,8 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
                 { table: "special_guns", weight: 1 },
                 { table: "special_equipment", weight: 0.65 },
                 { table: "special_healing_items", weight: 0.15 },
-                { table: "special_scopes", weight: 0.3 }
+                { table: "special_scopes", weight: 0.3 },
+                { item: "the_arrowhead", weight: 0.08 }
             ]
         },
         grenade_box: [
@@ -153,11 +156,17 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
         },
         lighthouse_crate: [{ item: "flare", weight: 1 }],
         tango_crate: [
-            { item: "tango_51", weight: 60 },
-            { item: "tango_51", spawnSeparately: true, count: 2, weight: 30 },
-            { item: "tango_51", spawnSeparately: true, count: 3, weight: 3.5 },
-            { item: "tango_51", spawnSeparately: true, count: 4, weight: 0.1 },
-            { item: "tango_51", spawnSeparately: true, count: 5, weight: 0.0000001 }
+            [
+                { item: "tango_51", weight: 60 },
+                { item: "tango_51", spawnSeparately: true, count: 2, weight: 30 },
+                { item: "tango_51", spawnSeparately: true, count: 3, weight: 3.5 },
+                { item: "tango_51", spawnSeparately: true, count: 4, weight: 0.1 },
+                { item: "tango_51", spawnSeparately: true, count: 5, weight: 0.0000001 }
+            ],
+            [
+                { item: "heavy_cargo", weight: 0.8 },
+                { item: NullString, weight: 0.2 }
+            ]
         ],
         lux_crate: [
             { item: "rgs", weight: 1 }
@@ -306,7 +315,8 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
         },
         trash: [
             { table: "ammo", weight: 1 },
-            { item: "cola", weight: 0.1 }
+            { item: "cola", weight: 0.1 },
+            { item: "tattered_rags", weight: 0.1 }
         ],
         fridge: {
             min: 1,
@@ -334,6 +344,7 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
         washing_machine: [
             { item: "lemon", weight: 1 },
             { item: "flamingo", weight: 1 },
+            { item: "tattered_rags", weight: 0.6 },
             { item: "verified", weight: 0.5 },
             { item: "no_kil_pls", weight: 0.5 },
             { item: "lobotomy", weight: 0.25 },
@@ -1119,6 +1130,14 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
                 { table: "silly_guns", weight: 0.1 }
             ]
         ],
+        refinery_office_floor: [
+            { item: "hazardous_materials", weight: 0.5 },
+            { item: "oil_dweller", weight: 0.5 }
+        ],
+        rare_world_skins: [
+          { item: "field_gray", weight: 1 },
+          { item: "battle_dress", weight: 0.05 }
+        ],
         snipers_only: [
             { item: "mosin_nagant", weight: 1 },
             { item: "tango_51", weight: 1 },
@@ -1458,7 +1477,8 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
             { table: "scopes", weight: 0.3 },
             { table: "throwables", weight: 0.3 },
             { item: "deer_season", weight: 0.2 },
-            { table: "melee", weight: 0.04 }
+            { table: "melee", weight: 0.04 },
+            { table: "rare_world_skins", weight: 0.04 }
         ],
         airdrop_crate: [
             [{ table: "airdrop_equipment", weight: 1 }],
@@ -2346,7 +2366,7 @@ export const LootTables: Record<ModeName, Record<string, LootTable>> = {
                 { item: "coal", weight: 1 },
                 { item: NullString, weight: 1 }
             ]
-        ],
+        ]
     },
     // birthday: {}
 };
