@@ -710,7 +710,7 @@ const container = (
                 // Also, we need to figure out how to make the containers inside the hyperion non-snow variations. Probably gonna need to use
                 // a similar way to obstacle [outdoors] method with the _winter part.
                 // gas can container has the same snow decals as the closed damaged variant
-          ..._snowDecalDefinitions[(console.log(variant), {
+          ..._snowDecalDefinitions[({
             gas_can: "closed_damaged",
             damaged1: "damaged",
             damaged2: "damaged",
