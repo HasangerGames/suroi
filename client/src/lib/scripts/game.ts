@@ -742,7 +742,7 @@ export const Game = new (class Game {
                 };
             } catch (e) {
                 console.error(e);
-                serverError(m.error_creating_game());
+                serverError(LegacyBridge.translate("error_creating_game"));
                 return;
             }
         } else if (MenuUi.selectedGameId !== undefined) {
@@ -752,7 +752,7 @@ export const Game = new (class Game {
         MenuUi.selectedGameId = undefined;
 
         if (!gameInfo) {
-            serverError(m.error_finding_game());
+            serverError(LegacyBridge.translate("error_finding_game"));
             return;
         }
 
@@ -1663,14 +1663,14 @@ export const Game = new (class Game {
                             case object?.isLoot: {
                                 const definition = object.definition;
                                 const itemName = definition.defType === DefinitionType.Gun && definition.isDual
-                                    ? m.dual_template({ gun: LegacyBridge.translate(definition.singleVariant as TranslationKeys) })
+                                    ? LegacyBridge.translate("dual_template", { gun: LegacyBridge.translate(definition.singleVariant as TranslationKeys) })
                                     : LegacyBridge.translate(("translationString" in definition && "lootAndKillfeedTranslationString" in definition ? definition.translationString : definition.idString) as TranslationKeys);
 
                                 text = `${itemName}${object.count > 1 ? ` (${object.count})` : ""}`;
                                 break;
                             }
                             case object?.isPlayer: {
-                                text = m.action_revive({ player: UIManager.getRawPlayerName(object.id) });
+                                text = LegacyBridge.translate("action_revive", { player: UIManager.getRawPlayerName(object.id) });
                                 break;
                             }
                             case isAction: {

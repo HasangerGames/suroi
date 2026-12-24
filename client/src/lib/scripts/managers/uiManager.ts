@@ -1634,31 +1634,31 @@ class UIManagerClass {
                 const suicide = attackerId === undefined;
                 let event: string | undefined;
                 if (activeId === victimId) {
+                    let player: string;
                     if (!suicide) {
+                        player = attackerText;
                         if (downed) {
                             if (killed) event = "km_finished_off_you";
                             else event = "km_knocked_you";
                         } else {
                             event = "km_killed_you";
                         }
-                        modalMessage = LegacyBridge.translate("kf_message", {
-                            player: attackerText,
-                            event: LegacyBridge.translate(event as TranslationKeys),
-                            victim: "",
-                            with: weapon && LegacyBridge.translate("with"),
-                            weapon
-                        });
                     } else {
-                        modalMessage = LegacyBridge.translate("kf_message", {
-                            player: LegacyBridge.translate("you"),
-                            event: downed
-                                ? LegacyBridge.translate(killed ? "km_suicide_finished_off" : "km_suicide_down")
-                                : LegacyBridge.translate("kf_suicide_kill", { player: "" }),
-                            victim: "",
-                            with: weapon && LegacyBridge.translate("with"),
-                            weapon
-                        });
+                        player = LegacyBridge.translate("you");
+                        if (downed) {
+                            if (killed) event = "km_suicide_finished_off";
+                            else event = "km_suicide_down";
+                        } else {
+                            event = "kf_suicide_kill";
+                        }
                     }
+                    modalMessage = LegacyBridge.translate("kf_message", {
+                        player,
+                        event: LegacyBridge.translate(event as TranslationKeys),
+                        victim: "",
+                        with: weapon && LegacyBridge.translate("with"),
+                        weapon
+                    });
                 } else if (activeId === attackerId || activeId === creditedId || victimOnThisTeam) {
                     if (!suicide) {
                         if (downed) {

@@ -5,7 +5,7 @@ import type { TranslationManifest } from "../../../../vite/plugins/translations-
 import type { TranslationKeys } from "./typings";
 
 export type TranslationMap = Partial<Record<TranslationKeys, string>> & TranslationManifest;
-export type TranslationFunction = (key: TranslationKeys | undefined, inputs?: Record<string, string>) => string | undefined;
+export type TranslationFunction = (key: TranslationKeys | undefined, inputs?: Record<string, string>) => string;
 
 export const getTranslationContext = (data: { language: string, translations: TranslationMap, defaultTranslations: TranslationMap }): TranslationFunction => (key, inputs) => {
     if (key === undefined) return "";
