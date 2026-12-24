@@ -241,17 +241,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
-<<<<<<< HEAD
 ## 🇸🇦 العربية (94% Complete) - ar.hjson
-=======
-## 🇸🇦 العربية (100% Complete) - ar.hjson
-
-### (No Invalid Keys)
-
-### (No Undefined Keys)
-
-## 🇧🇷 Português (Brasil) (86% Complete) - br.hjson
->>>>>>> master
 
 ### Invalid Keys
 
@@ -1579,16 +1569,12 @@ This file is a report of all errors and missing keys in the translation files of
 
 ## 🇫🇷 Français (82% Complete) - fr.hjson
 
-<<<<<<< HEAD
 ### Invalid Keys
 
 - Key `play_solo` is not a valid key
 - Key `play_duo` is not a valid key
 - Key `play_squad` is not a valid key
 - Key `msg_locked_tooltip` is not a valid key
-=======
-### (No Invalid Keys)
->>>>>>> master
 
 ### Undefined Keys
 
@@ -2600,236 +2586,12 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `leave_team` is not defined
 - Key `settings_hide_qq` is not defined
 
-<<<<<<< HEAD
 ## 🇰🇷 한국어 (50% Complete) - ko.hjson
-=======
-## 🇰🇷 한국어 (54% Complete) - ko.hjson
 
 ### Invalid Keys
 
-- Key `msg_warning` is not a valid key
-- Key `msg_warning_msg` is not a valid key
-- Key `msg_temp_ban` is not a valid key
-- Key `msg_temp_ban_msg` is not a valid key
-- Key `msg_perma_ban` is not a valid key
-- Key `msg_perma_ban_msg` is not a valid key
-- Key `msg_cannot_use_radio` is not a valid key
-- Key `interact_headquarters_security_desk` is not a valid key
-- Key `kf_airdrop_kill` is not a valid key
-- Key `kf_airdrop_down` is not a valid key
-- Key `create_team_waiting` is not a valid key
-- Key `15x_scope` is not a valid key
-- Key `radio` is not a valid key
-- Key `lewis_gun` is not a valid key
-- Key `destroyer_of_worlds` is not a valid key
-- Key `flues` is not a valid key
-- Key `mp40` is not a valid key
-- Key `barrett_m95` is not a valid key
-- Key `m16a4` is not a valid key
-
-### Undefined Keys
-
-- Key `msg_error_kicked_team` is not defined
-- Key `msg_punishment_warn` is not defined
-- Key `msg_punishment_warn_reason` is not defined
-- Key `msg_punishment_temp` is not defined
-- Key `msg_punishment_temp_reason` is not defined
-- Key `msg_punishment_perma` is not defined
-- Key `msg_punishment_perma_reason` is not defined
-- Key `msg_punishment_noname_reason` is not defined
-- Key `msg_punishment_vpn` is not defined
-- Key `msg_punishment_vpn_reason` is not defined
-- Key `msg_punishment_warn_agreement` is not defined
-- Key `warning_hw_accel_1` is not defined
-- Key `warning_hw_accel_2` is not defined
-- Key `warning_hw_accel_link` is not defined
-- Key `privacy` is not defined
-- Key `contact` is not defined
-- Key `donate` is not defined
-- Key `wiki` is not defined
-- Key `bindings_fullscreen` is not defined
-- Key `recording` is not defined
-- Key `settings_ambience_volume` is not defined
-- Key `settings_explosion_shockwaves` is not defined
-- Key `settings_bullet_trail_bloom` is not defined
-- Key `settings_blood_splatter` is not defined
-- Key `settings_cooler_weapon_gas` is not defined
-- Key `settings_ambient_particles` is not defined
-- Key `settings_record_res` is not defined
-- Key `settings_alt_texture_loading` is not defined
-- Key `settings_hide_qq` is not defined
-- Key `settings_show_inout` is not defined
-- Key `settings_weapon_compare` is not defined
-- Key `settings_weapon_compare_condensed` is not defined
-- Key `settings_gyro_angle` is not defined
-- Key `settings_lock_joysticks` is not defined
-- Key `settings_switch_joysticks` is not defined
-- Key `settings_left_joystick_color` is not defined
-- Key `settings_right_joystick_color` is not defined
-- Key `settings_normal_joystick_info` is not defined
-- Key `settings_switched_joystick_info` is not defined
-- Key `settings_haptics` is not defined
-- Key `settings_shake_to_reload` is not defined
-- Key `settings_shake_count` is not defined
-- Key `settings_shake_force` is not defined
-- Key `settings_shake_delay` is not defined
-- Key `msg_your_team_eliminated` is not defined
-- Key `msg_the_team_eliminated` is not defined
-- Key `msg_cannot_use_flare` is not defined
-- Key `final_gas_waiting` is not defined
-- Key `final_gas_advancing` is not defined
-- Key `action_vaccine_syringe_use` is not defined
-- Key `interact_server` is not defined
-- Key `interact_security_desk` is not defined
-- Key `interact_monument` is not defined
-- Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
-- Key `bindings_use_consumable vaccine_syringe` is not defined
-- Key `bindings_screen_record` is not defined
-- Key `bindings_toggle pf_net_graph 0 1 2` is not defined
-- Key `kf_suicide_finished_off` is not defined
-- Key `kf_were_finally_killed` is not defined
-- Key `kf_airdrop_crate_locked_kill` is not defined
-- Key `kf_airdrop_crate_locked_down` is not defined
-- Key `kf_saw_kill` is not defined
-- Key `kf_saw_down` is not defined
-- Key `kf_impact_of` is not defined
-- Key `kf_disconnected` is not defined
-- Key `km_finally_ended_yourself` is not defined
-- Key `km_finally_killed` is not defined
-- Key `km_gas_kill_you` is not defined
-- Key `km_gas_down_you` is not defined
-- Key `km_airdrop_crate_locked_kill_you` is not defined
-- Key `km_airdrop_crate_locked_down_you` is not defined
-- Key `km_saw_kill_you` is not defined
-- Key `km_saw_down_you` is not defined
-- Key `km_knocked_you` is not defined
-- Key `km_finished_off_you` is not defined
-- Key `km_killed_you` is not defined
-- Key `km_suicide_down` is not defined
-- Key `km_suicide_finished_off` is not defined
-- Key `tt_desc` is not defined
-- Key `vaccine_syringe_desc` is not defined
-- Key `create_team_force_start` is not defined
-- Key `create_team_ready` is not defined
-- Key `create_team_not_ready` is not defined
-- Key `partners` is not defined
-- Key `username_placeholder` is not defined
-- Key `msg_contact` is not defined
-- Key `power_vest` is not defined
-- Key `power_helmet` is not defined
-- Key `power_pack` is not defined
-- Key `16x_scope` is not defined
-- Key `barrel_explosion` is not defined
-- Key `stove_explosion` is not defined
-- Key `fireplace_explosion` is not defined
-- Key `control_panel_explosion` is not defined
-- Key `super_barrel_explosion` is not defined
-- Key `small_refinery_barrel_explosion` is not defined
-- Key `large_refinery_barrel_explosion` is not defined
-- Key `silo_explosion` is not defined
-- Key `propane_tank_explosion` is not defined
-- Key `firework_launcher_explosion` is not defined
-- Key `seed_explosion` is not defined
-- Key `coal_explosion` is not defined
-- Key `frag_grenade_explosion` is not defined
-- Key `confetti_grenade_explosion` is not defined
-- Key `pumpkin_explosion` is not defined
-- Key `region_ea` is not defined
-- Key `region_oc` is not defined
-- Key `second_wind` is not defined
-- Key `second_wind_desc` is not defined
-- Key `flechettes` is not defined
-- Key `flechettes_desc` is not defined
-- Key `sabot_rounds` is not defined
-- Key `sabot_rounds_desc` is not defined
-- Key `extended_mags` is not defined
-- Key `extended_mags_desc` is not defined
-- Key `demo_expert` is not defined
-- Key `demo_expert_desc` is not defined
-- Key `advanced_athletics` is not defined
-- Key `advanced_athletics_desc` is not defined
-- Key `toploaded` is not defined
-- Key `toploaded_desc` is not defined
-- Key `infinite_ammo` is not defined
-- Key `infinite_ammo_desc` is not defined
-- Key `field_medic` is not defined
-- Key `field_medic_desc` is not defined
-- Key `berserker` is not defined
-- Key `berserker_desc` is not defined
-- Key `close_quarters_combat` is not defined
-- Key `close_quarters_combat_desc` is not defined
-- Key `low_profile` is not defined
-- Key `low_profile_desc` is not defined
-- Key `tactical_reload` is not defined
-- Key `tactical_reload_desc` is not defined
-- Key `precision_recycling` is not defined
-- Key `precision_recycling_desc` is not defined
-- Key `loot_baron` is not defined
-- Key `loot_baron_desc` is not defined
-- Key `overclocked` is not defined
-- Key `overclocked_desc` is not defined
-- Key `plumpkin_gamble` is not defined
-- Key `plumpkin_gamble_desc` is not defined
-- Key `plumpkin_shuffle` is not defined
-- Key `plumpkin_shuffle_desc` is not defined
-- Key `lycanthropy` is not defined
-- Key `lycanthropy_desc` is not defined
-- Key `bloodthirst` is not defined
-- Key `bloodthirst_desc` is not defined
-- Key `plumpkin_bomb` is not defined
-- Key `plumpkin_bomb_desc` is not defined
-- Key `shrouded` is not defined
-- Key `shrouded_desc` is not defined
-- Key `experimental_treatment` is not defined
-- Key `experimental_treatment_desc` is not defined
-- Key `engorged` is not defined
-- Key `engorged_desc` is not defined
-- Key `baby_plumpkin_pie` is not defined
-- Key `baby_plumpkin_pie_desc` is not defined
-- Key `costumed` is not defined
-- Key `costumed_desc` is not defined
-- Key `torn_pockets` is not defined
-- Key `torn_pockets_desc` is not defined
-- Key `claustrophobic` is not defined
-- Key `claustrophobic_desc` is not defined
-- Key `laced_stimulants` is not defined
-- Key `laced_stimulants_desc` is not defined
-- Key `rotten_plumpkin` is not defined
-- Key `rotten_plumpkin_desc` is not defined
-- Key `priority_target` is not defined
-- Key `priority_target_desc` is not defined
-- Key `butterfingers` is not defined
-- Key `butterfingers_desc` is not defined
-- Key `overweight` is not defined
-- Key `overweight_desc` is not defined
-- Key `eternal_magnetism` is not defined
-- Key `eternal_magnetism_desc` is not defined
-- Key `last_stand` is not defined
-- Key `last_stand_desc` is not defined
-- Key `aching_knees` is not defined
-- Key `aching_knees_desc` is not defined
-- Key `plumpkin_blessing` is not defined
-- Key `plumpkin_blessing_desc` is not defined
-- Key `infected` is not defined
-- Key `infected_desc` is not defined
-- Key `immunity` is not defined
-- Key `immunity_desc` is not defined
-- Key `hollow_points` is not defined
-- Key `hollow_points_desc` is not defined
-- Key `experimental_forcefield` is not defined
-- Key `experimental_forcefield_desc` is not defined
-- Key `thermal_goggles` is not defined
-- Key `thermal_goggles_desc` is not defined
-- Key `overdrive` is not defined
-- Key `overdrive_desc` is not defined
-
-## 🇱🇹 Lietuvių (55% Complete) - lt.hjson
->>>>>>> master
-
-### Invalid Keys
-
+- Key `msg_err_joining` is not a valid key
+- Key `msg_err_finding` is not a valid key
 - Key `msg_warning` is not a valid key
 - Key `msg_warning_msg` is not a valid key
 - Key `msg_temp_ban` is not a valid key
@@ -2856,6 +2618,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `error_joining_game` is not defined
+- Key `error_finding_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_warn` is not defined
 - Key `msg_punishment_warn_reason` is not defined
