@@ -189,6 +189,7 @@ if (!Cluster.isPrimary) {
             }
         },
         websocket: {
+
             open(socket: Bun.ServerWebSocket<PlayerSocketData>) {
                 const data = socket.data;
                 data.player = game.addPlayer(socket);
@@ -198,7 +199,7 @@ if (!Cluster.isPrimary) {
                 // data.player.sendGameOverPacket(false); // uncomment to test game over screen
             },
 
-            message(socket: Bun.ServerWebSocket<PlayerSocketData>, message: string | Buffer<ArrayBuffer>) {
+            message(socket: Bun.ServerWebSocket<PlayerSocketData>, message: string | Buffer<ArrayBufferLike>) {
                 try {
                     game.onMessage(socket.data.player, (message as Buffer<ArrayBuffer>).buffer);
                 } catch (e) {

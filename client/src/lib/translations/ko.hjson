@@ -3,19 +3,32 @@
 
 "msg_rotate": "더 나은 플레이 경험을 위해 기기를 가로 모드로 전환하세요."
 "msg_loading": "연결 중"
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "error_joining_game": "게임 참가 오류."
 "error_finding_game": "게임 찾기 오류."
+=======
+"msg_err_joining": "게임 참가 오류."
+"msg_err_finding": "게임 찾기 오류."
+>>>>>>> master:client/src/translations/ko.hjson
 "msg_spectating": "관전 중"
 "msg_enter_team_code": "팀 코드를 입력하세요:"
 "msg_lost_team_connection": "팀과의 연결이 끊어졌습니다."
 "msg_error_joining_team": "팀 참가 오류.<br>존재하지 않거나 가득 찼을 수 있습니다." // <br> here is an HTML break-line element. DO NOT TOUCH OR MOVE.
 "msg_try_again": "다시 시도해 주세요."
 "msg_warning": "경고를 받았습니다!"
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "msg_warning_msg": "관리자가 다음과 같은 사유로 경고를 발부했습니다: $reason$"
 "msg_temp_ban": "일시적으로 차단되었습니다!"
 "msg_temp_ban_msg": "다음과 같은 사유로 차단되었습니다: $reason$"
 "msg_perma_ban": "영구적으로 차단되었습니다!"
 "msg_perma_ban_msg": "다음과 같은 사유로 영구적으로 차단되었습니다: $reason$"
+=======
+"msg_warning_msg": "관리자가 다음과 같은 사유로 경고를 발부했습니다: <reason>"
+"msg_temp_ban": "일시적으로 차단되었습니다!"
+"msg_temp_ban_msg": "다음과 같은 사유로 차단되었습니다: <reason>"
+"msg_perma_ban": "영구적으로 차단되었습니다!"
+"msg_perma_ban_msg": "다음과 같은 사유로 영구적으로 차단되었습니다: <reason>"
+>>>>>>> master:client/src/translations/ko.hjson
 "msg_no_reason": "사유가 제공되지 않았습니다."
 
 "play_solo": "솔로 플레이"
@@ -111,38 +124,65 @@
 
 "btn_report": "신고"
 "btn_spectate_kill_leader": "킬 리더 관전하기"
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "spectate": "관전하기"
+=======
+"btn_spectate": "관전하기"
+>>>>>>> master:client/src/translations/ko.hjson
 "btn_play_again": "다시 플레이"
 "btn_menu": "메뉴"
 
 "msg_waiting_for_leader": "리더를 기다리는 중"
 "msg_you_died": "사망했습니다."
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "msg_player_died": "$player$ 사망."
 "msg_win": "승리! 오늘 저녁은 치킨이다!"
 "msg_your_rank": "순위"
 
 "msg_kills": "킬 수: $kills$"
+=======
+"msg_player_died": "<player> 사망."
+"msg_win": "승리! 오늘 저녁은 치킨이다!"
+"msg_your_rank": "순위"
+
+"msg_kills": "킬 수: <kills>"
+>>>>>>> master:client/src/translations/ko.hjson
 
 "msg_not_enough_space": "공간이 부족합니다!"
 "msg_item_already_equipped": "아이템이 이미 장착되어 있습니다!"
 "msg_better_item_equipped": "더 좋은 아이템을 장착하고 있습니다!"
 "msg_cannot_use_radio": "건물 내에서는 라디오를 사용할 수 없습니다!"
 
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "gas_waiting": "독가스가 $time$에 출발합니다"
+=======
+"gas_waiting": "독가스가 <time>에 출발합니다"
+>>>>>>> master:client/src/translations/ko.hjson
 "gas_advancing": "독가스 접근 중! 안전 구역으로 이동하세요"
 "gas_inactive": "플레이어를 기다리는 중..."
 
 "action_open_door": "문 열기"
 "action_close_door": "문 닫기"
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "action_revive": "$player$ 되살리기"
+=======
+"action_revive": "<player> 되살리기"
+>>>>>>> master:client/src/translations/ko.hjson
 "action_cancel": "취소"
 "action_reloading": "재장전 중..."
 "action_reviving": "되살리는 중..."
 "action_being_revived": "되살려지는 중..."
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "action_gauze_use": "$item$ 감는 중"
 "action_medikit_use": "$item$ 사용 중"
 "action_cola_use": "$item$ 마시는 중"
 "action_tablets_use": "$item$ 사용 중"
+=======
+"action_gauze_use": "<item> 감는 중"
+"action_medikit_use": "<item> 사용 중"
+"action_cola_use": "<item> 마시는 중"
+"action_tablets_use": "<item> 사용 중"
+>>>>>>> master:client/src/translations/ko.hjson
 
 "interact_airdrop_crate_locked": "보급 열기"
 "interact_control_panel": "컨트롤 패널 활성화"
@@ -151,7 +191,11 @@
 "interact_button": "버튼 누르기"
 "interact_speaker": "스피커 재생"
 
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "loading_spritesheets": "오브젝트 이미지 로드 중 $progress$"
+=======
+"loading_spritesheets": "오브젝트 이미지 로드 중 <progress>"
+>>>>>>> master:client/src/translations/ko.hjson
 "loading_connecting": "연결 중"
 "loading_joining_game": "게임 참가 중"
 "loading_fetching_data": "서버 데이터 불러오는 중..."
@@ -195,6 +239,7 @@
 "bindings_toggle_console": "콘솔 열기"
 "bindings_toggle_slot_lock": "슬롯 잠금"
 
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "kf_suicide_kill": "$player$이(가) 스스로 목숨을 끊었습니다."
 "kf_suicide_down": "$player$이(가) 스스로 기절했습니다."
 
@@ -215,6 +260,28 @@
 
 "kf_airdrop_kill": "$player$이(가) 보급품에 깔려 사망했습니다."
 "kf_airdrop_down": "$player$이(가) 보급품에 깔려 기절했습니다."
+=======
+"kf_suicide_kill": "<player>이(가) 스스로 목숨을 끊었습니다."
+"kf_suicide_down": "<player>이(가) 스스로 기절했습니다."
+
+"kf_bleed_out_kill": "<player>이(가) 출혈로 사망했습니다."
+"kf_bleed_out_down": "<player>이(가) 출혈로 기절했습니다."
+
+"kf_finished_off_kill": "<player>이(가) <victim>을(를) 처치했습니다."
+"kf_finished_off_down": "<player>이(가) <victim>을(를) 기절시켰습니다."
+
+"kf_finally_died": "<player>이(가) 결국 사망했습니다."
+"kf_finally_ended_themselves": "<player>이(가) 결국 스스로 목숨을 끊었습니다."
+
+"kf_finally_killed": "<player>이(가) 결국 사망했습니다."
+"kf_finally_down": "<player>이(가) 결국 기절했습니다."
+
+"kf_gas_kill": "<player>이(가) 독가스에 의해 사망했습니다."
+"kf_gas_down": "<player>이(가) 독가스에 의해 기절했습니다."
+
+"kf_airdrop_kill": "<player>이(가) 보급품에 깔려 사망했습니다."
+"kf_airdrop_down": "<player>이(가) 보급품에 깔려 기절했습니다."
+>>>>>>> master:client/src/translations/ko.hjson
 
 // ------------------------------------------------------------------
 "finally": "결국"
@@ -226,7 +293,11 @@
 "km_killed": "처치했습니다"
 "km_knocked": "기절시켰습니다"
 
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "km_message": "$you$ <finally> $event$ $victim$ $with$ $weapon$"
+=======
+"km_message": "<you> <finally> <event> <victim> <with> <weapon>"
+>>>>>>> master:client/src/translations/ko.hjson
 
 // Killfeed.
 "kf_killed": "처치"
@@ -234,6 +305,7 @@
 "kf_finished_off": "처치했습니다"
 "themselves": "기절시켰습니다"
 
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "kf_message": "$player$ <finally> $event$ $victim$ $with$ $weapon$"
 // ------------------------------------------------------------------
 
@@ -245,6 +317,19 @@
 
 "tt_restores": "$item$ $type$을 $amount$만큼 회복"
 "tt_reduces": "$item$ 피해량 $percent$% 감소"
+=======
+"kf_message": "<player> <finally> <event> <victim> <with> <weapon>"
+// ------------------------------------------------------------------
+
+// Kill Leader stuff
+"kf_kl_promotion": "<player>이(가) 킬 리더가 되었습니다!"
+"kf_kl_killed": "<player>이(가) 킬 리더를 처치했습니다."
+"kf_kl_dead": "킬 리더가 사망했습니다!"
+"kf_kl_suicide": "킬 리더가 스스로 목숨을 끊었습니다!"
+
+"tt_restores": "<item> <type>을 <amount>만큼 회복"
+"tt_reduces": "<item> 피해량 <percent>% 감소"
+>>>>>>> master:client/src/translations/ko.hjson
 
 "go_kills": "처치 수:"
 "go_damage_done": "입힌 피해:"
@@ -344,7 +429,11 @@
 "confetti_grenade": "색종이 수류탄"
 
 // For dual guns
+<<<<<<< HEAD:client/src/lib/translations/ko.hjson
 "dual_template": "듀얼 $gun$"
+=======
+"dual_template": "듀얼 <gun>"
+>>>>>>> master:client/src/translations/ko.hjson
 
 // regions
 "region_dev": "로컬 서버"

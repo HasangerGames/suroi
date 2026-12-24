@@ -1056,7 +1056,7 @@ export const Obstacles = new ObjectDefinitions<ObstacleDefinition>(([
         spawnHitbox: new CircleHitbox(8.5),
         rotationMode: RotationMode.Full,
         variations: 2,
-        winterVariations: 2,
+        winterVariations: 1,
         leavesVariations: 2,
         frames: {
             base: "birch_tree_trunk",
@@ -5590,12 +5590,14 @@ export const Obstacles = new ObjectDefinitions<ObstacleDefinition>(([
         material: "metal_heavy",
         health: 1000,
         indestructible: true,
+        reflectBullets: true,
         invisible: true,
         hitbox: RectangleHitbox.fromRect(13, 4),
         frames: {
             particle: "metal_particle"
         },
-        rotationMode: RotationMode.Limited
+        rotationMode: RotationMode.Limited,
+        allowFlyover: FlyoverPref.Never
     },
     {
         idString: "blue_house_stair",
@@ -7792,7 +7794,7 @@ export const Obstacles = new ObjectDefinitions<ObstacleDefinition>(([
 
                     // SCREW TREES (seriously why.)
                     ...(isTree && def.frames?.leaves ? {
-                        base: idString,
+                        base: `${idString}_trunk`,
                         leaves: undefined
                     } : {}) // dont know what to do atp
                 },

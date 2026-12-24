@@ -1,1 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="62.526" height="179.412" viewBox="0 0 16.543 47.469"><path d="M1475.267 1935.056c-6.277 2.538-6.276 4.85-6.911 7.28-.385 1.47-2.112 3.264-3.245 4.29-8.953 8.111-1.533 10.767 2.72 16.58 1.164 1.592 1.079 4.608.744 6.555-1.064 6.194 2.76 9.29 6.546 9.715" style="fill:#c9d1d9;fill-opacity:1;fill-rule:evenodd;stroke:#a2a5c0;stroke-width:3.175;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" transform="translate(-1459.32 -1933.584)"/></svg>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="66.276543"
+   height="179.88811"
+   viewBox="0 0 17.535311 47.594968"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="snow_decal_container_open2_1.svg"
+   inkscape:version="1.4.4 (1:1.4.4+202605061436+dcaf3e7d9e)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="3.4250774"
+     inkscape:cx="0.87589261"
+     inkscape:cy="98.245954"
+     inkscape:window-width="2560"
+     inkscape:window-height="1368"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg1" />
+  <path
+     d="m 15.947933,1.587485 c -6.2770005,2.538 -6.2760005,4.85 -6.9110005,7.28 -0.385,1.47 -2.112,3.264 -3.245,4.29 -8.953,8.111 -1.533,10.767 2.72,16.58 1.164,1.592 1.079,4.608 0.744,6.555 -1.064,6.194 2.7600005,9.29 6.5460005,9.715"
+     style="fill:#c9d1d9;fill-opacity:1;fill-rule:evenodd;stroke:#a2a5c0;stroke-width:3.175;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     id="path1" />
+  <path
+     style="fill:#c9d1d9;fill-rule:evenodd;stroke:#a2a5c0;stroke-width:3.17497;stroke-linecap:round;stroke-linejoin:round;stroke-dashoffset:5.20002"
+     d="m 15.947933,1.587485 -0.146,44.419999"
+     id="path2" />
+</svg>

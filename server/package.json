@@ -1,5 +1,6 @@
 {
   "name": "@suroi/server",
+  "type": "module",
   "description": "",
   "private": true,
   "main": "src/server.ts",
@@ -10,10 +11,10 @@
   "keywords": [],
   "license": "GPL-3.0",
   "devDependencies": {
-    "@types/bun": "^1.3.14",
-    "@types/node": "^24.13.3",
+    "@types/bun": "^1.5.0",
+    "@types/node": "^24.19.5",
     "json-schema-to-typescript": "^15.0.4",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   },
   "dependencies": {
     "croner": "^10.0.1"

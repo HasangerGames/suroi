@@ -4,8 +4,13 @@
 "html_lang": ar
 "msg_rotate": "لتجربة أفضل، يرجى تدوير جهازك إلى الوضع الأفقي."
 "msg_loading": "جارٍ الاتصال"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "error_joining_game": "حدث خطأ أثناء الانضمام إلى اللعبة."
 "error_finding_game": "حدث خطأ أثناء البحث عن لعبة."
+=======
+"msg_err_joining": "حدث خطأ أثناء الانضمام إلى اللعبة."
+"msg_err_finding": "حدث خطأ أثناء البحث عن لعبة."
+>>>>>>> master:client/src/translations/ar.hjson
 "msg_spectating": "وضع المشاهدة"
 "msg_enter_team_code": "أدخل رمز الفريق:"
 "msg_lost_team_connection": "فقدنا الاتصال بالفريق."
@@ -13,12 +18,21 @@
 "msg_error_kicked_team": "تم طردك من الفريق."
 "msg_try_again": "يرجى المحاولة مرة أخرى."
 "msg_punishment_warn": "لقد تلقيت تحذيرًا!"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "msg_punishment_warn_reason": "تلقيت تحذيرًا من المشرفين للسبب التالي: $reason$"
 "msg_punishment_temp": "تم حظرك مؤقتًا!"
 "msg_punishment_temp_reason": "تم حظرك للسبب التالي: $reason$"
 "msg_punishment_perma": "تم حظرك نهائيًا!"
 "msg_punishment_perma_reason": "تم حظرك للسبب التالي: $reason$"
 "msg_punishment_noname_reason": "تم تعطيل الاسم · رقم البلاغ: $reportID$"
+=======
+"msg_punishment_warn_reason": "تلقيت تحذيرًا من المشرفين للسبب التالي: <reason>"
+"msg_punishment_temp": "تم حظرك مؤقتًا!"
+"msg_punishment_temp_reason": "تم حظرك للسبب التالي: <reason>"
+"msg_punishment_perma": "تم حظرك نهائيًا!"
+"msg_punishment_perma_reason": "تم حظرك للسبب التالي: <reason>"
+"msg_punishment_noname_reason": "تم تعطيل الاسم · رقم البلاغ: <reportID>"
+>>>>>>> master:client/src/translations/ar.hjson
 "msg_punishment_vpn": "تم اكتشاف VPN أو وكيل!"
 "msg_punishment_vpn_reason": "لمنع التحايل على الحظر، لا يُسمح باستخدام VPN أو الوكلاء. يرجى إيقاف VPN أو الوكيل للعب. إذا كنت تعتقد أن هذه الرسالة خاطئة أو ترغب في طلب استثناء، يرجى التواصل مع أحد المشرفين على خادم Discord (https://discord.suroi.io) أو عبر البريد الإلكتروني support@suroi.io."
 "msg_no_reason": "لم يتم تقديم سبب."
@@ -138,37 +152,65 @@
 "featured_streamr": "ستريمر مميز"
 "btn_report": "إبلاغ"
 "btn_spectate_kill_leader": "مشاهدة متصدر القتل"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "spectate": "مشاهدة"
+=======
+"btn_spectate": "مشاهدة"
+>>>>>>> master:client/src/translations/ar.hjson
 "btn_play_again": "العب مرة أخرى"
 "btn_menu": "القائمة"
 "msg_waiting_for_leader": "في انتظار القائد"
 "msg_you_died": "لقد مت."
 "msg_your_team_eliminated": "تم القضاء على فريقك."
 "msg_the_team_eliminated": "تم القضاء على الفريق."
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "msg_player_died": "$player$ مات."
 "msg_win": "فزت! عشاء الدجاج من نصيبك!"
 "msg_your_rank": "الترتيب"
 "msg_kills": "القتلى: $kills$"
+=======
+"msg_player_died": "<player> مات."
+"msg_win": "فزت! عشاء الدجاج من نصيبك!"
+"msg_your_rank": "الترتيب"
+"msg_kills": "القتلى: <kills>"
+>>>>>>> master:client/src/translations/ar.hjson
 "msg_not_enough_space": "لا توجد مساحة كافية!"
 "msg_item_already_equipped": "العنصر مُجهّز بالفعل!"
 "msg_better_item_equipped": "تم تجهيز عنصر أفضل!"
 "msg_cannot_use_flare": "لا يمكن استخدام المشعل داخل المباني!"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "gas_waiting": "الغاز السام يتقدم خلال $time$"
 "gas_advancing": "الغاز السام يتقدم! تحرّك نحو المنطقة الآمنة"
 "final_gas_waiting": "تبدأ المنطقة النهائية بالانكماش خلال $time$"
+=======
+"gas_waiting": "الغاز السام يتقدم خلال <time>"
+"gas_advancing": "الغاز السام يتقدم! تحرّك نحو المنطقة الآمنة"
+"final_gas_waiting": "تبدأ المنطقة النهائية بالانكماش خلال <time>"
+>>>>>>> master:client/src/translations/ar.hjson
 "final_gas_advancing": "المنطقة النهائية تنكمش!"
 "gas_inactive": "في انتظار اللاعبين..."
 "action_open_door": "فتح الباب"
 "action_close_door": "إغلاق الباب"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "action_revive": "إنعاش $player$"
+=======
+"action_revive": "إنعاش <player>"
+>>>>>>> master:client/src/translations/ar.hjson
 "action_cancel": "إلغاء"
 "action_reloading": "جارٍ إعادة التعبئة..."
 "action_reviving": "جارٍ الإنعاش..."
 "action_being_revived": "جارٍ إنعاشك..."
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "action_gauze_use": "جارٍ استخدام $item$"
 "action_medikit_use": "جارٍ استخدام $item$"
 "action_cola_use": "جارٍ شرب $item$"
 "action_tablets_use": "جارٍ تناول $item$"
+=======
+"action_gauze_use": "جارٍ استخدام <item>"
+"action_medikit_use": "جارٍ استخدام <item>"
+"action_cola_use": "جارٍ شرب <item>"
+"action_tablets_use": "جارٍ تناول <item>"
+>>>>>>> master:client/src/translations/ar.hjson
 "action_vaccine_syringe_use": "جارٍ حقن اللقاح"
 "interact_server": "اختراق الخادم"
 "interact_airdrop_crate_locked": "فتح صندوق الإسقاط الجوي"
@@ -179,7 +221,11 @@
 "interact_speaker": "تشغيل مكبر الصوت"
 "interact_monument": "تقديم الاحترام"
 "interact_recorder_interactable": "تشغيل المسجل"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "loading_spritesheets": "جارٍ تحميل أوراق الصور $progress$"
+=======
+"loading_spritesheets": "جارٍ تحميل أوراق الصور <progress>"
+>>>>>>> master:client/src/translations/ar.hjson
 "loading_connecting": "جارٍ الاتصال"
 "loading_joining_game": "جارٍ الانضمام إلى اللعبة"
 "loading_fetching_data": "جارٍ جلب بيانات الخادم..."
@@ -226,6 +272,7 @@
 "bindings_toggle_slot_lock": "تبديل قفل الخانة"
 "bindings_screen_record": "تسجيل الشاشة/إيقاف التسجيل"
 "bindings_toggle pf_net_graph 0 1 2": "ضبط نمط رسم الشبكة"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "kf_suicide_kill": "$player$ انتحر"
 "kf_suicide_down": "$player$ أسقط نفسه"
 "kf_suicide_finished_off": "$player$ أجهز على نفسه"
@@ -246,13 +293,39 @@
 "kf_saw_down": "$player$ سقط بسبب منشار"
 "kf_impact_of": "تأثير " // space is a must
 "kf_disconnected": "$player$ انقطع اتصاله"
+=======
+"kf_suicide_kill": "<player> انتحر"
+"kf_suicide_down": "<player> أسقط نفسه"
+"kf_suicide_finished_off": "<player> أجهز على نفسه"
+"kf_bleed_out_kill": "<player> نزف حتى الموت"
+"kf_bleed_out_down": "<player> نزف دون أن يموت"
+"kf_finished_off_kill": "<player> أجهز على <victim>"
+"kf_finished_off_down": "<player> أجهز على <victim> بلطف"
+"kf_finally_died": "<player> مات أخيرًا"
+"kf_finally_ended_themselves": "<player> أنهى نفسه أخيرًا"
+"kf_finally_killed": "<player> قُتل أخيرًا"
+"kf_were_finally_killed": "<player> قُتلوا أخيرًا"
+"kf_finally_down": "<player> سقط أخيرًا"
+"kf_gas_kill": "<player> مات بسبب الغاز"
+"kf_gas_down": "<player> سقط بسبب الغاز"
+"kf_airdrop_crate_locked_kill": "<player> سحقه صندوق إسقاط جوي حتى الموت"
+"kf_airdrop_crate_locked_down": "<player> سقط بسبب صندوق إسقاط جوي"
+"kf_saw_kill": "<player> قُتل بالمنشار"
+"kf_saw_down": "<player> سقط بسبب منشار"
+"kf_impact_of": "تأثير " // space is a must
+"kf_disconnected": "<player> انقطع اتصاله"
+>>>>>>> master:client/src/translations/ar.hjson
 "finally": "أخيرًا"
 "with": "بـ"
 "you": "أنت"
 "yourself": "نفسك"
 "km_killed": "قتل"
 "km_knocked": "أسقط"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "km_message": "$you$ $event$ $victim$ $with$ $weapon$"
+=======
+"km_message": "<you> <event> <victim> <with> <weapon>"
+>>>>>>> master:client/src/translations/ar.hjson
 "kf_killed": "قتل,أباد,دمّر,مزّق,سحق,هشّم,أنهى,مسح,أجهز على,حطّم,هدم,سوّى,خرّب,أفنى,كسّر,فتّت,حطّم بالكامل,أطاح,أزهق,أحرق,محا,مزّق إربًا,سحقه تمامًا,قضى على,فجّر,مزّق أوصاله,نسف,أخرس,ذبح,بعثر,نحر,قطّع,أسقط"
 "kf_knocked": "أسقط"
 "kf_finished_off": "أجهز على"
@@ -270,6 +343,7 @@
 "km_suicide_down": "أسقطت نفسك"
 "km_suicide_finished_off": "أجهزت على نفسك"
 "themselves": "أنفسهم"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "kf_message": "$player$ $event$ $victim$ $with$ $weapon$"
 "kf_kl_promotion": "$player$ أصبح متصدر القتل!"
 "kf_kl_killed": "$player$ قتل متصدر القتل!"
@@ -278,6 +352,16 @@
 "tt_restores": "$item$ يستعيد $amount$ $type$"
 "tt_reduces": "$item$ يقلل الضرر بنسبة $percent$%"
 "tt_desc": "$item$ $desc$"
+=======
+"kf_message": "<player> <event> <victim> <with> <weapon>"
+"kf_kl_promotion": "<player> أصبح متصدر القتل!"
+"kf_kl_killed": "<player> قتل متصدر القتل!"
+"kf_kl_dead": "متصدر القتل مات!"
+"kf_kl_suicide": "متصدر القتل انتحر!"
+"tt_restores": "<item> يستعيد <amount> <type>"
+"tt_reduces": "<item> يقلل الضرر بنسبة <percent>%"
+"tt_desc": "<item> <desc>"
+>>>>>>> master:client/src/translations/ar.hjson
 "vaccine_syringe_desc": "يستعيد 50 أدرينالين، ويزيل العدوى أيضًا"
 "go_kills": "القتلى:"
 "go_damage_done": "الضرر الذي ألحقته:"
@@ -418,7 +502,11 @@
 "proj_seed": "بذرة"
 "sm56": "S.E.E.D"
 
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "dual_template": "$gun$ مزدوج"
+=======
+"dual_template": "<gun> مزدوج"
+>>>>>>> master:client/src/translations/ar.hjson
 
 // Regions
 "region_dev": "خادم محلي"
@@ -482,11 +570,19 @@
 "engorged": "المتضخم"
 "engorged_desc": "يزداد الحد الأقصى للصحة والحجم مع كل قتل."
 "baby_plumpkin_pie": "فطيرة Plumpkin الصغيرة"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "baby_plumpkin_pie_desc": "يتغير السلاح الذي تحمله عشوائيًا كل $seconds$ ثانية وبعد كل قتل."
 "costumed": "المتنكر"
 "costumed_desc": "تتحول إلى عائق عشوائي. فرصة نادرة للتحول إلى نسخة Plumpkin."
 "torn_pockets": "جيوب ممزقة"
 "torn_pockets_desc": "كل $seconds$ ثانية، تُسقط على الأرض وحدتين من الذخيرة من نوع عشوائي."
+=======
+"baby_plumpkin_pie_desc": "يتغير السلاح الذي تحمله عشوائيًا كل <seconds> ثانية وبعد كل قتل."
+"costumed": "المتنكر"
+"costumed_desc": "تتحول إلى عائق عشوائي. فرصة نادرة للتحول إلى نسخة Plumpkin."
+"torn_pockets": "جيوب ممزقة"
+"torn_pockets_desc": "كل <seconds> ثانية، تُسقط على الأرض وحدتين من الذخيرة من نوع عشوائي."
+>>>>>>> master:client/src/translations/ar.hjson
 "claustrophobic": "رهاب الأماكن المغلقة"
 "claustrophobic_desc": "تتحرك ببطء أكبر داخل المباني والملاجئ."
 "laced_stimulants": "منشطات مُعالجة"
@@ -504,6 +600,7 @@
 "last_stand": "الصمود الأخير"
 "last_stand_desc": "تسبب ضعف الضرر وتكتسب حماية طفيفة عند انخفاض الصحة."
 "aching_knees": "ركب متألمة"
+<<<<<<< HEAD:client/src/lib/translations/ar.hjson
 "aching_knees_desc": "كل $seconds$ ثانية، يتم عكس أدوات التحكم في حركتك."
 "plumpkin_blessing": "بركة Plumpkin"
 "plumpkin_blessing_desc": "تبديل العناصر ونهب العوائق المصنوعة من مواد اليقطين يوفر غنائم عالية الجودة."
@@ -519,3 +616,20 @@
 "thermal_goggles_desc": "تكشف شرائط صحة اللاعبين القريبين ومواقعهم على الخريطة."
 "overdrive": "التسريع الزائد"
 "overdrive_desc": "تكسب زيادة في السرعة والصحة والأدرينالين عند تحقيق قتل. مدة التهدئة $seconds$ ثانية."
+=======
+"aching_knees_desc": "كل <seconds> ثانية، يتم عكس أدوات التحكم في حركتك."
+"plumpkin_blessing": "بركة Plumpkin"
+"plumpkin_blessing_desc": "تبديل العناصر ونهب العوائق المصنوعة من مواد اليقطين يوفر غنائم عالية الجودة."
+"infected": "مصاب"
+"infected_desc": "تتبدل إلى ميزة عشوائية كل <seconds> ثانية.<br>تفقد الصحة كل ثانية.<br>تنقل العدوى إلى اللاعبين القريبين."
+"immunity": "المناعة"
+"immunity_desc": "محصن ضد العدوى لمدة <seconds> ثانية."
+"hollow_points": "رؤوس مجوفة"
+"hollow_points_desc": "تسبب الأسلحة النارية ضررًا أكبر بنسبة 10%، باستثناء البنادق غير الحلزونية. يظهر اللاعبون الذين أصيبوا على الخريطة لمدة <seconds> ثانية."
+"experimental_forcefield": "الدرع التجريبي"
+"experimental_forcefield_desc": "تحصل على درع يحجب الضرر. يتجدد الدرع ويعود كل <seconds> ثانية."
+"thermal_goggles": "نظارات حرارية"
+"thermal_goggles_desc": "تكشف شرائط صحة اللاعبين القريبين ومواقعهم على الخريطة."
+"overdrive": "التسريع الزائد"
+"overdrive_desc": "تكسب زيادة في السرعة والصحة والأدرينالين عند تحقيق قتل. مدة التهدئة <seconds> ثانية."
+>>>>>>> master:client/src/translations/ar.hjson

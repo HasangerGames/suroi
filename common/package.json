@@ -1,5 +1,6 @@
 {
   "name": "@suroi/common",
+  "type": "module",
   "description": "",
   "private": true,
   "scripts": {},

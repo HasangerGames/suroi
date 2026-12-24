@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="335.72803"
+   height="473.54663"
+   viewBox="0 0 88.828079 125.29238"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="armory_center_ceiling.svg"
+   inkscape:version="1.4.4 (1:1.4.4+202605061436+dcaf3e7d9e)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.84201973"
+     inkscape:cx="-140.13923"
+     inkscape:cy="74.22629"
+     inkscape:window-width="2560"
+     inkscape:window-height="1368"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg5" />
+  <path
+     d="M 1.5669868,1.8281709 V 123.57517 H 87.187112 V 1.8287725 Z M 56.32648,14.811902 42.235223,42.728548 56.060893,56.288011 12.989469,35.28435 26.549106,19.066417 Z"
+     style="fill:#405f3a;fill-opacity:1;fill-rule:evenodd;stroke:#1f2d1a;stroke-width:1.11616;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     id="path1" />
+  <path
+     d="M 0.60962654,1.8179437 H 88.2201 V 8.4000493 H 0.60962654 Z M 0.60918167,16.216036 v 6.582106 H 32.025901 l 3.120318,-3.731725 11.352193,-2.850381 z M 49.661438,18.672369 49.256161,22.798142 H 88.2201 V 16.216638 H 53.839657 Z M 0.60918167,30.614731 v 6.581504 H 21.209332 l -3.921529,-1.911885 3.904179,-4.669619 z m 39.94220833,0 -3.322289,6.581504 H 88.2201 V 30.614731 Z M 0.60918167,45.012222 v 6.582106 H 38.389322 L 37.2985,45.012824 Z m 44.86647433,0 5.799325,6.582106 H 88.2201 V 45.012824 Z M 0.60962654,59.410916 H 88.2201 v 6.582106 H 0.60962654 Z m 0,14.398093 H 88.2201 v 6.582106 H 0.60962654 Z m 0,14.398093 H 88.2201 v 6.582106 H 0.60962654 Z m 0,14.398088 H 88.2201 v 6.58211 H 0.60962654 Z m 0,14.3987 H 88.2201 v 6.5821 H 0.60962654 Z"
+     style="fill:#486c42;fill-opacity:1;fill-rule:evenodd;stroke:#1f2d1a;stroke-width:1.09502;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     id="path2" />
+  <path
+     d="M 48.094161,0.90351169 V 124.49742 h -7.35904 V 0.90351169 Z"
+     style="fill:#486c42;fill-opacity:1;fill-rule:evenodd;stroke:#1f2d1a;stroke-width:1.3675;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+     id="path3" />
+  <path
+     d="m 51.57554,123.57548 36.644,0.01 V 77.100483 c -2.935,-0.21 -6.01,-0.469 -8.92,0.14 -17.569,3.677 -2.648,21.157 -9.652,29.776997 -2.451,3.017 -7.847,2.286 -11.09,4.312 -2.968,1.856 -7.36,9.117 -6.982,12.246 m -36.45,0.01 H 0.60954 V 77.100483 c 2.036,1.355 4.018,3.138 4.35,5.685 1.034,7.922 -1.116,15.78 -0.513,23.615997 0.636,8.262 6.4,12.594 10.679,17.184 m 17.352,-71.990997 c 2.203,3.865 6.355,5.541 9.447,8.191 4.95,4.243 13.66,2.516 17.352,8.317 2.371,3.726 2.272,9.45 -2.053,11.5 -7.858,3.722 -13.322,-1.844 -20.125,-2.978 -10.75,-1.791 -30.059,6.207 -28.134,-13.04 0.654,-6.542 7.043,-6.116 10.987,-8.933 1.555,-1.11 2.125,-3.349 4.21,-3.696 3,-0.5 7.398,-0.972 8.316,0.639 m -31.869,-32.088 V 1.8174829 l 62.673,0.01 c -1.952,12.4740001 -22.902,5.185 -30.701,9.0840001 -3.177,1.588 -5.074,4.369 -7.804,6.469 -8.459,6.506 -18.74,11.157 -24.168,2.126"
+     style="fill:#c9d1d9;stroke:#a2a5c0;stroke-width:1.21708;stroke-linecap:round;stroke-linejoin:round"
+     id="path4" />
+  <path
+     d="m 40.70954,0.60848289 h 7.359 l 0.025,10.09700011 c -2.469,-0.093 -4.906,0.103 -7.359,0.103 z m 47.51,65.38400011 v -46.486 c -5.245,1.206 -6.38,7.022 -8.305,11.221 -1.236,2.699 -2.964,5.58 -4.825,7.906 -1.148,1.436 -3.442,1.656 -3.8,3.8 -1.444,8.668 7.491,16.733 13.965,21.049 1.217,0.811 1.33,2.624 2.965,2.51"
+     style="fill:#c9d1d9;stroke:#a2a5c0;stroke-width:1.21708;stroke-linecap:round;stroke-linejoin:round"
+     id="path5" />
+</svg>
