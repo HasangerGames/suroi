@@ -30,7 +30,8 @@ import { Config } from "./utils/config";
 import { EMOTE_SLOTS } from "./utils/constants";
 import { Crosshairs, getCrosshair } from "./utils/crosshairs";
 import { html } from "./utils/misc";
-import { type TranslationKeys, translate } from "./utils/translations";
+import { type TranslationKeys } from "./translations/translations";
+import { LegacyBridge } from "./utils/legacyBridge";
 
 export let autoPickup = true;
 
@@ -268,7 +269,7 @@ export async function setUpUI(): Promise<void> {
         const skinItem = skinUiCache[idString] = $<HTMLDivElement>(
             `<div id="skin-${idString}" class="skins-list-item-container${idString === currentSkin ? " selected" : ""}">
                 ${renderSkin(skin)}
-                <span class="skin-name">${translate(idString as TranslationKeys)}</span>
+                <span class="skin-name">${LegacyBridge.translate(idString as TranslationKeys)}</span>
             </div>`
         );
 
@@ -317,7 +318,7 @@ export async function setUpUI(): Promise<void> {
         for (const emote of emotes) {
             if (emote.category !== lastCategory) {
                 emoteList.append($<HTMLDivElement>(
-                    `<div class="emote-list-header">${translate(`emotes_category_${EmoteCategory[emote.category]}` as TranslationKeys)}</div>`
+                    `<div class="emote-list-header">${LegacyBridge.translate(`emotes_category_${EmoteCategory[emote.category]}` as TranslationKeys)}</div>`
                 ));
                 lastCategory = emote.category;
             }
@@ -326,7 +327,7 @@ export async function setUpUI(): Promise<void> {
             const emoteItem = $<HTMLDivElement>(
                 `<div id="emote-${idString}" class="emotes-list-item-container">
                     <div class="emotes-list-item" style="background-image: url(./img/game/emotes/${idString}.svg)"></div>
-                    <span class="emote-name">${translate(`emote_${idString}` as TranslationKeys)}</span>
+                    <span class="emote-name">${LegacyBridge.translate(`emote_${idString}` as TranslationKeys)}</span>
                 </div>`
             );
 
@@ -524,7 +525,7 @@ export async function setUpUI(): Promise<void> {
     const noBadgeItem = $<HTMLDivElement>(
         html`<div id="badge-" class="badges-list-item-container">\
             <div class="badges-list-item"> </div>\
-            <span class="badge-name">${translate("none")}</span>\
+            <span class="badge-name">${LegacyBridge.translate("none")}</span>\
         </div>`
     );
 
@@ -552,7 +553,7 @@ export async function setUpUI(): Promise<void> {
                     <div class="badges-list-item">\
                         <div style="background-image: url('./img/game/${isEmoteBadge(idString) ? "emotes" : "badges"}/${getBadgeIdString(idString)}.svg')"></div>\
                     </div>\
-                    <span class="badge-name">${translate(idString as TranslationKeys)}</span>\
+                    <span class="badge-name">${LegacyBridge.translate(idString as TranslationKeys)}</span>\
                 </div>`
             );
 
@@ -984,7 +985,7 @@ export async function setUpUI(): Promise<void> {
     addSliderListener("#slider-joystick-size", "mb_joystick_size");
     addSliderListener("#slider-joystick-transparency", "mb_joystick_transparency");
     const joystickInfo = $("#mb-joystick-info");
-    const updateJoystickInfo = (switchJoysticks: boolean): JQuery => joystickInfo.text(translate(switchJoysticks ? "settings_switched_joystick_info" : "settings_normal_joystick_info"));
+    const updateJoystickInfo = (switchJoysticks: boolean): JQuery => joystickInfo.text(LegacyBridge.translate(switchJoysticks ? "settings_switched_joystick_info" : "settings_normal_joystick_info"));
     addCheckboxListener("#toggle-mobile-joysticks", "mb_switch_joysticks", updateJoystickInfo);
     updateJoystickInfo(GameConsole.getBuiltInCVar("mb_switch_joysticks"));
     (document.getElementById("left-joystick-color-picker") as HTMLInputElement).value = GameConsole.getBuiltInCVar("mb_left_joystick_color");
@@ -1269,16 +1270,16 @@ export async function setUpUI(): Promise<void> {
                     <img class="item-image" src="./img/game/loot/${item.idString}.svg" draggable="false">
                     <span class="item-count" id="${item.idString}-count">0</span>
                     <div class="item-tooltip">
-                        ${translate(
+                        ${LegacyBridge.translate(
                             item.healType === HealType.Special
                             ? "tt_desc"
                             : "tt_restores", {
-                    item: `<b>${translate(item.idString as TranslationKeys)}</b><br>`,
+                    item: `<b>${LegacyBridge.translate(item.idString as TranslationKeys)}</b><br>`,
                     amount: item.restoreAmount.toString(),
                     type: item.healType === HealType.Adrenaline
-                        ? translate("adrenaline")
-                        : translate("health"),
-                    desc: translate(`${item.idString}_desc` as TranslationKeys)
+                        ? LegacyBridge.translate("adrenaline")
+                        : LegacyBridge.translate("health"),
+                    desc: LegacyBridge.translate(`${item.idString}_desc` as TranslationKeys)
                 })}
                     </div>
                 </div>`

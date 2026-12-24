@@ -17,11 +17,12 @@ import { Game } from "../game";
 import { Config } from "../utils/config";
 import { PIXI_SCALE } from "../utils/constants";
 import { html } from "../utils/misc";
-import { type TranslationKeys, translate } from "../utils/translations";
+import { type TranslationKeys } from "../translations/translations";
 import { CameraManager } from "./cameraManager";
 import { PerkManager } from "./perkManager";
 import { SoundManager } from "./soundManager";
 import { UIManager } from "./uiManager";
+import { LegacyBridge } from "../utils/legacyBridge";
 
 class InputMapper {
     // These two maps must be kept in sync!!
@@ -800,7 +801,7 @@ class InputManagerClass {
 
         this._keybindsContainer.html("").append(html`
             <div class="modal-item" id="keybind-clear-tooltip">
-                ${translate("keybind_clear_tooltip")}
+                ${LegacyBridge.translate("keybind_clear_tooltip")}
             </div>
         `);
 
@@ -810,7 +811,7 @@ class InputManagerClass {
 
             $("<div/>", {
                 class: "setting-title",
-                text: translate(`bindings_${action}` as TranslationKeys)
+                text: LegacyBridge.translate(`bindings_${action}` as TranslationKeys)
             }).appendTo(bindContainer);
 
             const actions = this.binds.getInputsBoundToAction(action);
@@ -893,7 +894,7 @@ class InputManagerClass {
             html: html`
                 <span style="position: relative; top: -2px">
                     <i class="fa-solid fa-trash" style="font-size: 17px; margin-right: 3px; position: relative; top: -1px"></i>
-                    ${translate("keybind_reset")}
+                    ${LegacyBridge.translate("keybind_reset")}
                 </span>`
         }).on("click", () => {
             this.binds.unbindAll();

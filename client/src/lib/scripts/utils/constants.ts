@@ -3,6 +3,8 @@ import pkg from "../../../../../package.json";
 
 export const APP_VERSION = pkg.version;
 
+export const DEFAULT_LANGUAGE = "en";
+
 export const PIXI_SCALE = 20;
 
 export const WALL_STROKE_WIDTH = 8;

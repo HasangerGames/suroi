@@ -8,8 +8,8 @@ import { Game } from "../game";
 import { Config } from "../utils/config";
 import { GAS_COLOR } from "../utils/constants";
 import { formatDate } from "../utils/misc";
-import { translate } from "../utils/translations";
 import { UIManager } from "./uiManager";
+import { LegacyBridge } from "../utils/legacyBridge";
 
 class GasManagerClass {
     state = GasState.Inactive;
@@ -77,15 +77,15 @@ class GasManagerClass {
             const finalStage = gas.finalStage;
             switch (this.state) {
                 case GasState.Waiting: {
-                    gasMessage = translate(finalStage ? "final_gas_waiting" : "gas_waiting", { time: formatDate(time) });
+                    gasMessage = LegacyBridge.translate(finalStage ? "final_gas_waiting" : "gas_waiting", { time: formatDate(time) });
                     break;
                 }
                 case GasState.Advancing: {
-                    gasMessage = translate(finalStage ? "final_gas_advancing" : "gas_advancing");
+                    gasMessage = LegacyBridge.translate(finalStage ? "final_gas_advancing" : "gas_advancing");
                     break;
                 }
                 case GasState.Inactive: {
-                    gasMessage = translate("gas_inactive");
+                    gasMessage = LegacyBridge.translate("gas_inactive");
                     break;
                 }
             }

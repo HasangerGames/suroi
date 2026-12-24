@@ -36,13 +36,14 @@ import { Config } from "../utils/config";
 import { BULLET_WHIZ_SCALE as BULLET_WHIZ_RADIUS, DIFF_LAYER_HITBOX_OPACITY, HITBOX_COLORS, PIXI_SCALE, TEAMMATE_COLORS } from "../utils/constants";
 import { DebugRenderer } from "../utils/debugRenderer";
 import { SuroiSprite, toPixiCoords } from "../utils/pixi";
-import { translate, type TranslationKeys } from "../utils/translations";
+import { type TranslationKeys } from "../translations/translations";
 import { type Tween } from "../utils/tween";
 import type { Building } from "./building";
 import { GameObject } from "./gameObject";
 import { Loot } from "./loot";
 import { Obstacle } from "./obstacle";
 import type { Projectile } from "./projectile";
+import { LegacyBridge } from "../utils/legacyBridge";
 
 export class Player extends GameObject.derive(ObjectCategory.Player) {
     teamId!: number;
@@ -1065,7 +1066,7 @@ export class Player extends GameObject.derive(ObjectCategory.Player) {
                     actionSoundName = `${weaponDef.idString}_reload${reloadFullClip ? "_full" : ""}`;
                     if (this.isActivePlayer) {
                         UIManager.animateAction(
-                            translate("action_reloading"),
+                            LegacyBridge.translate("action_reloading"),
                             (reloadFullClip ? weaponDef.fullReloadTime : weaponDef.reloadTime) / (this.reloadMod === 0 ? 1 : this.reloadMod)
                         );
                     }
@@ -1078,9 +1079,9 @@ export class Player extends GameObject.derive(ObjectCategory.Player) {
                     this.healingParticlesEmitter.active = true;
                     if (this.isActivePlayer) {
                         UIManager.animateAction(
-                            translate(
+                            LegacyBridge.translate(
                                 `action_${itemDef.idString}_use` as TranslationKeys,
-                                { item: translate(itemDef.idString as TranslationKeys) }
+                                { item: LegacyBridge.translate(itemDef.idString as TranslationKeys) }
                             ),
                             itemDef.useTime / PerkManager.mapOrDefault(PerkIds.FieldMedic, ({ usageMod }) => usageMod, 1)
                         );
@@ -1090,7 +1091,7 @@ export class Player extends GameObject.derive(ObjectCategory.Player) {
                 case PlayerActions.Revive: {
                     if (this.isActivePlayer) {
                         UIManager.animateAction(
-                            translate("action_reviving"),
+                            LegacyBridge.translate("action_reviving"),
                             GameConstants.player.reviveTime / PerkManager.mapOrDefault(PerkIds.FieldMedic, ({ usageMod }) => usageMod, 1)
                         );
                     }
@@ -1568,10 +1569,10 @@ export class Player extends GameObject.derive(ObjectCategory.Player) {
             container.children(".item-image").attr("src", `./img/game/loot/${def.idString}.svg`);
             container.children(".item-name").attr("style", `color: ${def.level >= (Game.gameModeDef.maxEquipmentLevel ?? 3) ? "#ff9900" : "#ffffff"};`);
 
-            let itemTooltip = translate(def.idString as TranslationKeys);
+            let itemTooltip = LegacyBridge.translate(def.idString as TranslationKeys);
             if (def.defType === DefinitionType.Armor) {
-                itemTooltip = translate("tt_reduces", {
-                    item: `<b>${translate(def.idString as TranslationKeys)}</b><br>`,
+                itemTooltip = LegacyBridge.translate("tt_reduces", {
+                    item: `<b>${LegacyBridge.translate(def.idString as TranslationKeys)}</b><br>`,
                     percent: (def.damageReduction * 100).toString()
                 });
             }

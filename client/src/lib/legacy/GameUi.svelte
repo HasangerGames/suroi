@@ -2,11 +2,15 @@
   import { onMount } from "svelte";
   import { asset } from "$app/paths";
   import Icon from "$lib/components/Icon.svelte";
-  import { m } from "$lib/paraglide/messages";
   import { CustomTeamManager } from "$lib/scripts/managers/customTeamManager.svelte";
   import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
   import { requestFullscreen } from "$lib/scripts/utils/misc";
   import { gameUi } from "./GameUi.svelte.ts";
+  import { getTranslationContext } from "$lib/scripts/translations/translations";
+  import { page } from "$app/state";
+
+  const translate = getTranslationContext(page.data);
+  LegacyBridge.translate = translate;
 
   onMount(async() => {
     const { Game } = await import("$lib/scripts/game");
@@ -95,12 +99,12 @@
         <button id="btn-spectate-previous" class="btn btn-lg btn-primary px-4!">
           <Icon src="lucide:arrow-left" />
         </button>
-        <button id="btn-report" class="btn btn-lg btn-danger">{m.btn_report()}</button>
+        <button id="btn-report" class="btn btn-lg btn-danger">{translate("btn_report")}</button>
         <button id="btn-spectate-next" class="btn btn-lg btn-primary">
           <Icon src="lucide:arrow-right" />
         </button>
-        <button id="btn-spectate-kill-leader" class="btn btn-lg btn-secondary">{m.spectate_kill_leader()}</button>
-        <button id="btn-spectate-menu" class="btn btn-lg btn-secondary" onclick={LegacyBridge.endGame}>{m.btn_menu()}</button>
+        <button id="btn-spectate-kill-leader" class="btn btn-lg btn-secondary">{translate("spectate_kill_leader")}</button>
+        <button id="btn-spectate-menu" class="btn btn-lg btn-secondary" onclick={LegacyBridge.endGame}>{translate("btn_menu")}</button>
       </div>
     </div>
 
@@ -112,7 +116,7 @@
       <!-- Kill leader -->
       <div id="ui-kill-leader">
         <div id="kill-leader-leader-container" class="flex gap-2 items-center">
-          <span id="kill-leader-leader">{m.msg_waiting_for_leader()}</span>
+          <span id="kill-leader-leader">{translate("msg_waiting_for_leader")}</span>
           <Icon src="lucide:crown" />
           <span id="kill-leader-kills-counter">0</span>
         </div>
@@ -216,7 +220,7 @@
 
       <!-- Name of player being spectated & spectate controls toggle -->
       <div id="spectating-msg">
-        <span>{m.msg_spectating()}</span> <span id="spectating-msg-player"></span>
+        <span>{translate("msg_spectating")}</span> <span id="spectating-msg-player"></span>
         <button id="btn-spectate-options" class="btn btn-lg btn-primary">
           <i id="btn-spectate-options-icon" class="fa-solid fa-eye-slash"></i>
         </button>
@@ -230,7 +234,7 @@
       <!-- Screen recording indicator -->
       <div id="recording-pill" style="display: none">
         <i class="fa-solid fa-video" style="margin-top: -2px"></i>
-        <span>{m.recording()}</span>
+        <span>{translate("recording")}</span>
         <span id="recording-time">0:00</span>
         <button id="stop-recording-button"><i class="fa-solid fa-stop"></i></button>
       </div>
@@ -328,14 +332,14 @@
       <!-- Win/death message -->
       <div id="game-over-top-screen">
         <img id="chicken-dinner" src={asset("/img/game/emotes/chicken_dinner.svg")}>
-        <h1 id="game-over-text" class="modal-item">{m.msg_you_died()}</h1>
+        <h1 id="game-over-text" class="modal-item">{translate("msg_you_died")}</h1>
         <div id="game-over-rank-and-team-kills-holder">
           <div id="game-over-rank-container">
-            <span>{m.msg_your_rank()}</span>
+            <span>{translate("msg_your_rank")}</span>
             <span id="game-over-rank" class="modal-item"></span>
           </div>
           <div id="game-over-team-kills-container">
-            <span id="game-over-team-kills">{m.msg_kills()}</span>
+            <span id="game-over-team-kills">{translate("msg_kills")}</span>
           </div>
         </div>
       </div>
@@ -345,8 +349,8 @@
 
       <!-- Buttons -->
       <div class="modal-item" id="game-over-buttons-holder">
-        <button class="btn btn-lg btn-darken btn-primary" id="btn-menu" onclick={LegacyBridge.endGame}>{m.btn_menu()}</button>
-        <button class="btn btn-lg btn-darken btn-secondary" id="btn-spectate">{m.spectate()}</button>
+        <button class="btn btn-lg btn-darken btn-primary" id="btn-menu" onclick={LegacyBridge.endGame}>{translate("btn_menu")}</button>
+        <button class="btn btn-lg btn-darken btn-secondary" id="btn-spectate">{translate("spectate")}</button>
       </div>
     </div>
   </div>
@@ -359,16 +363,16 @@
 {#if gameUi.activeModal === "gameMenu"}
   <div class="ui-container p-4 fixed top-1/2 left-1/2 -translate-1/2 w-xs flex flex-col gap-1 items-stretch *:button *:relative *:inline *:text-center">
     <button class="bg-gray-600" onclick={() => gameUi.activeModal = "settings"}>
-      <Icon src="lucide:settings" class="absolute left-4" /> {m.settings()}
+      <Icon src="lucide:settings" class="absolute left-4" /> {translate("settings")}
     </button>
     <button class="bg-gray-600" onclick={() => { requestFullscreen(); gameUi.activeModal = undefined; }}>
-      <Icon src="lucide:maximize" class="absolute left-4" /> {m.fullscreen()}
+      <Icon src="lucide:maximize" class="absolute left-4" /> {translate("fullscreen")}
     </button>
     <button class="bg-blue-600" onclick={() => gameUi.activeModal = undefined}>
-      <Icon src="lucide:play" class="absolute left-4" /> {m.resume()}
+      <Icon src="lucide:play" class="absolute left-4" /> {translate("resume")}
     </button>
     <button class="bg-red-500" onclick={LegacyBridge.endGame}>
-      <Icon src="lucide:square-arrow-right-exit" class="absolute left-4" /> {m.quit()}
+      <Icon src="lucide:square-arrow-right-exit" class="absolute left-4" /> {translate("quit")}
     </button>
   </div>
 {/if}
@@ -376,15 +380,15 @@
 <!-- Report modal -->
 <div class="modal dialog" id="report-modal" style="display: {gameUi.activeModal === "report" ? "unset" : "none"}">
   <div class="dialog-header">
-    <h3><span style="font-weight: 600">{m.report_reporting()}</span><span id="reporting-name"></span></h3>
+    <h3><span style="font-weight: 600">{translate("report_reporting")}</span><span id="reporting-name"></span></h3>
     <button class="dialog-close-btn" onclick={() => gameUi.activeModal = undefined}><Icon src="lucide:x" /></button>
   </div>
   <div id="report-modal-content">
     <div id="report-id-container">
-      <span>{m.report_id()}</span>
+      <span>{translate("report_id")}</span>
       <span id="report-id"></span>
     </div>
-    <span>{@html m.report_instructions()}</span>
+    <span>{@html translate("report_instructions")}</span>
   </div>
 </div>
 
@@ -396,7 +400,7 @@
     <div id="warning-modal-agree-options" style="display: none">
       <br><br>
       <input type="checkbox" class="regular-checkbox" id="warning-modal-agree-checkbox">
-      <label for="warning-modal-agree-checkbox">{m.punishment_warn_agreement()}</label>
+      <label for="warning-modal-agree-checkbox">{translate("punishment_warn_agreement")}</label>
       <br><br>
       <button class="btn btn-lg btn-darken btn-primary btn-disabled" id="warning-continue-btn" style="width: 100%"><strong>Continue</strong></button>
     </div>
@@ -407,7 +411,7 @@
 <div class="modal dialog ui-container bg-suroi-black-transparent" id="settings-menu" style="display: {gameUi.activeModal === "settings" ? "unset" : "none"}">
   <!-- Header -->
   <div class="dialog-header">
-    <h3 class="text-xl font-bold flex items-center gap-2"><Icon src="lucide:settings" /> {m.settings()}</h3>
+    <h3 class="text-xl font-bold flex items-center gap-2"><Icon src="lucide:settings" /> {translate("settings")}</h3>
     <button class="dialog-close-btn" onclick={() => gameUi.activeModal = undefined}><Icon src="lucide:x" /></button>
   </div>
 
@@ -415,13 +419,13 @@
   <div id="settings-tabs-container">
     <!-- Tab buttons -->
     <div class="tab-bar *:flex *:items-center *:gap-2" id="settings-tab-bar">
-      <button class="tab active" id="tab-volume"><Icon src="lucide:volume-2" /> {m.settings_volume()}</button>
-      <button class="tab" id="tab-keybinds"><Icon src="lucide:keyboard" /> {m.settings_keybinds()}</button>
-      <button class="tab" id="tab-graphics"><Icon src="lucide:monitor" /> {m.settings_graphics()}</button>
-      <button class="tab" id="tab-cooler-graphics"><Icon src="lucide:wand-sparkles" /> {m.settings_cooler_graphics()}</button>
-      <button class="tab" id="tab-interface"><Icon src="lucide:list" /> {m.settings_interface()}</button>
-      <button class="tab" id="tab-mobile"><Icon src="lucide:tablet-smartphone" /> {m.settings_mobile()}</button>
-      <button class="tab" id="tab-import-export"><Icon src="lucide:file-output" /> {m.settings_save_load()}</button>
+      <button class="tab active" id="tab-volume"><Icon src="lucide:volume-2" /> {translate("settings_volume")}</button>
+      <button class="tab" id="tab-keybinds"><Icon src="lucide:keyboard" /> {translate("settings_keybinds")}</button>
+      <button class="tab" id="tab-graphics"><Icon src="lucide:monitor" /> {translate("settings_graphics")}</button>
+      <button class="tab" id="tab-cooler-graphics"><Icon src="lucide:wand-sparkles" /> {translate("settings_cooler_graphics")}</button>
+      <button class="tab" id="tab-interface"><Icon src="lucide:list" /> {translate("settings_interface")}</button>
+      <button class="tab" id="tab-mobile"><Icon src="lucide:tablet-smartphone" /> {translate("settings_mobile")}</button>
+      <button class="tab" id="tab-import-export"><Icon src="lucide:file-output" /> {translate("settings_save_load")}</button>
     </div>
 
     <!-- Tabs -->
@@ -430,39 +434,39 @@
       <div class="tab-content active" id="tab-volume-content">
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_master_volume()}</span>
+            <span class="setting-title">{translate("settings_master_volume")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="1" min="0" id="slider-master-volume" step="0.1" value="1">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_sfx_volume()}</span>
+            <span class="setting-title">{translate("settings_sfx_volume")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="1" min="0" id="slider-sfx-volume" step="0.1" value="1">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_ambience_volume()}</span>
+            <span class="setting-title">{translate("settings_ambience_volume")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="1" min="0" id="slider-ambience-volume" step="0.1" value="1">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_music_volume()}</span>
+            <span class="setting-title">{translate("settings_music_volume")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="1" min="0" id="slider-music-volume" step="0.1" value="1">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_old_menu_music()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_old_menu_music")} <i>*</i></span>
             <input type="checkbox" id="toggle-old-music">
           </label>
         </div>
-        <i class="text-red-600">{m.settings_require_reload()}</i>
+        <i class="text-red-600">{translate("settings_require_reload")}</i>
       </div>
 
       <!-- Keybinds tab -->
@@ -472,7 +476,7 @@
       <div class="tab-content" id="tab-graphics-content" style="display: none">
         <div class="modal-item select-setting">
           <label>
-            <span class="setting-title">{m.settings_render_mode()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_render_mode")} <i>*</i></span>
             <select id="render-mode-select">
               <option value="webgl1">WebGL 1</option>
               <option value="webgl2">WebGL 2</option>
@@ -482,9 +486,9 @@
         </div>
         <div class="modal-item select-setting">
           <label>
-            <span class="setting-title">{m.settings_render_resolution()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_render_resolution")} <i>*</i></span>
             <select id="render-res-select">
-              <option value="auto">{m.settings_render_resolution_auto()}</option>
+              <option value="auto">{translate("settings_render_resolution_auto")}</option>
               <option value="0.5">0.5</option>
               <option value="1">1</option>
               <option value="2">2</option>
@@ -494,49 +498,49 @@
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_hires_textures()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_hires_textures")} <i>*</i></span>
             <input type="checkbox" id="toggle-high-res">
           </label>
         </div>
         <div id="alt-texture-loading-item" class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_alt_texture_loading()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_alt_texture_loading")} <i>*</i></span>
             <input type="checkbox" id="toggle-alt-texture-loading">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_ambient_particles()}</span>
+            <span class="setting-title">{translate("settings_ambient_particles")}</span>
             <input type="checkbox" id="toggle-ambient-particles">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_antialias()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_antialias")} <i>*</i></span>
             <input type="checkbox" id="toggle-antialias">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_movement_smoothing()}</span>
+            <span class="setting-title">{translate("settings_movement_smoothing")}</span>
             <input type="checkbox" id="toggle-movement-smoothing">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_responsive_rotation()}</span>
+            <span class="setting-title">{translate("settings_responsive_rotation")}</span>
             <input type="checkbox" id="toggle-responsive-rotation">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_camera_shake()}</span>
+            <span class="setting-title">{translate("settings_camera_shake")}</span>
             <input type="checkbox" id="toggle-camera-shake">
           </label>
         </div>
         <div class="modal-item select-setting">
           <label>
-            <span class="setting-title">{m.settings_record_res()}</span>
+            <span class="setting-title">{translate("settings_record_res")}</span>
             <select id="record-res-select">
               <option value="480p">480p</option>
               <option value="720p">720p</option>
@@ -545,38 +549,38 @@
             </select>
           </label>
         </div>
-        <i class="text-red-600">{m.settings_require_reload()}</i>
+        <i class="text-red-600">{translate("settings_require_reload")}</i>
       </div>
 
       <!-- Cooler graphics tab -->
       <div class="tab-content" id="tab-cooler-graphics-content" style="display: none">
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_cooler_graphics()}</span>
+            <span class="setting-title">{translate("settings_cooler_graphics")}</span>
             <input type="checkbox" id="toggle-cooler-graphics">
           </label>
         </div>
         <div class="modal-item checkbox-setting" style="margin-left: 20px;">
           <label>
-            <span class="setting-title">{m.settings_explosion_shockwaves()}</span>
+            <span class="setting-title">{translate("settings_explosion_shockwaves")}</span>
             <input type="checkbox" id="toggle-cooler-explosions">
           </label>
         </div>
         <div class="modal-item checkbox-setting" style="margin-left: 20px;">
           <label>
-            <span class="setting-title">{m.settings_bullet_trail_bloom()}</span>
+            <span class="setting-title">{translate("settings_bullet_trail_bloom")}</span>
             <input type="checkbox" id="toggle-cooler-bullet-trails">
           </label>
         </div>
         <div class="modal-item checkbox-setting" style="margin-left: 20px;">
           <label>
-            <span class="setting-title">{m.settings_blood_splatter()}</span>
+            <span class="setting-title">{translate("settings_blood_splatter")}</span>
             <input type="checkbox" id="toggle-cooler-blood">
           </label>
         </div>
         <div class="modal-item checkbox-setting" style="margin-left: 20px;">
           <label>
-            <span class="setting-title">{m.settings_cooler_weapon_gas()}</span>
+            <span class="setting-title">{translate("settings_cooler_weapon_gas")}</span>
             <input type="checkbox" id="toggle-cooler-weapon-gas">
           </label>
         </div>
@@ -586,136 +590,136 @@
       <div class="tab-content" id="tab-interface-content" style="display: none">
         <div class="modal-item" id="ui-scale-container">
           <label>
-            <span class="setting-title">{m.settings_interface_scale()}</span>
+            <span class="setting-title">{translate("settings_interface_scale")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="2" min="0.1" id="slider-ui-scale" step="0.05">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_minimap_opacity()}</span>
+            <span class="setting-title">{translate("settings_minimap_opacity")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="1" min="0.1" id="slider-minimap-transparency" step="0.1">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_fs_map_opacity()}</span>
+            <span class="setting-title">{translate("settings_fs_map_opacity")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="1" min="0.1" id="slider-big-map-transparency" step="0.1">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_hide_minimap()}</span>
+            <span class="setting-title">{translate("settings_hide_minimap")}</span>
             <input type="checkbox" id="toggle-hide-minimap">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_blur_splash()}</span>
+            <span class="setting-title">{translate("settings_blur_splash")}</span>
             <input type="checkbox" id="toggle-blur-splash">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_hide_rules()}</span>
+            <span class="setting-title">{translate("settings_hide_rules")}</span>
             <input type="checkbox" id="toggle-hide-rules">
           </label>
         </div>
         <div class="modal-item checkbox-setting" style="display: none">
           <label>
-            <span class="setting-title">{m.settings_hide_qq()}</span>
+            <span class="setting-title">{translate("settings_hide_qq")}</span>
             <input type="checkbox" id="toggle-hide-qq">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_warn_before_leaving()}</span>
+            <span class="setting-title">{translate("settings_warn_before_leaving")}</span>
             <input type="checkbox" id="toggle-leave-warning">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_show_fps()}</span>
+            <span class="setting-title">{translate("settings_show_fps")}</span>
             <input type="checkbox" id="toggle-fps">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_show_ping()}</span>
+            <span class="setting-title">{translate("settings_show_ping")}</span>
             <input type="checkbox" id="toggle-ping">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_show_inout()}</span>
+            <span class="setting-title">{translate("settings_show_inout")}</span>
             <input type="checkbox" id="toggle-inout">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_show_coordinates()}</span>
+            <span class="setting-title">{translate("settings_show_coordinates")}</span>
             <input type="checkbox" id="toggle-pos">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_anon_names()}</span>
+            <span class="setting-title">{translate("settings_anon_names")}</span>
             <input type="checkbox" id="toggle-anonymous-player">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_hide_emotes()}</span>
+            <span class="setting-title">{translate("settings_hide_emotes")}</span>
             <input type="checkbox" id="toggle-hide-emote">
           </label>
         </div>
         <div class="modal-item checkbox-setting" id="toggle-text-kill-feed-option">
           <label>
-            <span class="setting-title">{m.settings_text_killfeed()}</span>
+            <span class="setting-title">{translate("settings_text_killfeed")}</span>
             <input type="checkbox" id="toggle-text-kill-feed">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_colored_weapon_slots()}</span>
+            <span class="setting-title">{translate("settings_colored_weapon_slots")}</span>
             <input type="checkbox" id="toggle-colored-slots">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_weapon_compare()}</span>
+            <span class="setting-title">{translate("settings_weapon_compare")}</span>
             <input type="checkbox" id="toggle-weapon-comparison">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_weapon_compare_condensed()}</span>
+            <span class="setting-title">{translate("settings_weapon_compare_condensed")}</span>
             <input type="checkbox" id="toggle-weapon-comparison-condensed">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_scope_looping()}</span>
+            <span class="setting-title">{translate("settings_scope_looping")}</span>
             <input type="checkbox" id="toggle-scope-looping">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_draw_hud()}</span>
+            <span class="setting-title">{translate("settings_draw_hud")}</span>
             <input type="checkbox" id="toggle-draw-hud">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_autopickup()}</span>
+            <span class="setting-title">{translate("settings_autopickup")}</span>
             <input type="checkbox" id="toggle-autopickup">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_autopickup_dual_guns()}</span>
+            <span class="setting-title">{translate("settings_autopickup_dual_guns")}</span>
             <input type="checkbox" id="toggle-autopickup-dual-guns">
           </label>
         </div>
@@ -726,134 +730,134 @@
         <div class="modal-item">
           <button class="btn btn-darken btn-lg btn-secondary" id="import-settings-btn">
             <i class="fa-solid fa-file-import"></i>
-            <span>{m.settings_load_settings()}</span>
+            <span>{translate("settings_load_settings")}</span>
           </button>
         </div>
         <div class="modal-item">
           <button class="btn btn-darken btn-lg btn-secondary" id="export-settings-btn">
             <i class="fa-solid fa-file-export"></i>
-            <span>{m.settings_copy_settings()}</span>
+            <span>{translate("settings_copy_settings")}</span>
           </button>
         </div>
         <div class="modal-item">
           <button class="btn btn-darken btn-lg btn-danger" id="reset-settings-btn">
             <Icon src="lucide:trash" />
-            <span>{m.settings_reset_settings()}</span>
+            <span>{translate("settings_reset_settings")}</span>
           </button>
         </div>
       </div>
 
       <!-- Mobile tab -->
       <div class="tab-content" id="tab-mobile-content" style="display: none">
-        <i class="text-red-600">{m.settings_require_reload()}</i>
+        <i class="text-red-600">{translate("settings_require_reload")}</i>
         <div class="modal-item">
           <button style="margin-bottom: 10px;" class="btn btn-lg btn-darken btn-secondary"
-            onclick={() => location.reload()}><Icon src="lucide:refresh-cw" /> {m.settings_reload()}</button>
+            onclick={() => location.reload()}><Icon src="lucide:refresh-cw" /> {translate("settings_reload")}</button>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_mobile_controls()}</span>
+            <span class="setting-title">{translate("settings_mobile_controls")}</span>
             <input type="checkbox" id="toggle-mobile-controls">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_joystick_size()}</span>
+            <span class="setting-title">{translate("settings_joystick_size")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="400" min="25" id="slider-joystick-size" step="25">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_joystick_opacity()}</span>
+            <span class="setting-title">{translate("settings_joystick_opacity")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="1" min="0.1" id="slider-joystick-transparency" step="0.1">
           </label>
         </div>
         <div class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_left_joystick_color()}</span>
+            <span class="setting-title">{translate("settings_left_joystick_color")}</span>
             <input type="color" style="margin-right: 135px" id="left-joystick-color-picker">
           </label>
         </div>
         <div style="margin-top: 25px" class="modal-item">
           <label>
-            <span class="setting-title">{m.settings_right_joystick_color()}</span>
+            <span class="setting-title">{translate("settings_right_joystick_color")}</span>
             <input type="color" style="margin-right: 135px" id="right-joystick-color-picker">
           </label>
         </div>
         <div class="modal-item checkbox-setting" style="margin-top: 25px">
           <label>
-            <span class="setting-title">{m.settings_gyro_angle()}</span>
+            <span class="setting-title">{translate("settings_gyro_angle")}</span>
             <span class="range-input-value"></span>
             <input type="range" max="45" min="0" id="slider-gyro-angle" step="1">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_switch_joysticks()}</span>
+            <span class="setting-title">{translate("settings_switch_joysticks")}</span>
             <input type="checkbox" id="toggle-mobile-joysticks">
           </label>
         </div>
         <p style="color: red; font-size: 15px"><i id="mb-joystick-info"></i></p>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_autopickup()}</span>
+            <span class="setting-title">{translate("settings_autopickup")}</span>
             <input type="checkbox" id="toggle-auto-pickup">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_lock_joysticks()}</span>
+            <span class="setting-title">{translate("settings_lock_joysticks")}</span>
             <input type="checkbox" id="toggle-mobile-joystick-lock">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_haptics()}</span>
+            <span class="setting-title">{translate("settings_haptics")}</span>
             <input type="checkbox" id="toggle-haptics">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-              <span class="setting-title">{m.settings_shake_to_reload()}</span>
+              <span class="setting-title">{translate("settings_shake_to_reload")}</span>
               <input type="checkbox" id="toggle-shake-to-reload">
           </label>
         </div>
         <div class="modal-item">
           <label>
-              <span class="setting-title">{m.settings_shake_count()}</span>
+              <span class="setting-title">{translate("settings_shake_count")}</span>
               <span class="range-input-value"></span>
               <input type="range" max="10" min="2" id="slider-shake-count" step="1">
           </label>
         </div>
         <div class="modal-item">
           <label>
-              <span class="setting-title">{m.settings_shake_force()}</span>
+              <span class="setting-title">{translate("settings_shake_force")}</span>
               <span class="range-input-value"></span>
               <input type="range" max="30" min="1" id="slider-shake-force" step="1">
           </label>
         </div>
         <div class="modal-item">
           <label>
-              <span class="setting-title">{m.settings_shake_delay()}</span>
+              <span class="setting-title">{translate("settings_shake_delay")}</span>
               <span class="range-input-value"></span>
               <input type="range" max="500" min="10" id="slider-shake-delay" step="10">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_hires_textures()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_hires_textures")} <i>*</i></span>
             <input type="checkbox" id="toggle-high-res-mobile">
           </label>
         </div>
         <div class="modal-item checkbox-setting">
           <label>
-            <span class="setting-title">{m.settings_antialias()} <i>*</i></span>
+            <span class="setting-title">{translate("settings_antialias")} <i>*</i></span>
             <input type="checkbox" id="toggle-antialias-mobile">
           </label>
         </div>
-        <i class="text-red-600">{m.settings_performance_warning()}</i>
+        <i class="text-red-600">{translate("settings_performance_warning")}</i>
       </div>
     </div>
   </div>
@@ -863,7 +867,7 @@
 <div class="modal dialog persistent-scrollbar ui-container bg-suroi-black-transparent max-w-[826px]" style="display: {gameUi.activeModal === "loadout" ? "unset" : "none"}">
   <!-- Header -->
   <div class="dialog-header">
-    <h3 class="text-xl font-bold flex items-center gap-2"><Icon src="lucide:shirt" /> {m.loadout()}</h3>
+    <h3 class="text-xl font-bold flex items-center gap-2"><Icon src="lucide:shirt" /> {translate("loadout")}</h3>
     <button class="dialog-close-btn" onclick={() => gameUi.activeModal = undefined}><Icon src="lucide:x" /></button>
   </div>
 
@@ -871,11 +875,11 @@
   <div id="customize-tabs-container">
     <!-- Tab buttons -->
     <div class="tab-bar *:flex *:items-center *:gap-2" id="customize-tab-bar">
-      <button class="tab active" id="tab-skins"><Icon src="lucide:shirt" /> {m.loadout_skins()}</button>
-      <button class="tab" id="tab-emotes"><Icon src="lucide:smile" /> {m.loadout_emotes()}</button>
-      <button class="tab" id="tab-crosshairs"><Icon src="lucide:crosshair" /> {m.loadout_crosshairs()}</button>
-      <button class="tab" id="tab-badges"><Icon src="lucide:badge" /> {m.loadout_badges()}</button>
-      <button class="tab" id="tab-special" style="display: none"><Icon src="lucide:code" /> {m.loadout_special()}</button>
+      <button class="tab active" id="tab-skins"><Icon src="lucide:shirt" /> {translate("loadout_skins")}</button>
+      <button class="tab" id="tab-emotes"><Icon src="lucide:smile" /> {translate("loadout_emotes")}</button>
+      <button class="tab" id="tab-crosshairs"><Icon src="lucide:crosshair" /> {translate("loadout_crosshairs")}</button>
+      <button class="tab" id="tab-badges"><Icon src="lucide:badge" /> {translate("loadout_badges")}</button>
+      <button class="tab" id="tab-special" style="display: none"><Icon src="lucide:code" /> {translate("loadout_special")}</button>
     </div>
 
     <!-- Tabs -->
@@ -921,30 +925,30 @@
             <div id="crosshair-image"></div>
           </div>
           <div id="crosshair-controls">
-            <span id="crosshair-controls-disabled" style="display: none">{m.loadout_crosshairs_default()}</span>
+            <span id="crosshair-controls-disabled" style="display: none">{translate("loadout_crosshairs_default")}</span>
             <div class="modal-item">
               <label>
-                <span class="setting-title">{m.loadout_crosshairs_size()}</span>
+                <span class="setting-title">{translate("loadout_crosshairs_size")}</span>
                 <span class="range-input-value"></span>
                 <input type="range" max="5" min="0.5" id="slider-crosshair-size" step="0.1">
               </label>
             </div>
             <div class="modal-item">
               <label>
-                <span class="setting-title">{m.loadout_crosshairs_color()}</span>
+                <span class="setting-title">{translate("loadout_crosshairs_color")}</span>
                 <input type="color" id="crosshair-color-picker" value="#000000">
               </label>
             </div>
             <div class="modal-item">
               <label>
-                <span class="setting-title">{m.loadout_crosshairs_stroke_size()}</span>
+                <span class="setting-title">{translate("loadout_crosshairs_stroke_size")}</span>
                 <span class="range-input-value"></span>
                 <input type="range" max="0.2" min="0" id="slider-crosshair-stroke-size" step="0.005">
               </label>
             </div>
             <div class="modal-item">
               <label>
-                <span class="setting-title">{m.loadout_crosshairs_stroke_color()}</span>
+                <span class="setting-title">{translate("loadout_crosshairs_stroke_color")}</span>
                 <input type="color" id="crosshair-stroke-picker" value="#000000">
               </label>
             </div>
@@ -1008,7 +1012,7 @@
 {#if gameUi.activeModal === "partners"}
   <div class="modal dialog ui-container max-w-[900px]">
     <div class="dialog-header">
-      <h3>{m.partners()}</h3>
+      <h3>{translate("partners")}</h3>
       <button class="dialog-close-btn" onclick={() => gameUi.activeModal = undefined}><Icon src="lucide:x" /></button>
     </div>
     <div id="partners-list" class="persistent-scrollbar">
@@ -1038,8 +1042,8 @@
       <a href="https://wackagames.com" target="_blank">WackaGames</a>
     </div>
     <div id="partners-contact">
-      <span>{m.msg_contact()}</span>
-      <a class="button bg-blue-500 text-white!" href="mailto:support@suroi.io">{m.contact()}</a>
+      <span>{translate("msg_contact")}</span>
+      <a class="button bg-blue-500 text-white!" href="mailto:support@suroi.io">{translate("contact")}</a>
     </div>
   </div>
 {/if}

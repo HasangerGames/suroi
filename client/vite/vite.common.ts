@@ -1,4 +1,3 @@
-import { paraglideVitePlugin } from "@inlang/paraglide-js";
 import adapter from "@sveltejs/adapter-auto";
 import { enhancedImages } from "@sveltejs/enhanced-img";
 import { sveltekit } from "@sveltejs/kit/vite";
@@ -9,6 +8,7 @@ import pkg from "../../package.json";
 import { audioSpritesheet } from "./plugins/audio-spritesheet-plugin";
 import { imageSpritesheet } from "./plugins/image-spritesheet-plugin";
 import { teamSocket } from "./plugins/team-socket-plugin";
+import { translations } from "./plugins/translations-plugin";
 
 const commonConfig: UserConfig = {
     server: {
@@ -23,20 +23,13 @@ const commonConfig: UserConfig = {
         host: "0.0.0.0"
     },
     plugins: [
-		tailwindcss(),
-        paraglideVitePlugin({
-            project: "./project.inlang",
-            outdir: "./src/lib/paraglide",
-            strategy: ["url", "cookie", "baseLocale"]
-        }),
-        enhancedImages(),
-		sveltekit({
+  		sveltekit({
 			compilerOptions: {
 				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
 				runes: ({ filename }) => filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
-                experimental: {
-                    async: true
-                }
+                      experimental: {
+                          async: true
+                      }
 			},
 
 			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
@@ -50,6 +43,9 @@ const commonConfig: UserConfig = {
 			    "$common/*": "../common/src/*"
 		    }
 		}),
+		tailwindcss(),
+		translations(),
+        enhancedImages(),
         imageSpritesheet(),
         audioSpritesheet(),
         teamSocket(),

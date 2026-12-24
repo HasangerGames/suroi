@@ -207,7 +207,7 @@ necessary):
 - keys of key-value pairs (i.e. the part before `:`)
 - values that are `true` or `false` (they must remain in
 English)
-- text inside `<>` (for example `<br>`, `{reason}`, `{player}`,
+- text inside `<>` (for example `<br>`, `{reason}`, `$player$`,
 `</li>`. These can be either HTML tags or variables.)
 - escape sequences a.k.a. a single character after a backslash
 (`\`), such as `\n`
@@ -264,7 +264,7 @@ These keys are used in translatable texts. Most of them are just
 simple texts, but there are some, that contain words like this:
 `<something>`. These "words" are called *variables*. Unless stated
 otherwise (via comments), these are special pieces of the text,
-as they are replaced with corresponding items, i.e. `{player}`
+as they are replaced with corresponding items, i.e. `$player$`
 is replaced with the name of the player, `{item}` is replaced
 with the usable item, etc.
 Note: You **can move** these *variables* around in the text, if
@@ -273,13 +273,13 @@ remove them.
 ### Example:
 Original:
 ```
-"action_revive": "Revive {player}"
+"action_revive": "Revive $player$"
 ```
 Translated example (Hungarian):
 ```
-"action_revive": "{player} újraélesztése"
+"action_revive": "$player$ újraélesztése"
 ```
-Note the changed position of the `{player}` variable.
+Note the changed position of the `$player$` variable.
 **IMPORTANT**: You should **never** remove variables, as they
 can break the translations.
 
@@ -317,7 +317,7 @@ their meanings:
 - `"kf_message"` - this key is used in the killfeed, whenever a
 player gets a kill. This key contains 6 variables, their
 meanings:
-	- `{player}` - this will be replaced with the name of the
+	- `$player$` - this will be replaced with the name of the
 	player, who got the kill
 	- `<finally>` - this will be optionally replaced with the
 	key `"finally"` when appropriate

@@ -3,7 +3,7 @@
   import { innerHeight, innerWidth } from "svelte/reactivity/window";
   import { fade, slide } from "svelte/transition";
   import { browser } from "$app/env";
-  import { invalidate } from "$app/navigation";
+  import { invalidate, invalidateAll } from "$app/navigation";
   import { asset } from "$app/paths";
   import { GameConstants } from "$common/constants";
   import { getBadgeIdString, isEmoteBadge } from "$common/definitions/emotes";
@@ -15,13 +15,15 @@
   import Skin from "$lib/components/Skin.svelte";
   import GameUi from "$lib/legacy/GameUi.svelte";
   import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
-  import { m } from "$lib/paraglide/messages";
   import { randomMarqueeText } from "$lib/scripts/data/marqueeTexts";
   import { CustomTeamManager } from "$lib/scripts/managers/customTeamManager.svelte";
   import { Config } from "$lib/scripts/utils/config";
   import { APP_VERSION } from "$lib/scripts/utils/constants";
   import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
   import { millisToTime } from "$lib/scripts/utils/misc";
+  import { getTranslationContext } from "$lib/scripts/translations/translations";
+  import { page } from "$app/state";
+  import type { TranslationsManifest } from "../../vite/plugins/translations-plugin";
 
   export const MenuUi = new (class MenuUi {
     state = $state<"menu" | "connecting" | "inGame">("menu");
@@ -33,6 +35,8 @@
     nicknameField = $state<HTMLSpanElement>();
 
     marqueeText = $state<string>();
+
+    selectedLanguage = $state<string>();
 
     noBlur = $state<boolean>();
 
@@ -47,13 +51,13 @@
 
     playButtonText = $derived((() => {
       if (CustomTeamManager.isLeader && CustomTeamManager.forceStart) {
-        return m.create_team_play();
+        return "create_team_play";
       } else if (CustomTeamManager.ready) {
-        return m.create_team_not_ready();
+        return "create_team_not_ready";
       } else if (CustomTeamManager.teamId !== undefined) {
-        return m.create_team_ready();
+        return "create_team_ready";
       } else {
-        return m.play();
+        return "play";
       }
     })());
   })();
@@ -64,6 +68,14 @@
   $effect(() => {
     Object.assign(MenuUi, data);
   });
+
+  function updateLanguage() {
+      document.cookie = `suroi_language=${MenuUi.selectedLanguage};`;
+      location.reload();
+  }
+
+  MenuUi.selectedLanguage = page.data.language;
+  const translate = getTranslationContext(page.data);
 
   function gameModeStyle(gameMode: GameMode | "any"): string | undefined {
     if (gameMode === "any") return;
@@ -125,9 +137,9 @@
             <div class="flex gap-2 items-center justify-center pr-5">
               <!-- TODO Replace with current skin -->
               <Skin idString="hasanger" class="scale-50 animate-spin [animation-duration:0.75s] origin-[calc(50%+6px)_50%]" />
-              <strong class="w-max">{MenuUi.connectingText ?? ""}</strong>
+              <strong class="w-max">{MenuUi.connectingText}</strong>
             </div>
-            <button type="button" class="button bg-blue-500" onclick={LegacyBridge.endGame}>{m.action_cancel()}</button>
+            <button type="button" class="button bg-blue-500" onclick={LegacyBridge.endGame}>{translate("action_cancel")}</button>
           </div>
         </div>
       {/if}
@@ -146,9 +158,9 @@
         <div class="flex gap-2 items-start p-2 rounded-md font-bold bg-yellow-500/75">
           <Icon src="lucide:triangle-alert" />
           <span>
-            {m.warning_hw_accel_1()}<br>
-            {m.warning_hw_accel_2()}<br>
-            <a target="_blank" href="https://www.computerhope.com/issues/ch002154.htm" class="underline">{m.warning_hw_accel_link()}</a>
+            {translate("warning_hw_accel_1")}<br>
+            {translate("warning_hw_accel_2")}<br>
+            <a target="_blank" href="https://www.computerhope.com/issues/ch002154.htm" class="underline">{translate("warning_hw_accel_link")}</a>
           </span>
         </div>
       {/if}
@@ -157,7 +169,7 @@
       {#if (innerWidth.current ?? 0) < (innerHeight.current ?? 0)}
         <div class="flex gap-2 p-2 rounded-md font-bold bg-suroi-gray/75">
           <Icon src="lucide:rotate-cw-square" />
-          {m.msg_rotate()}
+          {translate("msg_rotate")}
         </div>
       {/if}
 
@@ -212,26 +224,26 @@
         <!-- Custom team options -->
         <div class="skin-container [&>button]:px-2 [&>button]:py-1.5">
           {#if CustomTeamManager.teamId === undefined}
-            <button type="button" class="button bg-purple-600" onclick={() => CustomTeamManager.connect()}>{m.create_team()}</button>
-            <button type="button" class="button bg-purple-600" onclick={() => CustomTeamManager.joinTeam()}>{m.join_team()}</button>
+            <button type="button" class="button bg-purple-600" onclick={() => CustomTeamManager.connect()}>{translate("create_team")}</button>
+            <button type="button" class="button bg-purple-600" onclick={() => CustomTeamManager.joinTeam()}>{translate("join_team")}</button>
           {:else}
             <label class="flex items-center gap-2 text-shadow-lg font-bold">
-              {m.create_team_autofill()}
+              {translate("create_team_autofill")}
               <input type="checkbox" bind:checked={CustomTeamManager.autoFill} disabled={!CustomTeamManager.isLeader} class="toggle" />
             </label>
             <label class="flex items-center gap-2 text-shadow-lg font-bold">
-              {m.create_team_force_start()}
+              {translate("create_team_force_start")}
               <input type="checkbox" bind:checked={CustomTeamManager.forceStart} disabled={!CustomTeamManager.isLeader} class="toggle" />
             </label>
-            <button type="button" class="button bg-purple-600" onclick={() => CustomTeamManager.copyTeamLinkToClipboard()}><Icon src="lucide:copy" /> {m.copy_link()}</button>
-            <button type="button" class="button bg-red-500" onclick={() => CustomTeamManager.leaveTeam()}><Icon src="lucide:log-out" /> {m.leave_team()}</button>
+            <button type="button" class="button bg-purple-600" onclick={() => CustomTeamManager.copyTeamLinkToClipboard()}><Icon src="lucide:copy" /> {translate("copy_link")}</button>
+            <button type="button" class="button bg-red-500" onclick={() => CustomTeamManager.leaveTeam()}><Icon src="lucide:log-out" /> {translate("leave_team")}</button>
           {/if}
         </div>
       </div>
 
       <!-- Game selector -->
       <div class="w-full flex flex-col gap-3 max-h-96 px-2 py-1 overflow-y-scroll *:button *:select-none *:[&:has(>input:checked)]:ring-3 *:[&:has(>input:checked)]:ring-blue-300 *:[&:has(>input:disabled)]:brightness-60">
-        <button class="bg-stone-600 justify-center" onclick={() => invalidate("app:games")}><Icon src="lucide:refresh-cw" /> {m.refresh()}</button>
+        <button class="bg-stone-600 justify-center" onclick={() => invalidate("app:games")}><Icon src="lucide:refresh-cw" /> {translate("refresh")}</button>
 
         {#snippet gameIcons(gameMode: GameMode, teamMode: TeamMode, region: Region)}
           <img src={asset(GameModes[gameMode].playButton.image)} alt="Mode icon" class="w-8 drop-shadow-lg" draggable="false" />
@@ -257,32 +269,32 @@
               <select bind:value={MenuUi.newGameMode}>
                 {#each ["normal", "fall", "infection", "hunted"] as gameMode}
                   <option value={gameMode}>
-                    {m[`game_mode_${gameMode as GameMode}`]()}
+                    {translate(`game_mode_${gameMode as GameMode}`)}
                   </option>
                 {/each}
               </select>
 
               <select bind:value={MenuUi.newTeamMode}>
-                <option value="solo">{m.team_mode_solo()}</option>
-                <option value="duo">{m.team_mode_duo()}</option>
-                <option value="squad">{m.team_mode_squad()}</option>
-                <option value="duel">{m.team_mode_duel()}</option>
+                <option value="solo">{translate("team_mode_solo")}</option>
+                <option value="duo">{translate("team_mode_duo")}</option>
+                <option value="squad">{translate("team_mode_squad")}</option>
+                <option value="duel">{translate("team_mode_duel")}</option>
               </select>
 
               <select bind:value={MenuUi.newRegion}>
                 {#each Object.keys(Config.regions) as region}
                   <option value={region}>
-                    {m[`region_${region as Region}`]()}
+                    {translate(`region_${region as Region}`)}
                   </option>
                 {/each}
               </select>
             </div>
-            <span class="flex gap-1 items-center text-sm font-mono"><Icon src="lucide:plus" size={5} /> {m.new_game()}</span>
+            <span class="flex gap-1 items-center text-sm font-mono"><Icon src="lucide:plus" size={5} /> {translate("new_game")}</span>
           </div>
         </label>
 
-        {#each data.games as game}
-          <label style={gameModeStyle(game.gameMode)}>
+        {#each data.games as game (game.id)}
+          <label style={gameModeStyle(game.gameMode)} transition:slide>
             <!-- FIXME hard coded join window -->
             <input type="radio" bind:group={MenuUi.selectedGameId} value={game.id} class="sr-only" />
 
@@ -290,7 +302,7 @@
 
             <div class="flex flex-col gap-1">
               <span>
-                {m[`game_mode_${game.gameMode}`]()} · {m[`team_mode_${game.teamMode}`]()} · {m[`region_${game.region!}`]()}
+                {translate(`game_mode_${game.gameMode}`)} · {translate(`team_mode_${game.teamMode}`)} · {translate(`region_${game.region!}`)}
               </span>
               <span class="flex gap-2 items-center *:flex *:gap-1 font-mono text-sm">
                 <div>
@@ -304,17 +316,17 @@
                 <!-- {#if game.ping < 50}
                   <div class="text-green-300">
                     <SignalHigh class="w-5 h-5" />
-                    {game.ping} {m.milliseconds()}
+                    {game.ping} {translate("milliseconds")}
                   </div>
                 {:else if game.ping >= 50 && game.ping < 100}
                   <div class="text-yellow-300">
                     <SignalMedium class="w-5 h-5" />
-                    {game.ping} {m.milliseconds()}
+                    {game.ping} {translate("milliseconds")}
                   </div>
                 {:else}
                   <div class="text-red-300">
                     <SignalLow class="w-5 h-5" />
-                    {game.ping} {m.milliseconds()}
+                    {game.ping} {translate("milliseconds")}
                   </div>
                 {/if} -->
               </span>
@@ -325,9 +337,9 @@
 
       <!-- Play & Spectate buttons -->
       {#if MenuUi.selectedGameId !== undefined}
-        <div transition:slide class="w-full flex gap-2 text-xl">
-          <button class="button bg-blue-600 grow justify-center" onclick={() => LegacyBridge.play(data.games)}>{MenuUi.playButtonText}</button>
-          <button class="button bg-gray-600" disabled>{m.spectate()}</button>
+        <div transition:slide|global class="w-full flex gap-2 text-xl">
+          <button class="button bg-blue-600 grow justify-center" onclick={() => LegacyBridge.play()}>{translate(MenuUi.playButtonText)}</button>
+          <button class="button bg-gray-600" disabled>{translate("spectate")}</button>
         </div>
       {/if}
     </div>
@@ -344,8 +356,15 @@
         <a target="_blank" href="https://ko-fi.com/suroi"                class="bg-[#ff6433]"><Icon src="simple-icons:kofi"      size={7} /></a>
       </div>
       <div class="right-4">
-        <button class="button bg-blue-600" disabled>Sign Up</button>
-        <button class="button bg-gray-600" disabled>Log In</button>
+
+        <div class="button bg-gray-600 cursor-default">
+          <Icon src="lucide:globe" />
+          <select class="cursor-pointer" bind:value={MenuUi.selectedLanguage} onchange={updateLanguage}>
+            {#each Object.entries(page.data.translationsManifest as TranslationsManifest) as [id, info]}
+              <option value={id}>{info.flag} {info.name} [{info.percentage}]</option>
+            {/each}
+          </select>
+        </div>
       </div>
     </div>
 
@@ -353,13 +372,13 @@
     <div class="*:fixed *:bottom-4 *:ui-container *:px-4 *:py-2 *:rounded-lg">
       <div class="left-4">
         <a href="./changelog" target="_blank" rel="noopener noreferrer">v{APP_VERSION}</a> ·
-        <button class="focusable clickable" onclick={() => gameUi.activeModal = "partners"}>{m.partners()}</button> ·
-        <a href="./privacy" target="_blank" rel="noopener noreferrer">{m.privacy()}</a> ·
-        <a id="contact-link" href="mailto:support@suroi.io" target="_blank" rel="noopener noreferrer">{m.contact()}</a>
+        <button class="focusable clickable" onclick={() => gameUi.activeModal = "partners"}>{translate("partners")}</button> ·
+        <a href="./privacy" target="_blank" rel="noopener noreferrer">{translate("privacy")}</a> ·
+        <a id="contact-link" href="mailto:support@suroi.io" target="_blank" rel="noopener noreferrer">{translate("contact")}</a>
       </div>
       <div class="right-4">
-        {m.background_credits({ artist: data.background.artist })} ·
-        <a href="./credits" target="_blank">{m.full_credits()}</a>
+        {translate("background_credits", { artist: data.background.artist })} ·
+        <a href="./credits" target="_blank">{translate("full_credits")}</a>
       </div>
     </div>
   </div>

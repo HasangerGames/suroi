@@ -15,7 +15,6 @@ import { GameConsole } from "../console/gameConsole";
 import { Game } from "../game";
 import { DIFF_LAYER_HITBOX_OPACITY, PIXI_SCALE, TEAMMATE_COLORS } from "../utils/constants";
 import { drawGroundGraphics, drawHitbox, SuroiSprite, toPixiCoords } from "../utils/pixi";
-import { translate } from "../utils/translations";
 import type { Tween } from "../utils/tween";
 import { CameraManager } from "./cameraManager";
 import { GasManager, GasRender } from "./gasManager";
@@ -23,6 +22,7 @@ import { InputManager } from "./inputManager";
 import { PixiManager } from "./pixiManager";
 import { SoundManager } from "./soundManager";
 import { UIManager } from "./uiManager";
+import { LegacyBridge } from "../utils/legacyBridge";
 
 class MapManagerClass {
     private _expanded = false;
@@ -530,7 +530,7 @@ class MapManagerClass {
 
     updateFromPacket(mapPacket: MapData): void {
         console.log(`Joining game with seed: ${mapPacket.seed}`);
-        MenuUi.connectingText = translate("loading_joining_game");
+        MenuUi.connectingText = LegacyBridge.translate("loading_joining_game");
 
         const width = this._width = mapPacket.width;
         const height = this._height = mapPacket.height;

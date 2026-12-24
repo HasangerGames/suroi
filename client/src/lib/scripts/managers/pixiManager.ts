@@ -1,7 +1,6 @@
 import { Application, Assets, ColorMatrixFilter, Container, loadTextures, RendererType, Spritesheet, Texture, WebGLRenderer } from "pixi.js";
 import { GameModes } from "$common/definitions/gameModes";
 import { GameMode } from "$common/schemas/misc";
-import { m } from "$lib/paraglide/messages";
 import type { ImageSpritesheetImporter } from "../../../../vite/plugins/image-spritesheet-plugin";
 import { MenuUi } from "../../../routes/+page.svelte";
 import { GameConsole } from "../console/gameConsole";
@@ -12,6 +11,7 @@ import { EmoteWheelManager, MapPingWheelManager } from "./emoteWheelManager";
 import { InputManager } from "./inputManager";
 import { MapManager } from "./mapManager";
 import { UIManager } from "./uiManager";
+import { LegacyBridge } from "../utils/legacyBridge";
 
 class PixiManagerClass {
     readonly pixi = new Application();
@@ -147,7 +147,7 @@ class PixiManagerClass {
 
                 const resolvedCount = ++resolved;
                 const progress = `(${resolvedCount} / ${count})`;
-                MenuUi.connectingText = m.loading_spritesheets({ progress });
+                MenuUi.connectingText = LegacyBridge.translate("loading_spritesheets", { progress });
                 console.log(`Atlas ${image} loaded ${progress}`);
             } catch (e) {
                 ++resolved;

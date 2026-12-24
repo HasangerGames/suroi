@@ -32,7 +32,6 @@ import { Vec, type Vector } from "$common/utils/vector";
 import "pixi.js/prepare";
 import { invalidate } from "$app/navigation";
 import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
-import { m } from "$lib/paraglide/messages";
 import { setUpCommands } from "./console/commands";
 import { GameConsole } from "./console/gameConsole";
 import { defaultClientCVars } from "./console/variables";
@@ -66,7 +65,7 @@ import type { DebugMenu } from "./utils/debugMenu";
 import { DebugRenderer } from "./utils/debugRenderer";
 import { setUpNetGraph } from "./utils/graph/netGraph";
 import { SuroiSprite } from "./utils/pixi";
-import { type TranslationKeys, translate } from "./utils/translations";
+import { type TranslationKeys } from "./translations/translations";
 import { Tween, type TweenOptions } from "./utils/tween";
 import { GameInfo } from "$common/schemas/api/games";
 import { CustomTeamManager } from "./managers/customTeamManager.svelte";
@@ -735,7 +734,7 @@ export const Game = new (class Game {
         let gameInfo: GameInfo | undefined;
         if (MenuUi.selectedGameId === "new") {
             try {
-                MenuUi.connectingText = m.loading_creating_game();
+                MenuUi.connectingText = LegacyBridge.translate("loading_creating_game");
                 const response = await fetch(`${Config.regions[MenuUi.newRegion].mainAddress}/api/game/new/${MenuUi.newGameMode}/${MenuUi.newTeamMode}`);
                 gameInfo = {
                     ...GameInfo.parse(await response.json()),
@@ -757,7 +756,7 @@ export const Game = new (class Game {
             return;
         }
 
-        MenuUi.connectingText = m.loading_connecting();
+        MenuUi.connectingText = LegacyBridge.translate("loading_connecting");
 
         if (gameInfo.gameMode !== this.gameMode) {
             this.gameMode = gameInfo.gameMode;
@@ -914,7 +913,7 @@ export const Game = new (class Game {
             this.error = true;
             this.connecting = false;
             MenuUi.state = "menu";
-            MenuUi.serverError = m.error_joining_game();
+            MenuUi.serverError = LegacyBridge.translate("error_joining_game");
             invalidate("app:games");
         };
 
@@ -934,7 +933,7 @@ export const Game = new (class Game {
             if (!this.gameOver) {
                 if (this.gameStarted) {
                     MenuUi.state = "menu";
-                    MenuUi.serverError = reason;
+                    MenuUi.serverError = LegacyBridge.translate(reason as TranslationKeys);
                 }
                 ui.btnSpectate.addClass("btn-disabled");
                 if (!this.error) void this.endGame();
@@ -974,7 +973,7 @@ export const Game = new (class Game {
 
                 if (message !== undefined) {
                     const { inventoryMsg } = UIManager.ui;
-                    inventoryMsg.text(m[this._inventoryMessageMap[message]]()).fadeOut(0).fadeIn(250);
+                    inventoryMsg.text(LegacyBridge.translate(this._inventoryMessageMap[message])).fadeOut(0).fadeIn(250);
 
                     clearTimeout(this.inventoryMsgTimeout);
                     this.inventoryMsgTimeout = window.setTimeout(() => inventoryMsg.fadeOut(250), 2500);
@@ -1066,7 +1065,7 @@ export const Game = new (class Game {
         ui.canvas.addClass("active");
         MenuUi.state = "inGame";
 
-        ui.killLeaderLeader.html(translate("msg_waiting_for_leader"));
+        ui.killLeaderLeader.html(LegacyBridge.translate("msg_waiting_for_leader"));
         ui.killLeaderCount.text("0");
         ui.spectateKillLeader.addClass("btn-disabled");
 
@@ -1653,19 +1652,19 @@ export const Game = new (class Game {
                         switch (true) {
                             case object?.isObstacle: {
                                 if (object.definition.isActivatable || object.definition.customInteractMessage) {
-                                    text = translate(`interact_${object.definition.interactObstacleIdString ?? object.definition.idString}` as TranslationKeys);
+                                    text = LegacyBridge.translate(`interact_${object.definition.interactObstacleIdString ?? object.definition.idString}` as TranslationKeys);
                                 } else if (object.definition.isDoor) {
                                     text = object.door?.offset === 0
-                                        ? m.action_open_door()
-                                        : m.action_close_door();
+                                        ? LegacyBridge.translate("action_open_door")
+                                        : LegacyBridge.translate("action_close_door");
                                 }
                                 break;
                             }
                             case object?.isLoot: {
                                 const definition = object.definition;
                                 const itemName = definition.defType === DefinitionType.Gun && definition.isDual
-                                    ? m.dual_template({ gun: translate(definition.singleVariant as TranslationKeys) })
-                                    : translate(("translationString" in definition && "lootAndKillfeedTranslationString" in definition ? definition.translationString : definition.idString) as TranslationKeys);
+                                    ? m.dual_template({ gun: LegacyBridge.translate(definition.singleVariant as TranslationKeys) })
+                                    : LegacyBridge.translate(("translationString" in definition && "lootAndKillfeedTranslationString" in definition ? definition.translationString : definition.idString) as TranslationKeys);
 
                                 text = `${itemName}${object.count > 1 ? ` (${object.count})` : ""}`;
                                 break;
@@ -1675,7 +1674,7 @@ export const Game = new (class Game {
                                 break;
                             }
                             case isAction: {
-                                text = m.action_cancel();
+                                text = LegacyBridge.translate("action_cancel");
                                 break;
                             }
                         }

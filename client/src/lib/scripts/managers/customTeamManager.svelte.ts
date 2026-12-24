@@ -1,6 +1,5 @@
 import { Color } from "pixi.js";
 import { type CustomTeamMessage, CustomTeamMessages, type CustomTeamPlayerInfo } from "$common/typings";
-import { m } from "$lib/paraglide/messages";
 import { MenuUi } from "../../../routes/+page.svelte";
 import { LegacyBridge } from "../utils/legacyBridge";
 
@@ -29,7 +28,7 @@ export const CustomTeamManager = new (class CustomTeamManager {
     players = $state<CustomTeamPlayerInfo[]>([]);
 
     joinTeam(): void {
-        let teamId = prompt(m.msg_enter_team_code());
+        let teamId = prompt(LegacyBridge.translate("msg_enter_team_code"));
 
         // Handle dialog cancel
         if (teamId === null) return;
@@ -152,7 +151,7 @@ export const CustomTeamManager = new (class CustomTeamManager {
     }
 
     onError(): void {
-        MenuUi.serverError = m.error_joining_team();
+        MenuUi.serverError = "error_joining_team";
     }
 
     onClose(e: CloseEvent): void {
@@ -161,19 +160,19 @@ export const CustomTeamManager = new (class CustomTeamManager {
         if (this.socket !== undefined) {
             switch (e.reason) {
                 case "invalid_id":
-                    MenuUi.serverError = m.error_team_not_found();
+                    MenuUi.serverError = LegacyBridge.translate("error_team_not_found");
                     break;
                 case "full":
-                    MenuUi.serverError = m.error_team_full();
+                    MenuUi.serverError = LegacyBridge.translate("error_team_full");
                     break;
                 case "kicked":
-                    MenuUi.serverError = m.error_kicked_team();
+                    MenuUi.serverError = LegacyBridge.translate("error_kicked_team");
                     break;
                 default:
                     if (this.teamId !== undefined) {
-                        MenuUi.serverError = m.error_lost_team_connection();
+                        MenuUi.serverError = LegacyBridge.translate("error_lost_team_connection");
                     } else {
-                        MenuUi.serverError = m.error_joining_team();
+                        MenuUi.serverError = LegacyBridge.translate("error_joining_team");
                     }
                     break;
             }

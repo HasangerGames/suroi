@@ -29,7 +29,7 @@ import { Config } from "../utils/config";
 import { PERK_MESSAGE_FADE_TIME, TEAMMATE_COLORS } from "../utils/constants";
 import { formatDate, html } from "../utils/misc";
 import { SuroiSprite } from "../utils/pixi";
-import { type TranslationKeys, translate } from "../utils/translations";
+import { type TranslationKeys } from "../translations/translations";
 import { CameraManager } from "./cameraManager";
 import { MapPingWheelManager } from "./emoteWheelManager";
 import { InputManager } from "./inputManager";
@@ -37,6 +37,7 @@ import { MapManager } from "./mapManager";
 import { PerkManager } from "./perkManager";
 import { ScreenRecordManager } from "./screenRecordManager";
 import { SoundManager } from "./soundManager";
+import { LegacyBridge } from "../utils/legacyBridge";
 
 function safeRound(value: number): number {
     if (0 < value && value <= 1) return 1;
@@ -472,16 +473,16 @@ class UIManagerClass {
 
             let message: string;
             if (won) {
-                message = translate("msg_win");
+                message = LegacyBridge.translate("msg_win");
             } else {
                 if (Game.spectating) {
                     message = teamEliminated
-                        ? translate("msg_the_team_eliminated")
-                        : translate("msg_player_died", { player: name });
+                        ? LegacyBridge.translate("msg_the_team_eliminated")
+                        : LegacyBridge.translate("msg_player_died", { player: name });
                 } else {
                     message = teamEliminated
-                        ? translate("msg_your_team_eliminated")
-                        : translate("msg_you_died");
+                        ? LegacyBridge.translate("msg_your_team_eliminated")
+                        : LegacyBridge.translate("msg_you_died");
                 }
             }
             gameOverText.html(message);
@@ -499,19 +500,19 @@ class UIManagerClass {
               <h1 class="game-over-player-name" class="modal-item">${medalHTML}${name}${badgeHTML}</h1>
                 <div class="modal-item game-over-stats">
                 <div class="stat">
-                  <span class="stat-name" translation="go_kills">${translate("go_kills")}</span>
+                  <span class="stat-name" translation="go_kills">${LegacyBridge.translate("go_kills")}</span>
                   <span class="stat-value">${kills}</span>
                 </div>
                 <div class="stat">
-                  <span class="stat-name" translation="go_damage_done">${translate("go_damage_done")}</span>
+                  <span class="stat-name" translation="go_damage_done">${LegacyBridge.translate("go_damage_done")}</span>
                   <span class="stat-value">${damageDone}</span>
                 </div>
                 <div class="stat">
-                    <span class="stat-name" translation="go_damage_taken">${translate("go_damage_taken")}</span>
+                    <span class="stat-name" translation="go_damage_taken">${LegacyBridge.translate("go_damage_taken")}</span>
                     <span class="stat-value">${damageTaken}</span>
                 </div>
                 <div class="stat">
-                  <span class="stat-name" translation="go_time_alive">${translate("go_time_alive")}</span>
+                  <span class="stat-name" translation="go_time_alive">${LegacyBridge.translate("go_time_alive")}</span>
                   <span class="stat-value">${formatDate(timeAlive)}</span>
                 </div>
               </div>
@@ -527,7 +528,7 @@ class UIManagerClass {
         if (won) {
             void SoundManager.music.play();
             if (hasTeammates) {
-                gameOverTeamKills.text(translate("msg_kills", { kills: totalKills.toString() }));
+                gameOverTeamKills.text(LegacyBridge.translate("msg_kills", { kills: totalKills.toString() }));
                 gameOverTeamKillsContainer.show();
             } else {
                 gameOverTeamKillsContainer.hide();
@@ -1015,11 +1016,11 @@ class UIManagerClass {
 
                     itemName.text(
                         isGun && definition.isDual
-                            ? translate(
+                            ? LegacyBridge.translate(
                                 "dual_template",
-                                { gun: translate(definition.singleVariant as TranslationKeys) }
+                                { gun: LegacyBridge.translate(definition.singleVariant as TranslationKeys) }
                             )
-                            : translate(("translationString" in definition ? definition.translationString : definition.idString) as TranslationKeys)
+                            : LegacyBridge.translate(("translationString" in definition ? definition.translationString : definition.idString) as TranslationKeys)
                     );
 
                     const isFists = definition.idString === "fists";
@@ -1119,7 +1120,7 @@ class UIManagerClass {
         const folder = PerkCategories[perkDef.category].toLowerCase(),
             perkSrc = `./img/game/perks/${folder}/${perkDef.idString}.svg`,
             lootBg = `./img/game/loot/loot_background_${perkDef.mechanical ? "mechanical_perk" : "perk"}.svg`,
-            perkName = translate(perkDef.idString as unknown as TranslationKeys);
+            perkName = LegacyBridge.translate(perkDef.idString as unknown as TranslationKeys);
 
         const { killMsgModal, inventoryMsg, interactMsg } = this.ui;
 
@@ -1168,7 +1169,7 @@ class UIManagerClass {
 
         // eww
         container.children(".item-tooltip").html(
-            `<strong>${perkName}</strong><br>${translate(
+            `<strong>${perkName}</strong><br>${LegacyBridge.translate(
                 `${perkDef.idString}_desc` as TranslationKeys, {
                     seconds: `${_duration / 1000}`
         })}`);
@@ -1260,8 +1261,8 @@ class UIManagerClass {
             if (newPosition.y === otherKillFeedItem.position.y) return;
 
             otherKillFeedItem.element.animate([
-                { transform: `translateY(${otherKillFeedItem.position.y - newPosition.y}px)` },
-                { transform: "translateY(0px)" }
+                { transform: `LegacyBridge.translateY(${otherKillFeedItem.position.y - newPosition.y}px)` },
+                { transform: "LegacyBridge.translateY(0px)" }
             ], {
                 duration: 300,
                 iterations: 1,
@@ -1295,11 +1296,11 @@ class UIManagerClass {
             const removeAnimation = killFeedItem.get(0)?.animate([
                 {
                     opacity: 1,
-                    transform: "translateX(0%)"
+                    transform: "LegacyBridge.translateX(0%)"
                 },
                 {
                     opacity: 0,
-                    transform: "translateY(100%)"
+                    transform: "LegacyBridge.translateY(100%)"
                 }
             ], {
                 duration: 300,
@@ -1361,10 +1362,10 @@ class UIManagerClass {
             && weaponUsed.defType !== DefinitionType.Explosion
             && weaponUsed.defType === DefinitionType.Throwable
         )
-            ? translate("kf_impact_of")
+            ? LegacyBridge.translate("kf_impact_of")
             : "";
         let weaponName: string | undefined;
-        const weapon = weaponPresent ? `${grenadeImpactKill}${(weaponName = translate(("translationString" in weaponUsed && "lootAndKillfeedTranslationString" in weaponUsed ? weaponUsed.translationString : weaponUsed.idString) as TranslationKeys)) === weaponUsed.idString ? weaponUsed.name : weaponName}` : "";
+        const weapon = weaponPresent ? `${grenadeImpactKill}${(weaponName = LegacyBridge.translate(("translationString" in weaponUsed && "lootAndKillfeedTranslationString" in weaponUsed ? weaponUsed.translationString : weaponUsed.idString) as TranslationKeys)) === weaponUsed.idString ? weaponUsed.name : weaponName}` : "";
 
         let victimText = this._getNameAndBadge(victimId);
         const attackerText = this._getNameAndBadge(attackerId);
@@ -1398,17 +1399,17 @@ class UIManagerClass {
                         const suicide = attackerId === undefined;
                         if (!suicide) {
                             if (downed) {
-                                if (killed) event = translate("kf_finished_off");
-                                else event = translate("kf_knocked");
+                                if (killed) event = LegacyBridge.translate("kf_finished_off");
+                                else event = LegacyBridge.translate("kf_knocked");
                             } else {
-                                event = pickRandomInArray(translate("kf_killed").split(","));
+                                event = pickRandomInArray(LegacyBridge.translate("kf_killed").split(","));
                             }
 
-                            feedMessage = translate("kf_message", {
+                            feedMessage = LegacyBridge.translate("kf_message", {
                                 player: attackerText,
                                 event: event ?? "",
                                 victim: victimText,
-                                with: weapon && translate("with"),
+                                with: weapon && LegacyBridge.translate("with"),
                                 weapon
                             });
                         } else {
@@ -1420,24 +1421,24 @@ class UIManagerClass {
                             }
 
                             // Turkish and Estonian special condition ('i shouldn't appear in these messages)
-                            feedMessage = translate(`kf_message${(language === "tr" || language === "et") ? "_grammar" : ""}` as TranslationKeys, {
+                            feedMessage = LegacyBridge.translate(`kf_message${(language === "tr" || language === "et") ? "_grammar" : ""}` as TranslationKeys, {
                                 player: victimText,
-                                event: event ? translate(event as TranslationKeys) : "",
+                                event: event ? LegacyBridge.translate(event as TranslationKeys) : "",
                                 victim: "",
-                                with: weapon && translate("with"),
+                                with: weapon && LegacyBridge.translate("with"),
                                 weapon
                             });
                         }
                         break;
                     }
                     case DamageSources.Gas:
-                        feedMessage = translate(`kf_gas_${killed ? "kill" : "down"}`, { player: victimText });
+                        feedMessage = LegacyBridge.translate(`kf_gas_${killed ? "kill" : "down"}`, { player: victimText });
                         break;
                     case DamageSources.Obstacle:
-                        feedMessage = translate(`kf_${weaponUsed?.idString ?? ""}_${killed ? "kill" : "down"}` as TranslationKeys, { player: victimText });
+                        feedMessage = LegacyBridge.translate(`kf_${weaponUsed?.idString ?? ""}_${killed ? "kill" : "down"}` as TranslationKeys, { player: victimText });
                         break;
                     case DamageSources.BleedOut:
-                        feedMessage = translate(`kf_bleed_out_${killed ? "kill" : "down"}`, { player: victimText });
+                        feedMessage = LegacyBridge.translate(`kf_bleed_out_${killed ? "kill" : "down"}`, { player: victimText });
                         break;
                     case DamageSources.FinallyKilled: {
                         let event: TranslationKeys | undefined;
@@ -1448,11 +1449,11 @@ class UIManagerClass {
                         } else {
                             event = "kf_finally_died";
                         }
-                        feedMessage = translate(event, { player: victimText });
+                        feedMessage = LegacyBridge.translate(event, { player: victimText });
                         break;
                     }
                     case DamageSources.Disconnect:
-                        feedMessage = translate("kf_disconnected", { player: victimText });
+                        feedMessage = LegacyBridge.translate("kf_disconnected", { player: victimText });
                         break;
                 }
 
@@ -1589,15 +1590,15 @@ class UIManagerClass {
                 case DamageSources.Throwable:
                 case DamageSources.Explosion:
                     messageInner = attackerId !== undefined
-                        ? translate("kf_kl_killed", { player: attackerText })
-                        : translate("kf_kl_suicide");
+                        ? LegacyBridge.translate("kf_kl_killed", { player: attackerText })
+                        : LegacyBridge.translate("kf_kl_suicide");
                     break;
                 case DamageSources.Gas:
                 case DamageSources.Obstacle:
                 case DamageSources.BleedOut:
                 case DamageSources.FinallyKilled:
                 case DamageSources.Disconnect:
-                    messageInner = translate("kf_kl_dead");
+                    messageInner = LegacyBridge.translate("kf_kl_dead");
                     break;
             }
             messageText = html`<img class="kill-icon" src="./img/misc/skull_icon.svg" alt="Skull"> ${messageInner}`;
@@ -1640,37 +1641,37 @@ class UIManagerClass {
                         } else {
                             event = "km_killed_you";
                         }
-                        modalMessage = translate("kf_message", {
+                        modalMessage = LegacyBridge.translate("kf_message", {
                             player: attackerText,
-                            event: translate(event as TranslationKeys),
+                            event: LegacyBridge.translate(event as TranslationKeys),
                             victim: "",
-                            with: weapon && translate("with"),
+                            with: weapon && LegacyBridge.translate("with"),
                             weapon
                         });
                     } else {
-                        modalMessage = translate("kf_message", {
-                            player: translate("you"),
+                        modalMessage = LegacyBridge.translate("kf_message", {
+                            player: LegacyBridge.translate("you"),
                             event: downed
-                                ? translate(killed ? "km_suicide_finished_off" : "km_suicide_down")
-                                : translate("kf_suicide_kill", { player: "" }),
+                                ? LegacyBridge.translate(killed ? "km_suicide_finished_off" : "km_suicide_down")
+                                : LegacyBridge.translate("kf_suicide_kill", { player: "" }),
                             victim: "",
-                            with: weapon && translate("with"),
+                            with: weapon && LegacyBridge.translate("with"),
                             weapon
                         });
                     }
                 } else if (activeId === attackerId || activeId === creditedId || victimOnThisTeam) {
                     if (!suicide) {
                         if (downed) {
-                            if (killed) event = translate("kf_finished_off");
-                            else event = translate("kf_knocked");
+                            if (killed) event = LegacyBridge.translate("kf_finished_off");
+                            else event = LegacyBridge.translate("kf_knocked");
                         } else {
-                            event = pickRandomInArray(translate("kf_killed").split(","));
+                            event = pickRandomInArray(LegacyBridge.translate("kf_killed").split(","));
                         }
-                        modalMessage = translate("kf_message", {
-                            player: activeId === attackerId ? translate("you") : attackerText,
+                        modalMessage = LegacyBridge.translate("kf_message", {
+                            player: activeId === attackerId ? LegacyBridge.translate("you") : attackerText,
                             event,
                             victim: victimText,
-                            with: weapon && translate("with"),
+                            with: weapon && LegacyBridge.translate("with"),
                             weapon
                         });
                     } else {
@@ -1682,11 +1683,11 @@ class UIManagerClass {
                         }
 
                         // Turkish and Estonian special condition ('i shouldn't appear in these messages)
-                        modalMessage = translate(`kf_message${(language === "tr" || language === "et") ? "_grammar" : ""}` as TranslationKeys, {
+                        modalMessage = LegacyBridge.translate(`kf_message${(language === "tr" || language === "et") ? "_grammar" : ""}` as TranslationKeys, {
                             player: victimText,
-                            event: event ? translate(event as TranslationKeys) : "",
+                            event: event ? LegacyBridge.translate(event as TranslationKeys) : "",
                             victim: "",
-                            with: weapon && translate("with"),
+                            with: weapon && LegacyBridge.translate("with"),
                             weapon
                         });
                     }
@@ -1695,29 +1696,29 @@ class UIManagerClass {
             }
             case DamageSources.Gas:
                 if (activeId === victimId) {
-                    modalMessage = translate(`km_gas_${killed ? "kill" : "down"}_you`);
+                    modalMessage = LegacyBridge.translate(`km_gas_${killed ? "kill" : "down"}_you`);
                 } else if (activeId === creditedId || victimOnThisTeam) {
-                    modalMessage = translate(`kf_gas_${killed ? "kill" : "down"}`, { player: victimText });
+                    modalMessage = LegacyBridge.translate(`kf_gas_${killed ? "kill" : "down"}`, { player: victimText });
                 }
                 break;
             case DamageSources.Obstacle:
                 if (activeId === victimId) {
-                    modalMessage = translate(`km_${weaponUsed?.idString ?? ""}_${killed ? "kill" : "down"}_you` as TranslationKeys);
+                    modalMessage = LegacyBridge.translate(`km_${weaponUsed?.idString ?? ""}_${killed ? "kill" : "down"}_you` as TranslationKeys);
                 } else if (activeId === creditedId || victimOnThisTeam) {
-                    modalMessage = translate(`kf_${weaponUsed?.idString ?? ""}_${killed ? "kill" : "down"}` as TranslationKeys, { player: victimText });
+                    modalMessage = LegacyBridge.translate(`kf_${weaponUsed?.idString ?? ""}_${killed ? "kill" : "down"}` as TranslationKeys, { player: victimText });
                 }
                 break;
             case DamageSources.BleedOut: {
                 let player: string | undefined;
-                if (activeId === victimId) player = translate("you");
+                if (activeId === victimId) player = LegacyBridge.translate("you");
                 else if (activeId === creditedId || victimOnThisTeam) player = victimText;
 
-                if (player) modalMessage = translate(`kf_bleed_out_${killed ? "kill" : "down"}`, { player });
+                if (player) modalMessage = LegacyBridge.translate(`kf_bleed_out_${killed ? "kill" : "down"}`, { player });
                 break;
             }
             case DamageSources.FinallyKilled: {
                 let player: string | undefined;
-                if (activeId === victimId) player = translate("you");
+                if (activeId === victimId) player = LegacyBridge.translate("you");
                 else if (activeId === creditedId || victimOnThisTeam) player = victimText;
 
                 if (player) {
@@ -1729,7 +1730,7 @@ class UIManagerClass {
                     } else {
                         event = "kf_finally_died";
                     }
-                    modalMessage = translate(event, { player });
+                    modalMessage = LegacyBridge.translate(event, { player });
                 }
                 break;
             }
@@ -1739,7 +1740,7 @@ class UIManagerClass {
         if (!modalMessage) return;
 
         // special case for languages like hungarian and greek
-        if (translate("you") === "") {
+        if (LegacyBridge.translate("you") === "") {
             // Remove useless spaces at start (from blank "you")
             modalMessage = modalMessage.trimStart();
 
@@ -1751,7 +1752,7 @@ class UIManagerClass {
             && kills !== undefined
             && gotKillCredit
         ) {
-            this.ui.killMsgHeader.text(translate("msg_kills", { kills: kills.toString() }));
+            this.ui.killMsgHeader.text(LegacyBridge.translate("msg_kills", { kills: kills.toString() }));
             this.ui.killMsgCounter.text(kills);
             if (killstreak) modalMessage += ` (streak: ${killstreak})`;
         } else {
@@ -1782,7 +1783,7 @@ class UIManagerClass {
         const hasLeader = id !== 65535; // means no leader: server sent -1, value wrapped around to 65535
         const leaderText = hasLeader
             ? this._getNameAndBadge(id)
-            : translate("msg_waiting_for_leader");
+            : LegacyBridge.translate("msg_waiting_for_leader");
 
         this.ui.killLeaderLeader.html(leaderText);
         this.ui.killLeaderCount.text(kills);
@@ -1790,7 +1791,7 @@ class UIManagerClass {
         this.ui.spectateKillLeader.removeClass("btn-disabled");
 
         if (hasLeader && this.killLeaderCache && this.killLeaderCache.id !== id) {
-            const messageText = html`<i class="fa-solid fa-crown"></i> ${translate("kf_kl_promotion", { player: leaderText })}`;
+            const messageText = html`<i class="fa-solid fa-crown"></i> ${LegacyBridge.translate("kf_kl_promotion", { player: leaderText })}`;
             this._addKillFeedMessage(messageText, [id === Game.activePlayerID ? "kill-feed-item-killer" : "kill-feed-kill-leader"]);
             SoundManager.play("kill_leader_assigned");
         }
@@ -1804,7 +1805,7 @@ class UIManagerClass {
         this.ui.actionContainer.hide();
         this.ui.gameOverOverlay.hide();
         this.ui.canvas.removeClass("active");
-        this.ui.killLeaderLeader.text(translate("msg_waiting_for_leader"));
+        this.ui.killLeaderLeader.text(LegacyBridge.translate("msg_waiting_for_leader"));
         this.ui.killLeaderCount.text("0");
 
         this.clearTeammateCache();
