@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="24"
+   height="24"
+   fill="none"
+   version="1.1"
+   id="svg8"
+   sodipodi:docname="frag_grenade.svg"
+   inkscape:version="1.4.4 (1:1.4.4+202605061436+dcaf3e7d9e)"
+   viewBox="0 0 6.3501337 6.3501337"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs8" />
+  <sodipodi:namedview
+     id="namedview8"
+     pagecolor="#505050"
+     bordercolor="#ffffff"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="1"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="7.6217949"
+     inkscape:cx="-6.5601346"
+     inkscape:cy="2.9520606"
+     inkscape:window-width="2560"
+     inkscape:window-height="1368"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg8" />
+  <path
+     fill="#575946"
+     stroke="#191a14"
+     stroke-miterlimit="3.994"
+     stroke-width="4"
+     d="m 3.8796557,1.7325917 a 0.04901591,0.03368677 33.898662 0 0 -0.057949,0.00416 L 3.5202361,2.2904899 a 0.04901591,0.03368677 33.898662 0 0 0.025655,0.055144 l 0.4100037,0.2500334 0.4102984,0.2502306 a 0.04901591,0.03368677 33.898662 0 0 0.058027,-0.00415 l 0.301487,-0.5536594 a 0.04901591,0.03368677 33.898662 0 0 -0.025655,-0.055144 z"
+     id="path1"
+     style="fill:none;stroke:#ffffff;stroke-width:0.529178;stroke-dasharray:none;stroke-opacity:1" />
+  <path
+     fill="#47443c"
+     stroke="#191815"
+     stroke-miterlimit="3.994"
+     stroke-width="4"
+     d="m 5.4657826,1.1416111 a 0.28757958,0.30421876 0 0 0 0.021037,0.3382137 0.28883412,0.30554591 0 0 0 0.478656,-0.032974 0.28825511,0.30493336 0 0 0 -0.105671,-0.4167183 0.2885446,0.30523964 0 0 0 -0.3199082,0.022053 0.28950964,0.30626051 0 0 0 -0.074115,0.089428 z"
+     id="path4"
+     style="stroke:#ffffff;stroke-width:0.529178;stroke-dasharray:none;stroke-opacity:1" />
+  <path
+     fill="#4E4735"
+     stroke="#1b1913"
+     stroke-linecap="square"
+     stroke-miterlimit="3.994"
+     stroke-width="4"
+     d="m 5.3287479,0.9249829 0.051243,0.1642577 0.3316819,0.20254 L 4.9301893,1.6552102 4.7416226,2.2589516 3.8011984,1.6846111 3.1275094,1.2732009 4.247333,0.264583 Z"
+     id="path5"
+     style="fill:none;stroke:#ffffff;stroke-width:0.529178;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1" />
+  <path
+     fill="#4E4735"
+     stroke="#1b1913"
+     stroke-miterlimit="3.994"
+     stroke-width="4"
+     d="M 3.5982526,0.8491323 2.0488932,0.6316871 0.42947285,2.3627741 0.83594465,2.8770874 2.4363535,1.1808126 3.1274133,1.2732009 Z"
+     id="path6"
+     style="fill:none;stroke:#ffffff;stroke-width:0.529178;stroke-dasharray:none;stroke-opacity:1" />
+  <path
+     stroke="#191a14"
+     stroke-miterlimit="3.994"
+     stroke-width="4"
+     d="M 3.9556038,2.5952257 A 1.7660089,1.8681891 0 0 0 2.6148846,2.4093255 1.7689039,1.8712518 0 0 0 1.5417691,3.2811472 1.7689039,1.8712518 0 0 0 1.3646854,4.7000522 1.7660089,1.8681891 0 0 0 2.8401229,6.0696488 1.7660089,1.8681891 0 0 0 4.1467765,5.6985632 1.7698689,1.8722726 0 0 0 4.7784866,3.7306354 1.7660089,1.8681891 0 0 0 3.9555071,2.5954298 Z"
+     id="path7"
+     style="stroke:#ffffff;stroke-width:0.529178;stroke-dasharray:none;stroke-opacity:1" />
+  <path
+     style="fill:none;fill-rule:evenodd;stroke:#ffffff;stroke-width:0.529178;stroke-linecap:square;stroke-linejoin:round;stroke-dasharray:none;stroke-dashoffset:5.20002;stroke-opacity:1;paint-order:stroke fill markers"
+     d="M 1.7448063,3.3886493 4.421745,5.0246805"
+     id="path10" />
+</svg>
