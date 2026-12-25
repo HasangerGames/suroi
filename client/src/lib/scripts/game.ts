@@ -1,9 +1,6 @@
-import { colord } from "colord";
-import FontFaceObserver from "fontfaceobserver";
-import $ from "jquery";
-import { Color, Container } from "pixi.js";
+import { invalidate } from "$app/navigation";
 import { InputActions, InventoryMessages, Layer, ObjectCategory, ZIndexes } from "$common/constants";
-import { type BadgeDefinition, Badges } from "$common/definitions/badges";
+import { Badges, type BadgeDefinition } from "$common/definitions/badges";
 import { Emotes } from "$common/definitions/emotes";
 import { Explosions } from "$common/definitions/explosions";
 import type { ColorKeys, GameModeDefinition } from "$common/definitions/gameModes";
@@ -16,9 +13,10 @@ import { Skins } from "$common/definitions/items/skins";
 import { type LootDefinition, type WeaponDefinition } from "$common/definitions/loots";
 import type { JoinedData } from "$common/packets/joinedPacket";
 import { JoinPacket } from "$common/packets/joinPacket";
-import { type DataSplit, type PacketDataIn, type PacketDataOut, PacketType } from "$common/packets/packet";
+import { PacketType, type DataSplit, type PacketDataIn, type PacketDataOut } from "$common/packets/packet";
 import { PacketStream } from "$common/packets/packetStream";
 import { type UpdateDataOut } from "$common/packets/updatePacket";
+import { GameInfo } from "$common/schemas/api/games";
 import type { GameMode } from "$common/schemas/misc";
 import { CircleHitbox } from "$common/utils/hitbox";
 import { adjacentOrEquivLayer, equalLayer } from "$common/utils/layer";
@@ -29,13 +27,18 @@ import { ObjectPool } from "$common/utils/objectPool";
 import { type ObjectsNetData } from "$common/utils/objectsSerializations";
 import { random, randomFloat, randomRotation, randomVector } from "$common/utils/random";
 import { Vec, type Vector } from "$common/utils/vector";
-import "pixi.js/prepare";
-import { invalidate } from "$app/navigation";
 import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
+import { colord } from "colord";
+import FontFaceObserver from "fontfaceobserver";
+import $ from "jquery";
+import { Color, Container } from "pixi.js";
+import "pixi.js/prepare";
+import { MenuUi } from "../../routes/+page.svelte";
 import { setUpCommands } from "./console/commands";
 import { GameConsole } from "./console/gameConsole";
 import { defaultClientCVars } from "./console/variables";
 import { CameraManager } from "./managers/cameraManager";
+import { CustomTeamManager } from "./managers/customTeamManager.svelte";
 import { EmoteWheelManager, MapPingWheelManager } from "./managers/emoteWheelManager";
 import { GasManager, GasRender } from "./managers/gasManager";
 import { InputManager } from "./managers/inputManager";
@@ -58,19 +61,16 @@ import { Plane } from "./objects/plane";
 import { Player } from "./objects/player";
 import { Projectile } from "./objects/projectile";
 import { SyncedParticle } from "./objects/syncedParticle";
+import { type TranslationKeys } from "./translations/translations";
 import { autoPickup, setUpUI } from "./ui";
 import { Config } from "./utils/config";
 import { EMOTE_SLOTS, LAYER_TRANSITION_DELAY, PERK_MESSAGE_FADE_TIME, PIXI_SCALE, VOID_COLOR } from "./utils/constants";
 import type { DebugMenu } from "./utils/debugMenu";
 import { DebugRenderer } from "./utils/debugRenderer";
 import { setUpNetGraph } from "./utils/graph/netGraph";
-import { SuroiSprite } from "./utils/pixi";
-import { type TranslationKeys } from "./translations/translations";
-import { Tween, type TweenOptions } from "./utils/tween";
-import { GameInfo } from "$common/schemas/api/games";
-import { CustomTeamManager } from "./managers/customTeamManager.svelte";
 import { LegacyBridge } from "./utils/legacyBridge";
-import { MenuUi } from "../../routes/+page.svelte";
+import { SuroiSprite } from "./utils/pixi";
+import { Tween, type TweenOptions } from "./utils/tween";
 
 interface ObjectClassMapping {
     readonly [ObjectCategory.Player]: typeof Player
@@ -1073,6 +1073,10 @@ export const Game = new (class Game {
 
         // send the packet to sync our local configs when joining
         this.debugMenu?.sendPacket();
+
+        if (packet.teamMode === "duel") {
+            gameUi.activeModal = "duelSetup";
+        }
     }
 
     async endGame(): Promise<void> {
@@ -1824,5 +1828,6 @@ export const Game = new (class Game {
     })();
 })();
 
+LegacyBridge.sendPacket = Game.sendPacket.bind(Game);
 LegacyBridge.play = Game.play.bind(Game);
 LegacyBridge.endGame = Game.endGame.bind(Game);

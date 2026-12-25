@@ -1,15 +1,16 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import { asset } from "$app/paths";
+  import { page } from "$app/state";
   import Icon from "$lib/components/Icon.svelte";
+  import DuelSetupUi from "$lib/components/ui/DuelSetupUi.svelte";
   import { CustomTeamManager } from "$lib/scripts/managers/customTeamManager.svelte";
+  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
   import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
   import { requestFullscreen } from "$lib/scripts/utils/misc";
+  import { onMount } from "svelte";
   import { gameUi } from "./GameUi.svelte.ts";
-  import { getTranslationContext } from "$lib/scripts/translations/translations";
-  import { page } from "$app/state";
 
-  const translate = getTranslationContext(page.data);
+  const translate = getTranslationContext(page.data as TranslationData);
   LegacyBridge.translate = translate;
 
   onMount(async() => {
@@ -406,6 +407,10 @@
     </div>
   </div>
 </div>
+
+{#if gameUi.activeModal === "duelSetup"}
+  <DuelSetupUi />
+{/if}
 
 <!-- Settings menu -->
 <div class="modal dialog ui-container bg-suroi-black-transparent" id="settings-menu" style="display: {gameUi.activeModal === "settings" ? "unset" : "none"}">

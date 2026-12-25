@@ -1,9 +1,10 @@
 import { SuroiByteStream } from "../utils/suroiByteStream";
 import { DebugPacket } from "./debugPacket";
+import { DuelSetupPacket } from "./duelSetupPacket";
 import { GameOverPacket } from "./gameOverPacket";
 import { InputPacket } from "./inputPacket";
-import { JoinPacket } from "./joinPacket";
 import { JoinedPacket } from "./joinedPacket";
+import { JoinPacket } from "./joinPacket";
 import { KillPacket } from "./killPacket";
 import { MapPacket } from "./mapPacket";
 import { DataSplit, MutablePacketDataIn, PacketDataOut } from "./packet";
@@ -23,7 +24,8 @@ export const Packets = [
     ReportPacket,
     SpectatePacket,
     UpdatePacket,
-    DebugPacket
+    DebugPacket,
+    DuelSetupPacket
 ] as const;
 
 export class PacketStream {

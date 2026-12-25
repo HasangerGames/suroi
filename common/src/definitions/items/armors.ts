@@ -1,4 +1,4 @@
-import { DefinitionType, ObjectDefinitions, ReferenceTo, type ItemDefinition } from "../../utils/objectDefinitions";
+import { DefinitionType, type ItemDefinition, ObjectDefinitions, ReferenceTo } from "../../utils/objectDefinitions";
 import { PerkDefinition, PerkIds } from "./perks";
 
 export type ArmorDefinition = ItemDefinition & {

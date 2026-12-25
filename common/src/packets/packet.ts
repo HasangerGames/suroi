@@ -15,7 +15,8 @@ export enum PacketType {
     Report,
     Spectate,
     Update,
-    Debug
+    Debug,
+    DuelSetup
 }
 
 export const enum DataSplitTypes {

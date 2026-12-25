@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { fade } from "svelte/transition";
+  import { page } from "$app/state";
   import NavItem from "$lib/components/NavItem.svelte";
   import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
-  import { getTranslationContext } from "$lib/scripts/translations/translations";
-  import { page } from "$app/state";
+  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
+  import { fade } from "svelte/transition";
 
-  const translate = getTranslationContext(page.data);
+  const translate = getTranslationContext(page.data as TranslationData);
 </script>
 
 <nav class="ui-container absolute left-4 top-1/2 -translate-y-1/2 z-2 p-3 w-fit flex flex-col gap-2" transition:fade>

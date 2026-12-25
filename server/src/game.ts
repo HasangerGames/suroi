@@ -303,6 +303,7 @@ export class Game implements GameData {
                 case PacketType.Input:
                     // Ignore input packets from players that haven't finished joining, dead players, or if the game is over
                     if (!player.joined || player.dead || this.over) break;
+                    if (this.teamMode === "duel" && !this._started) break;
                     player.processInputs(packet);
                     break;
                 case PacketType.Spectate:
@@ -312,6 +313,9 @@ export class Game implements GameData {
                     if (process.env.NODE_ENV === "development") {
                         player.processDebugPacket(packet);
                     }
+                    break;
+                case PacketType.DuelSetup:
+                    player.duelSetup(packet);
                     break;
             }
         }
@@ -600,6 +604,29 @@ export class Game implements GameData {
         process.send?.(data);
     }
 
+    preventJoin(): void {
+        this.log("Preventing new players from joining");
+        this.setGameData({ allowJoin: false });
+    }
+
+    tryStart(): void {
+        if (this._started || this.startTimeout !== undefined) return;
+        if ((this.isTeamMode ? this.teams.size : this.aliveCount) < (Config.minTeamsToStart ?? 2)) return;
+        if (this.teamMode === "duel" && this.spectatablePlayers.some(p => !p.duelSetupComplete)) return;
+
+        this.startTimeout = this.addTimeout(() => {
+            this._started = true;
+            this.setGameData({ startedTime: this.now });
+            this.gas.advanceGasStage();
+
+            if (this.teamMode !== "duel") {
+                this.addTimeout(this.preventJoin.bind(this), (this.spawnWindow * 1000) - 3000);
+            } else {
+                this.preventJoin();
+            }
+        }, 3000);
+    }
+
     exit(disconnectMessage = "Game ended", disconnectLog = "Ended", exitCode = 0): void {
         for (const player of this.connectedPlayers) {
             player.disconnect(disconnectMessage);
@@ -825,22 +852,7 @@ export class Game implements GameData {
 
         this.addTimeout(() => { player.disableInvulnerability(); }, 5000);
 
-        if (
-            (this.isTeamMode ? this.teams.size : this.aliveCount) >= (Config.minTeamsToStart ?? 2)
-            && !this._started
-            && this.startTimeout === undefined
-        ) {
-            this.startTimeout = this.addTimeout(() => {
-                this._started = true;
-                this.setGameData({ startedTime: this.now });
-                this.gas.advanceGasStage();
-
-                this.addTimeout(() => {
-                    this.log("Preventing new players from joining");
-                    this.setGameData({ allowJoin: false });
-                }, (this.spawnWindow * 1000) - 3000);
-            }, 3000);
-        }
+        this.tryStart();
 
         this.log(`"${player.name}" joined`);
         // Access log to store usernames for this connection

@@ -6,6 +6,7 @@ import type { TranslationFunction } from "../translations/translations";
 export const LegacyBridge = new (class LegacyBridge {
     getBuiltInCVar!: typeof GameConsole.getBuiltInCVar;
     setBuiltInCVar!: typeof GameConsole.setBuiltInCVar;
+    sendPacket!: typeof Game.sendPacket;
     play!: typeof Game.play;
     endGame!: typeof Game.endGame;
     translate!: TranslationFunction;

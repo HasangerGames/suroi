@@ -1,10 +1,8 @@
 <script lang="ts" module>
-  import { Color, isWebGLSupported } from "pixi.js";
-  import { innerHeight, innerWidth } from "svelte/reactivity/window";
-  import { fade, slide } from "svelte/transition";
   import { browser } from "$app/env";
-  import { invalidate, invalidateAll } from "$app/navigation";
+  import { invalidate } from "$app/navigation";
   import { asset } from "$app/paths";
+  import { page } from "$app/state";
   import { GameConstants } from "$common/constants";
   import { getBadgeIdString, isEmoteBadge } from "$common/definitions/emotes";
   import { GameModes } from "$common/definitions/gameModes";
@@ -17,12 +15,14 @@
   import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
   import { randomMarqueeText } from "$lib/scripts/data/marqueeTexts";
   import { CustomTeamManager } from "$lib/scripts/managers/customTeamManager.svelte";
+  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
   import { Config } from "$lib/scripts/utils/config";
   import { APP_VERSION } from "$lib/scripts/utils/constants";
   import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
   import { millisToTime } from "$lib/scripts/utils/misc";
-  import { getTranslationContext } from "$lib/scripts/translations/translations";
-  import { page } from "$app/state";
+  import { Color, isWebGLSupported } from "pixi.js";
+  import { innerHeight, innerWidth } from "svelte/reactivity/window";
+  import { fade, slide } from "svelte/transition";
   import type { TranslationsManifest } from "../../vite/plugins/translations-plugin";
 
   export const MenuUi = new (class MenuUi {
@@ -75,7 +75,7 @@
   }
 
   MenuUi.selectedLanguage = page.data.language;
-  const translate = getTranslationContext(page.data);
+  const translate = getTranslationContext(page.data as TranslationData);
 
   function gameModeStyle(gameMode: GameMode | "any"): string | undefined {
     if (gameMode === "any") return;

@@ -1,21 +1,23 @@
 import { AnimationType, GameConstants, InputActions, Layer, ObjectCategory, PlayerActions, SpectateActions } from "$common/constants";
 import { type BadgeDefinition } from "$common/definitions/badges";
-import { Emotes, type EmoteDefinition } from "$common/definitions/emotes";
+import { type EmoteDefinition, Emotes } from "$common/definitions/emotes";
 import { Ammos } from "$common/definitions/items/ammos";
-import { ArmorType, Armors } from "$common/definitions/items/armors";
+import { Armors, ArmorType } from "$common/definitions/items/armors";
 import { Backpacks } from "$common/definitions/items/backpacks";
-import { Guns, Tier, type GunDefinition } from "$common/definitions/items/guns";
+import { type GunDefinition, Guns, Tier } from "$common/definitions/items/guns";
 import { HealingItems, HealType } from "$common/definitions/items/healingItems";
-import { Melees, type MeleeDefinition } from "$common/definitions/items/melees";
-import { PerkCategories, PerkData, PerkIds, Perks, type PerkDefinition } from "$common/definitions/items/perks";
-import { DEFAULT_SCOPE, Scopes, type ScopeDefinition } from "$common/definitions/items/scopes";
-import { Skins, type SkinDefinition } from "$common/definitions/items/skins";
-import { Throwables, type ThrowableDefinition } from "$common/definitions/items/throwables";
+import { type MeleeDefinition, Melees } from "$common/definitions/items/melees";
+import { PerkCategories, PerkData, type PerkDefinition, PerkIds, Perks } from "$common/definitions/items/perks";
+import { DEFAULT_SCOPE, type ScopeDefinition, Scopes } from "$common/definitions/items/scopes";
+import { type SkinDefinition, Skins } from "$common/definitions/items/skins";
+import { type ThrowableDefinition, Throwables } from "$common/definitions/items/throwables";
 import { Loots, type WeaponDefinition } from "$common/definitions/loots";
 import { MapIndicators } from "$common/definitions/mapIndicators";
 import { type PlayerPing } from "$common/definitions/mapPings";
-import { Obstacles, type ObstacleDefinition } from "$common/definitions/obstacles";
+import { type ObstacleDefinition, Obstacles } from "$common/definitions/obstacles";
 import { type SyncedParticleDefinition } from "$common/definitions/syncedParticles";
+import type { DebugPacket } from "$common/packets/debugPacket";
+import { DuelSetupData } from "$common/packets/duelSetupPacket";
 import { GameOverPacket, TeammateGameOverData } from "$common/packets/gameOverPacket";
 import { type InputData } from "$common/packets/inputPacket";
 import { DamageSources, KillPacket } from "$common/packets/killPacket";
@@ -23,9 +25,9 @@ import { MutablePacketDataIn } from "$common/packets/packet";
 import { PacketStream } from "$common/packets/packetStream";
 import { ReportPacket } from "$common/packets/reportPacket";
 import { type SpectateData } from "$common/packets/spectatePacket";
-import { UpdatePacket, type PlayerData, type UpdateDataCommon } from "$common/packets/updatePacket";
+import { type PlayerData, type UpdateDataCommon, UpdatePacket } from "$common/packets/updatePacket";
 import { PlayerModifiers } from "$common/typings";
-import { CircleHitbox, RectangleHitbox, type Hitbox } from "$common/utils/hitbox";
+import { CircleHitbox, type Hitbox, RectangleHitbox } from "$common/utils/hitbox";
 import { adjacentOrEqualLayer } from "$common/utils/layer";
 import { Angle, Collision, Geometry, Numeric } from "$common/utils/math";
 import { removeFrom, type SDeepMutable, type Timeout } from "$common/utils/misc";
@@ -37,7 +39,7 @@ import { FloorNames, FloorTypes } from "$common/utils/terrain";
 import { Vec, type Vector } from "$common/utils/vector";
 import { randomBytes } from "crypto";
 import { type Game } from "../game";
-import { HealingAction, ReloadAction, ReviveAction, type Action } from "../inventory/action";
+import { type Action, HealingAction, ReloadAction, ReviveAction } from "../inventory/action";
 import { GunItem } from "../inventory/gunItem";
 import { Inventory, type InventoryItem } from "../inventory/inventory";
 import { CountableInventoryItem, InventoryItemBase } from "../inventory/inventoryItem";
@@ -55,7 +57,6 @@ import { MapIndicator } from "./mapIndicator";
 import { Obstacle } from "./obstacle";
 import { Projectile } from "./projectile";
 import { type SyncedParticle } from "./syncedParticle";
-import type { DebugPacket } from "$common/packets/debugPacket";
 
 export interface PlayerSocketData {
     player?: Player
@@ -120,6 +121,8 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
 
     joined = false;
     disconnected = false;
+
+    duelSetupComplete = false;
 
     private _team?: Team;
     get team(): Team | undefined { return this._team; }
@@ -719,7 +722,6 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
                 killsA, killB, killsM
             ] = data.weaponPreset.split(" ");
 
-            const backpack = this.inventory.backpack;
             const determinePreset = (
                 slot: 0 | 1 | 2,
                 weaponName: ReferenceTo<GunDefinition | MeleeDefinition>,
@@ -746,11 +748,7 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
                 if (!weapon.isGun) return;
 
                 weapon.ammo = (weaponDef as GunDefinition).capacity;
-                const ammoPtr = (weaponDef as GunDefinition).ammoType;
-                const ammoType = Ammos.fromString(ammoPtr);
-
-                if (ammoType.ephemeral) return;
-                this.inventory.items.setItem(ammoPtr, backpack.maxCapacity[ammoPtr]);
+                this.maxAmmoForGun(weaponDef as GunDefinition);
             };
 
             this.inventory.backpack = Loots.fromString("tactical_pack");
@@ -758,7 +756,7 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
             this.inventory.helmet = Loots.fromString("tactical_helmet");
 
             for (const { idString: item } of [...HealingItems, ...Scopes]) {
-                this.inventory.items.setItem(item, backpack.maxCapacity[item]);
+                this.inventory.items.setItem(item, this.inventory.backpack.maxCapacity[item]);
             }
 
             this.inventory.scope = "8x_scope";
@@ -797,12 +795,21 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
             primaryItem.ammo = primaryDefinition.capacity;
         }
 
-        if (!Ammos.fromString(primaryDefinition.ammoType).ephemeral) {
-            this.inventory.items.setItem(
-                primaryDefinition.ammoType,
-                this.inventory.backpack.maxCapacity[primaryDefinition.ammoType]
-            );
-        }
+        this.maxAmmoForGun(primaryDefinition);
+    }
+
+    giveGunInSlot(slot: number, def: GunDefinition) {
+        this.inventory.replaceWeapon(slot, def, true);
+        const gun = this.inventory.getWeapon(slot) as GunItem;
+        gun.ammo = def.capacity;
+        this.maxAmmoForGun(def);
+    }
+
+    maxAmmoForGun({ ammoType }: GunDefinition) {
+        const ammoDef = Ammos.fromString(ammoType);
+        if (ammoDef.ephemeral) return;
+        this.inventory.items.setItem(ammoType, this.inventory.backpack.maxCapacity[ammoType]);
+        this.dirty.items = true;
     }
 
     giveThrowable(idString: ReferenceTo<ThrowableDefinition>, count?: number): void {
@@ -3654,6 +3661,38 @@ export class Player extends BaseGameObject.derive(ObjectCategory.Player) {
             // game.connectedPlayers.add(player);
             // game.updateGameData({ aliveCount: game.aliveCount });
         }
+    }
+
+    duelSetup(data: DuelSetupData): void {
+        if (this.game.teamMode !== "duel" || this.duelSetupComplete) return;
+        this.duelSetupComplete = true;
+
+        this.inventory.helmet = data.helmet;
+        this.inventory.vest = data.vest;
+        this.inventory.backpack = data.backpack;
+
+        if (data.primaryGun !== undefined) {
+            this.giveGunInSlot(0, data.primaryGun);
+        }
+        if (data.secondaryGun !== undefined) {
+            this.giveGunInSlot(1, data.secondaryGun);
+        }
+        this.inventory.replaceWeapon(2, data.melee, true);
+
+        for (const item of data.items) {
+            const count = data.backpack.maxCapacity[item.idString];
+            this.inventory.items.incrementItem(item.idString, count);
+            if (item.defType === DefinitionType.Scope && item.zoomLevel > this.inventory.scope.zoomLevel) {
+                this.inventory.scope = item;
+            }
+            if (item.defType === DefinitionType.Throwable) {
+                this.inventory.useItem(item.idString);
+                // biome-ignore lint/style/noNonNullAssertion: we hope `throwableItemMap` is correctly sync'd
+                this.inventory.throwableItemMap.get(item.idString)!.count = count;
+            }
+        }
+
+        this.game.tryStart();
     }
 
     executeAction(action: Action): void {

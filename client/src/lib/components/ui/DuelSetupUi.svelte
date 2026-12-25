@@ -1,5 +1,6 @@
 <script lang="ts">
   import { asset } from "$app/paths";
+  import { page } from "$app/state";
   import { Ammos } from "$common/definitions/items/ammos";
   import { Armors, ArmorType } from "$common/definitions/items/armors";
   import { Backpacks } from "$common/definitions/items/backpacks";
@@ -11,10 +12,13 @@
   import { Loots } from "$common/definitions/loots";
   import { DuelSetupPacket } from "$common/packets/duelSetupPacket";
   import { DefinitionType, type ItemDefinition } from "$common/utils/objectDefinitions";
-    import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
-  import { type TranslationKeys, translate } from "$lib/scripts/utils/translations";
+  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
+  import type { TranslationKeys } from "$lib/scripts/translations/typings";
+  import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
   import { gameUi } from "../../legacy/GameUi.svelte.ts";
   import Icon from "../Icon.svelte";
+
+  const translate = getTranslationContext(page.data as TranslationData);
 
   interface SetupScreen {
     readonly title: string;

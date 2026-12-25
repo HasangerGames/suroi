@@ -52,6 +52,10 @@ export class ObjectDefinitions<Def extends ObjectDefinition = ObjectDefinition> 
         return this.idStringToDef[idString] as Spec | undefined;
     }
 
+    fromStringSafer<Spec extends Def = Def>(idString?: ReferenceTo<Spec>): Spec | undefined {
+        return idString !== undefined ? this.idStringToDef[idString] as Spec | undefined : undefined;
+    }
+
     hasString(idString: string): boolean {
         return idString in this.idStringToDef;
     }

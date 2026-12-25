@@ -1,4 +1,4 @@
-import { DefinitionType, ObjectDefinitions, type ItemDefinition } from "../../utils/objectDefinitions";
+import { DefinitionType, type ItemDefinition, ObjectDefinitions } from "../../utils/objectDefinitions";
 
 export interface ScopeDefinition extends ItemDefinition {
     readonly defType: DefinitionType.Scope

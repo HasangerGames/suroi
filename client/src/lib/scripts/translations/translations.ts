@@ -4,10 +4,11 @@ import { Loots } from "$common/definitions/loots";
 import type { TranslationManifest } from "../../../../vite/plugins/translations-plugin";
 import type { TranslationKeys } from "./typings";
 
+export type TranslationData = { language: string, translations: TranslationMap, defaultTranslations: TranslationMap };
 export type TranslationMap = Partial<Record<TranslationKeys, string>> & TranslationManifest;
 export type TranslationFunction = (key: TranslationKeys | undefined, inputs?: Record<string, string>) => string;
 
-export const getTranslationContext = (data: { language: string, translations: TranslationMap, defaultTranslations: TranslationMap }): TranslationFunction => (key, inputs) => {
+export const getTranslationContext = (data: TranslationData): TranslationFunction => (key, inputs) => {
     if (key === undefined) return "";
 
     // easter egg language

@@ -65,7 +65,7 @@
 "team_mode_duel": "1v1"
 
 // Regions
-"region_dev": "Localhost Server"
+"region_dev": "Local Server"
 "region_na": "North America"
 "region_eu": "Europe"
 "region_sa": "South America"
