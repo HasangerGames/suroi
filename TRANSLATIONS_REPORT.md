@@ -14,6 +14,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `msg_punishment_vpn` is not defined
@@ -95,8 +99,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_speaker` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_explode_c4` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
@@ -252,6 +254,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
 - Key `stats` is not defined
@@ -279,7 +283,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `link_copy_failed` is not defined
 - Key `leave_team` is not defined
 
-## 🇧🇷 Português (Brasil) (81% Complete) - br.hjson
+## 🇧🇷 Português (Brasil) (80% Complete) - br.hjson
 
 ### Invalid Keys
 
@@ -292,6 +296,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -392,6 +398,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `msg_punishment_vpn` is not defined
@@ -475,8 +485,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_speaker` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_explode_c4` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
@@ -622,6 +630,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `warning_hw_accel_1` is not defined
 - Key `warning_hw_accel_2` is not defined
@@ -688,8 +700,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_server` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
 - Key `bindings_toggle pf_net_graph 0 1 2` is not defined
@@ -827,6 +837,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `warning_hw_accel_1` is not defined
@@ -895,8 +909,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_server` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
 - Key `bindings_toggle pf_net_graph 0 1 2` is not defined
@@ -1192,6 +1204,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -1291,7 +1305,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
-## 🇮🇷 فارسی (90% Complete) - fa.hjson
+## 🇮🇷 فارسی (89% Complete) - fa.hjson
 
 ### Invalid Keys
 
@@ -1302,6 +1316,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -1361,6 +1377,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `msg_punishment_warn_agreement` is not defined
@@ -1434,8 +1454,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_server` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
 - Key `bindings_toggle pf_net_graph 0 1 2` is not defined
@@ -1578,6 +1596,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -1659,7 +1679,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overweight` is not defined
 - Key `overweight_desc` is not defined
 
-## 🇬🇷 Ελληνικά (90% Complete) - gr.hjson
+## 🇬🇷 Ελληνικά (89% Complete) - gr.hjson
 
 ### Invalid Keys
 
@@ -1670,6 +1690,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -1729,6 +1751,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_joining_team` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
@@ -1814,8 +1840,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_speaker` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_explode_c4` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
@@ -1962,6 +1986,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -2084,6 +2110,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_warn` is not defined
 - Key `msg_punishment_warn_reason` is not defined
@@ -2174,8 +2204,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_speaker` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_explode_c4` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
@@ -2310,7 +2338,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
-## 🇯🇵 日本語 (94% Complete) - jp.hjson
+## 🇯🇵 日本語 (93% Complete) - jp.hjson
 
 ### Invalid Keys
 
@@ -2558,6 +2586,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
 - Key `stats` is not defined
@@ -2618,8 +2648,12 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
 - Key `error_joining_game` is not defined
 - Key `error_finding_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_warn` is not defined
 - Key `msg_punishment_warn_reason` is not defined
@@ -2706,8 +2740,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_security_desk` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
 - Key `bindings_toggle pf_net_graph 0 1 2` is not defined
@@ -2855,6 +2887,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `msg_punishment_vpn` is not defined
@@ -2938,8 +2974,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_speaker` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_explode_c4` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
@@ -3085,6 +3119,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `msg_punishment_vpn` is not defined
@@ -3168,8 +3206,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_speaker` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_explode_c4` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
@@ -3302,7 +3338,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
-## 🇳🇱 Nederlands (86% Complete) - nl.hjson
+## 🇳🇱 Nederlands (85% Complete) - nl.hjson
 
 ### Invalid Keys
 
@@ -3314,6 +3350,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -3392,6 +3430,10 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `loading_fetching_data_failed` is not defined
+- Key `retry` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `msg_punishment_warn_agreement` is not defined
@@ -3465,8 +3507,6 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `interact_server` is not defined
 - Key `interact_monument` is not defined
 - Key `interact_recorder_interactable` is not defined
-- Key `loading_fetching_data_failed` is not defined
-- Key `retry` is not defined
 - Key `bindings_use_consumable vaccine_syringe` is not defined
 - Key `bindings_screen_record` is not defined
 - Key `bindings_toggle pf_net_graph 0 1 2` is not defined
@@ -3598,7 +3638,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
-## 🎀 Cute Engwish (58% Complete) - qen.hjson
+## 🎀 Cute Engwish (57% Complete) - qen.hjson
 
 ### Invalid Keys
 
@@ -3611,6 +3651,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
@@ -3800,7 +3842,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
-## 🇷🇴 Română (86% Complete) - ro.hjson
+## 🇷🇴 Română (85% Complete) - ro.hjson
 
 ### Invalid Keys
 
@@ -3811,6 +3853,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -3891,6 +3935,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -3962,7 +4008,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `loot_baron_desc` is not defined
 - Key `baby_plumpkin_pie_desc` is not defined
 
-## 🇮🇳 தமிழ் (82% Complete) - ta.hjson
+## 🇮🇳 தமிழ் (81% Complete) - ta.hjson
 
 ### Invalid Keys
 
@@ -3978,6 +4024,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -4074,6 +4122,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_error_kicked_team` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
@@ -4238,7 +4288,7 @@ This file is a report of all errors and missing keys in the translation files of
 - Key `overdrive` is not defined
 - Key `overdrive_desc` is not defined
 
-## 🇹🇼 中文（繁體） (92% Complete) - tw.hjson
+## 🇹🇼 中文（繁體） (91% Complete) - tw.hjson
 
 ### Invalid Keys
 
@@ -4465,6 +4515,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -4515,6 +4567,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `msg_punishment_noname_reason` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
@@ -4837,6 +4891,8 @@ This file is a report of all errors and missing keys in the translation files of
 
 ### Undefined Keys
 
+- Key `loading_creating_game` is not defined
+- Key `error_creating_game` is not defined
 - Key `play` is not defined
 - Key `create` is not defined
 - Key `stats` is not defined
