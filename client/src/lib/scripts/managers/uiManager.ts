@@ -1296,11 +1296,11 @@ class UIManagerClass {
             const removeAnimation = killFeedItem.get(0)?.animate([
                 {
                     opacity: 1,
-                    transform: "LegacyBridge.translateX(0%)"
+                    transform: "translateX(0%)"
                 },
                 {
                     opacity: 0,
-                    transform: "LegacyBridge.translateY(100%)"
+                    transform: "translateY(100%)"
                 }
             ], {
                 duration: 300,
