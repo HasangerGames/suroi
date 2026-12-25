@@ -9,7 +9,8 @@ import { humanDate } from "../../src/lib/scripts/utils/misc";
 
 const PLUGIN_NAME = "vite-news-posts-plugin";
 const VIRTUAL_MODULE_ID = "virtual:news-posts";
-const POSTS_DIR = "src/newsPosts";
+const RESOLVED_VIRTUAL_MODULE_ID = `\0${VIRTUAL_MODULE_ID}`;
+const POSTS_DIR = "src/lib/newsPosts";
 
 export interface NewsPost {
     readonly title: string
@@ -23,10 +24,10 @@ const REQUIRED_FIELDS: Array<keyof NewsPost> = ["title", "author", "date"];
 
 const posts: NewsPost[] = [];
 
-const resolveId = (id: string): string | undefined => id === VIRTUAL_MODULE_ID ? VIRTUAL_MODULE_ID : undefined;
+const resolveId = (id: string): string | undefined => id === VIRTUAL_MODULE_ID ? RESOLVED_VIRTUAL_MODULE_ID : undefined;
 
-const load = (id: string): string | undefined => id === VIRTUAL_MODULE_ID
-    ? `export const posts=${JSON.stringify(posts)}`
+const load = (id: string): string | undefined => id === RESOLVED_VIRTUAL_MODULE_ID
+    ? `export const newsPosts=${JSON.stringify(posts)}`
     : undefined;
 
 function makeSortable(filename: string): string {
@@ -110,20 +111,6 @@ export function newsPosts(): Plugin[] {
             },
             resolveId,
             load
-        },
-        {
-            name: `${PLUGIN_NAME}:transform`,
-            transformIndexHtml(html) {
-                const postsHtml = posts.slice(0, 5).map(post => `
-                    <article class="splash-news-entry">
-                        <div class="news-date">${humanDate(post.date)}</div>
-                        <div class="news-title">${post.title}</div>
-                        ${post.description}
-                        <i>- ${post.author}</i>
-                    </article>
-                `).join("");
-                return html.replace("%NEWS%", postsHtml);
-            }
         }
     ];
 }

@@ -19,7 +19,7 @@
   import { Config } from "$lib/scripts/utils/config";
   import { APP_VERSION } from "$lib/scripts/utils/constants";
   import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
-  import { millisToTime } from "$lib/scripts/utils/misc";
+  import { humanDate, millisToTime } from "$lib/scripts/utils/misc";
   import { Color, isWebGLSupported } from "pixi.js";
   import { innerHeight, innerWidth } from "svelte/reactivity/window";
   import { fade, slide } from "svelte/transition";
@@ -129,6 +129,21 @@
     <enhanced:img src={asset("/img/logos/suroi.svg")} alt="Suroi logo" class="mx-auto mt-10 mb-8 w-xl select-none" draggable="false" />
 
     <Nav />
+
+    <div class="ui-container absolute top-1/2 right-4 -translate-y-1/2 max-w-100 max-h-100 overflow-scroll flex flex-col items-center gap-3 p-5">
+      <div class="flex gap-2">
+        <Icon src="lucide:newspaper" />
+        <strong class="text-xl">{translate("news")}</strong>
+      </div>
+      {#each (await import("virtual:news-posts")).newsPosts.slice(0, 5) as post}
+        <article class="splash-news-entry">
+          <div class="text-sm">{humanDate(post.date)}</div>
+          <div class="text-lg font-bold">{post.title}</div>
+          {@html post.description}
+          <i>- {post.author}</i>
+        </article>
+      {/each}
+    </div>
 
     <div class="ui-container mx-auto flex flex-col items-center gap-3 p-5 relative">
       {#if MenuUi.state === "connecting"}

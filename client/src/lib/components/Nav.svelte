@@ -8,7 +8,7 @@
   const translate = getTranslationContext(page.data as TranslationData);
 </script>
 
-<nav class="ui-container absolute left-4 top-1/2 -translate-y-1/2 z-2 p-3 w-fit flex flex-col gap-2" transition:fade>
+<nav class="ui-container fixed left-4 top-1/2 -translate-y-1/2 z-2 p-3 w-fit flex flex-col gap-2" transition:fade>
   <NavItem href="/"           title={translate("play")}          icon="lucide:biohazard"                />
   <NavItem href="/create"     title={translate("create")}        icon="lucide:pencil-sparkles" disabled />
   <NavItem href="#"           title={translate("loadout")}       icon="lucide:shirt"        	 onclick={() => gameUi.activeModal = "loadout"}  />
