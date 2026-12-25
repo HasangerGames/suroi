@@ -450,8 +450,8 @@ class MapManagerClass {
             texture: false
         });
 
-        // Wait for font to load
-        await Game.fontObserver;
+        // Wait for fonts to load
+        await document.fonts.ready;
 
         // Add the places
         this.placesContainer.removeChildren();

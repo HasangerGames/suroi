@@ -636,7 +636,7 @@ export class Player extends GameObject.derive(ObjectCategory.Player) {
 
             this.teamId = teamId;
 
-            void Game.fontObserver.then(() => this.updateTeammateName());
+            void document.fonts.ready.then(() => this.updateTeammateName());
 
             this.container.alpha = invulnerable ? 0.5 : 1;
 

@@ -29,7 +29,6 @@ import { random, randomFloat, randomRotation, randomVector } from "$common/utils
 import { Vec, type Vector } from "$common/utils/vector";
 import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
 import { colord } from "colord";
-import FontFaceObserver from "fontfaceobserver";
 import $ from "jquery";
 import { Color, Container } from "pixi.js";
 import "pixi.js/prepare";
@@ -651,8 +650,6 @@ export const Game = new (class Game {
     gasRender!: GasRender;
 
     netGraph!: ReturnType<typeof setUpNetGraph>;
-
-    readonly fontObserver = new FontFaceObserver("InterVariable").load();
 
     readonly tweens = new Set<Tween<object>>();
 
