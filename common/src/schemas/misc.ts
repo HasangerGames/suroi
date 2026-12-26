@@ -11,6 +11,3 @@ export type GameMode = z.infer<typeof GameMode>;
 
 export const TeamMode = z.enum(["solo", "duo", "squad", "duel"]);
 export type TeamMode = z.infer<typeof TeamMode>;
-
-export const Region = z.enum(["dev", "na", "sa", "eu", "as"]);
-export type Region = z.infer<typeof Region>;

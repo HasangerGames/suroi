@@ -1,5 +1,4 @@
 import { type GameInfo, GamesApiResponse } from "$common/schemas/api/games";
-import type { Region } from "$common/schemas/misc";
 import { randomBackground } from "$lib/scripts/data/backgrounds";
 import { randomMarqueeText } from "$lib/scripts/data/marqueeTexts";
 import { Config } from "$lib/scripts/utils/config";
@@ -27,7 +26,7 @@ export const load: PageLoad = async({ depends, fetch }) => {
         }
 
         for (const game of regionGames) {
-            games.push({ ...game, region: id as Region });
+            games.push({ ...game, region: id });
         }
 
         console.log(`Loaded server info for region ${id}`);

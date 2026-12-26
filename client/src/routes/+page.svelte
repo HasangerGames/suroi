@@ -6,7 +6,7 @@
   import { GameConstants } from "$common/constants";
   import { getBadgeIdString, isEmoteBadge } from "$common/definitions/emotes";
   import { GameModes } from "$common/definitions/gameModes";
-  import { GameMode, Region, TeamMode } from "$common/schemas/misc";
+  import { GameMode, TeamMode } from "$common/schemas/misc";
   import { CustomTeamMessages } from "$common/typings";
   import Icon from "$lib/components/Icon.svelte";
   import Nav from "$lib/components/Nav.svelte";
@@ -24,6 +24,7 @@
   import { innerHeight, innerWidth } from "svelte/reactivity/window";
   import { fade, slide } from "svelte/transition";
   import type { TranslationsManifest } from "../../vite/plugins/translations-plugin";
+  import type { TranslationKeys } from "$lib/scripts/translations/typings";
 
   export const MenuUi = new (class MenuUi {
     state = $state<"menu" | "connecting" | "inGame">("menu");
@@ -43,7 +44,7 @@
     connectingText = $state<string>();
     serverError = $state<string>();
 
-    newRegion = $state<Region>(Config.defaultRegion);
+    newRegion = $state<string>(Config.defaultRegion);
     newGameMode = $state<GameMode>("normal");
     newTeamMode = $state<TeamMode>("solo");
 
@@ -260,7 +261,7 @@
       <div class="w-full flex flex-col gap-3 max-h-96 px-2 py-1 overflow-y-scroll *:button *:select-none *:[&:has(>input:checked)]:ring-3 *:[&:has(>input:checked)]:ring-blue-300 *:[&:has(>input:disabled)]:brightness-60">
         <button class="bg-stone-600 justify-center" onclick={() => invalidate("app:games")}><Icon src="lucide:refresh-cw" /> {translate("refresh")}</button>
 
-        {#snippet gameIcons(gameMode: GameMode, teamMode: TeamMode, region: Region)}
+        {#snippet gameIcons(gameMode: GameMode, teamMode: TeamMode, region: string)}
           <img src={asset(GameModes[gameMode].playButton.image)} alt="Mode icon" class="w-8 drop-shadow-lg" draggable="false" />
           <Icon
             src={{
@@ -299,7 +300,7 @@
               <select bind:value={MenuUi.newRegion}>
                 {#each Object.keys(Config.regions) as region}
                   <option value={region}>
-                    {translate(`region_${region as Region}`)}
+                    {translate(`region_${region}` as TranslationKeys)}
                   </option>
                 {/each}
               </select>

@@ -1,12 +1,12 @@
 import z from "zod";
-import { GameMode, Port, Region, TeamMode } from "../misc";
+import { GameMode, Port, TeamMode } from "../misc";
 
 export const GameInfo = z.object({
     id: z.string(),
     port: Port,
     gameMode: GameMode,
     teamMode: TeamMode,
-    region: Region.optional(),
+    region: z.string().optional(),
     playerCount: z.number(),
     startedTime: z.number(),
     ping: z.number().optional()
