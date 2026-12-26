@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: InterVariable;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable.woff2") format("woff2");
+}
+@font-face {
+  font-family: InterVariable;
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/InterVariable-Italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/JetBrainsMono[wght].ttf") format("truetype");
+}
+
+:root { font-family: "Inter", sans-serif; }
+@supports (font-variation-settings: normal) {
+  :root { font-family: "InterVariable", sans-serif; font-optical-sizing: auto; }
+}
+
+@theme {
+  --font-mono: "JetBrains Mono", monospace;
+  --color-suroi-orange: #ff7500;
+  --color-suroi-blue: #008aff;
+  --color-suroi-gray: #3d3e48;
+  --color-suroi-gray-transparent: hsla(0, 0%, 5%, 0.45);
+  --color-suroi-black-transparent: hsla(0, 0%, 15%, 0.75);
+  --color-primary: #0d6efd;
+}
+
+@utility ui-container {
+  @apply bg-suroi-gray-transparent rounded-3xl backdrop-blur-xl;
+}
+
+@utility focusable {
+  @apply
+    focus:outline-none
+    focus:ring-2
+    focus:ring-suroi-orange
+    focus:border-suroi-orange
+    transition
+    duration-100;
+}
+
+@utility clickable {
+  @apply
+    hover:cursor-pointer
+    hover:disabled:cursor-not-allowed
+    hover:brightness-85
+    disabled:brightness-60;
+}
+
+@utility button {
+  @apply
+    focusable
+    clickable
+    flex
+    gap-2
+    items-center
+    font-bold
+    shadow-md
+    text-white
+    text-shadow-lg
+    px-4
+    py-2
+    rounded-lg;
+}
+
+@utility input {
+  @apply
+    focusable
+    px-3
+    py-2
+    bg-white
+    border
+    border-gray-300
+    rounded-md
+    shadow-sm;
+}
+
+@utility toggle {
+  @apply
+    clickable
+    appearance-none
+    relative
+    bottom-[-3px]
+    after:content-[""]
+    focus:after:ring-2
+    focus:after:ring-suroi-orange
+    focus:after:border-suroi-orange
+    after:transition
+    after:w-10
+    after:h-5
+    after:inline-block
+    after:bg-gray-500
+    after:border
+    after:border-gray-600
+    after:rounded-full
+    before:content-[""]
+    before:transition-[left]
+    before:w-5
+    before:h-5
+    before:p-[2px]
+    before:block
+    before:absolute
+    before:left-0
+    before:top-0
+    before:rounded-full
+    before:bg-gray-100
+    before:drop-shadow-xl
+    checked:before:left-5
+    checked:after:bg-amber-600;
+}
+
+@utility skin-container {
+  @apply
+    p-4
+    bg-suroi-gray-transparent
+    rounded-lg
+    w-fit
+    flex
+    flex-col
+    items-center
+    justify-center
+    gap-2;
+}

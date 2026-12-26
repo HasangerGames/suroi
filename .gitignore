@@ -29,7 +29,6 @@ build/
 
 # try to prevent chpster moments from happening
 *.desktop
-*.css
 
 # try to prevent damienvesper moments from happening
 .cache/
