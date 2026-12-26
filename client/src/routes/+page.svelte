@@ -272,7 +272,7 @@
             }[teamMode]}
             size={8}
           />
-          <span class="text-2xl">{Config.regions[region].flag}</span>
+          <span class="text-2xl">{Config.regions[region]?.flag}</span>
         {/snippet}
 
         <label style={gameModeStyle(MenuUi.newGameMode)}>

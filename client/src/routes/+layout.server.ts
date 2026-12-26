@@ -5,7 +5,7 @@ import { DEFAULT_LANGUAGE } from "$lib/scripts/utils/constants";
 import type { TranslationManifest } from "../../vite/plugins/translations-plugin";
 import type { LayoutServerLoad } from "./$types";
 
-export const prerender = "auto";
+export const prerender = false;
 
 export const load: LayoutServerLoad = async({ cookies }) => {
     const language = cookies.get("suroi_language") ?? DEFAULT_LANGUAGE;
