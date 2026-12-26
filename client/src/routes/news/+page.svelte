@@ -5,19 +5,28 @@
   import Pagination from "./Pagination.svelte";
   import { asset } from "$app/paths";
   import Nav from "$lib/components/Nav.svelte";
+  import Icon from "$lib/components/Icon.svelte";
+  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
+  import { page } from "$app/state";
 
-  let page = $state(0);
+  const translate = getTranslationContext(page.data as TranslationData);
+
+  let currentPage = $state(0);
   let perPage = 5;
   const pages = $derived(Math.ceil(posts.length / perPage));
-  const currentPage = $derived(posts?.slice(Numeric.min(page * perPage, posts.length), Numeric.min((page + 1) * perPage, posts.length)));
+  const currentPagePosts = $derived(posts?.slice(Numeric.min(currentPage * perPage, posts.length), Numeric.min((currentPage + 1) * perPage, posts.length)));
 </script>
 
 <Nav />
 
 <div class="mx-auto max-w-150 flex flex-col items-center gap-8">
-  <Pagination bind:page={page} {pages} />
-  {#each currentPage as post}
-    <article class="bg-suroi-black-transparent rounded-3xl backdrop-blur-3xl p-3 flex flex-col gap-4">
+  <div class="flex items-center gap-4">
+    <Icon src="lucide:newspaper" size={12} />
+    <strong class="text-3xl">{translate("news")}</strong>
+  </div>
+  <Pagination bind:page={currentPage} {pages} />
+  {#each currentPagePosts as post}
+    <article class="bg-suroi-black-transparent rounded-3xl backdrop-blur-3xl p-5 flex flex-col gap-4">
       <h3 class="text-3xl font-bold">{post.title}</h3>
       <i class="text-sm">
         {humanDate(post.date)}
@@ -33,7 +42,7 @@
       {/if}
     </article>
   {/each}
-  <Pagination bind:page={page} {pages} />
+  <Pagination bind:page={currentPage} {pages} />
 </div>
 
 <style>
