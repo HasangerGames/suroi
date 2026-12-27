@@ -120,7 +120,7 @@ export class GameManager {
             if (
                 (Config.maxGames !== undefined && this.games.size >= Config.maxGames)
                 || this.availablePorts.length === 0
-                || this.gamesPerIp?.isLimited(creatorIp)
+                || ((this.gamesPerIp?.isLimited(creatorIp) && this.games.values().some(({ allowJoin }) => allowJoin)))
             ) {
                 resolve(undefined);
                 return;
