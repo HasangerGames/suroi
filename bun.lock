@@ -14,7 +14,7 @@
       "name": "@suroi/client",
       "dependencies": {
         "@pixi/sound": "^6.2.0",
-        "@sveltejs/adapter-node": "^6.0.8",
+        "@sveltejs/adapter-bun": "^1.0.4",
         "@sveltejs/enhanced-img": "^0.11.0",
         "@sveltejs/vite-plugin-svelte": "^7.4.0",
         "colord": "^2.14.1",
@@ -402,7 +402,7 @@
 
     "@sveltejs/adapter-auto": ["@sveltejs/adapter-auto@10.0.0", "", { "peerDependencies": { "@sveltejs/kit": "^3.4.0" } }, "sha512-eWIy3jZ26eWEx6jDC02OeniQp1y/Yl6SjQwFeFLUaUtD9vMts37t/TNJgdJhxK2UIAMAvv4fAsAbXxvIKPBsAw=="],
 
-    "@sveltejs/adapter-node": ["@sveltejs/adapter-node@6.0.8", "", { "dependencies": { "@sveltejs/adapter-server": "^0.2.1" }, "peerDependencies": { "@sveltejs/kit": "^3.0.0-next.0" } }, "sha512-Z4FIa1X1vVRFb20YmhkAcoPVKnDa0JJ8vbRn8izAsqjGjTN7kw8eYR5Fd7Lv1GMVbxLGqu8C/+GGcYDFqxMaMg=="],
+    "@sveltejs/adapter-bun": ["@sveltejs/adapter-bun@1.0.4", "", { "dependencies": { "@sveltejs/adapter-server": "^0.2.1", "bun-types": "^1.4.0" }, "peerDependencies": { "@sveltejs/kit": "^3.0.0-next.0" } }, "sha512-554WS75O9U3a/w+OimCZeuMT+tDGkJzQJTi7Fuo8SYZHqpUCE4I7d602ujE0xf4uRVEoxsR06xiI54D1CV07Hg=="],
 
     "@sveltejs/adapter-server": ["@sveltejs/adapter-server@0.2.1", "", { "peerDependencies": { "vite": "^8.0.12" } }, "sha512-tbn46NUQ7Dpnr8HrXHwu1+vg/1U7dNqbfqVVwrM1yNaX+wJ/VaIlXUpHSfnwIAuPN3snAOmx3vd3A+5QkM6EPQ=="],
 
