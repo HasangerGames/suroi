@@ -83,6 +83,10 @@ export const ServerConfig = z.object({
      */
     maxGames: z.int().positive().default(10).optional(),
     /**
+     * The maximum number of games that can be created at once by any given IP address.
+     */
+    maxGamesPerIp: z.int().positive().default(1).optional(),
+    /**
      * The number of game ticks that occur per second.
      * Overrides the value of GameConstants.tps.
      */

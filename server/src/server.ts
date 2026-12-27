@@ -85,13 +85,15 @@ if (Cluster.isPrimary && require.main === module) {
                 return Response.json(response, corsHeaders);
             },
             "/api/game/new/:gameMode/:teamMode": async (req, res) => {
+                const ip = getIP(req, res);
+
                 const gameMode = GameMode.safeParse(req.params.gameMode);
                 const teamMode = TeamMode.safeParse(req.params.teamMode);
                 if (!gameMode.success || !teamMode.success) {
                     return new Response("400 Bad Request");
                 }
 
-                const game = await gameManager.newGame(gameMode.data as MapName, teamMode.data as TeamMode);
+                const game = await gameManager.newGame(gameMode.data as MapName, teamMode.data as TeamMode, ip);
                 if (game !== undefined) {
                     return Response.json(game.gameInfo, corsHeaders);
                 } else {

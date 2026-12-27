@@ -52,12 +52,15 @@ export class GameContainer {
         port: number,
         map: MapName,
         teamMode: TeamMode,
+        creatorIp: string,
         resolve: (game: GameContainer) => void
     ) {
         this.id = id;
         this.port = port;
         this.map = map;
         this.teamMode = teamMode;
+
+        gameManager.gamesPerIp?.increment(creatorIp);
 
         this.worker = Cluster.fork({ id, port, map, teamMode });
 
@@ -70,6 +73,7 @@ export class GameContainer {
         });
 
         this.worker.on("exit", () => {
+            gameManager.gamesPerIp?.decrement(creatorIp);
             gameManager.games.delete(id);
             gameManager.availablePorts.push(port);
         });
@@ -79,6 +83,7 @@ export class GameContainer {
 export class GameManager {
     readonly games = new Map<string, GameContainer>();
     readonly availablePorts: number[];
+    readonly gamesPerIp?: RateLimiter;
 
     constructor() {
         const [minPort, maxPort] = Config.gamePortRange;
@@ -86,6 +91,10 @@ export class GameManager {
         this.availablePorts = new Array(numPorts);
         for (let i = 0; i < numPorts; i++) {
             this.availablePorts[i] = minPort + i;
+        }
+
+        if (Config.maxGamesPerIp !== undefined) {
+            this.gamesPerIp = new RateLimiter(Config.maxGamesPerIp);
         }
     }
 
@@ -96,9 +105,13 @@ export class GameManager {
             .reduce((a, b) => (a + (b?.aliveCount ?? 0)), 0);
     }
 
-    newGame(map: MapName, teamMode: TeamMode): Promise<GameContainer | undefined> {
+    newGame(map: MapName, teamMode: TeamMode, creatorIp: string): Promise<GameContainer | undefined> {
         return new Promise<GameContainer | undefined>(resolve => {
-            if (this.games.size >= Config.maxGames || this.availablePorts.length === 0) {
+            if (
+                this.games.size >= Config.maxGames
+                || this.availablePorts.length === 0
+                || gamesPerIp?.isLimited(creatorIp)
+            ) {
                 resolve(undefined);
                 return;
             }
