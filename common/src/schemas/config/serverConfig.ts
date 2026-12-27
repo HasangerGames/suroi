@@ -18,7 +18,7 @@ export const ServerConfig = z.object({
      */
     gamePortRange: z.tuple([Port, Port])
         .refine(([min, max]) => min < max, { error: "Minimum port must be smaller than maximum" })
-        .default([42085, 43085]),
+        .default([42085, 42105]),
     /**
      * Overrides the map if present.
      * Must be a valid value from the server map definitions (maps.ts).
