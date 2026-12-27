@@ -1044,7 +1044,7 @@ class UIManagerClass {
                         ) {
                             frame += "_halloween";
                         }
-                        weaponImage = `url(./img/game/${definition.reskins?.includes(Game.gameMode) ? Game.gameMode : ""}/weapons/${frame}.svg)`;
+                        weaponImage = `url(./img/game/weapons/${frame}.svg)`;
                     }
 
                     if (!force) this._playSlotAnimation(container);

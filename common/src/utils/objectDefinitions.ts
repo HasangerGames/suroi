@@ -145,7 +145,6 @@ export interface ItemDefinition extends ObjectDefinition {
     readonly noDrop?: boolean
     readonly noSwap?: boolean
     readonly devItem?: boolean
-    readonly reskins?: GameMode[]
     readonly mapIndicator?: string
     readonly hideInHUD?: boolean
 }

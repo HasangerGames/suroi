@@ -2519,14 +2519,6 @@ logger.indent("Validating melees", () => {
                 baseErrorPath: errorPath
             });
 
-            tester.assertNoPointlessValue({
-                obj: melee,
-                field: "reskins",
-                defaultValue: [],
-                equalityFunction: a => a.length === 0,
-                baseErrorPath: errorPath
-            });
-
             logger.indent("Validating fists", () => {
                 const errorPath2 = tester.createPath(errorPath, "fists");
                 const { fists } = melee;
