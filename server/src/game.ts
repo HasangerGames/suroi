@@ -93,10 +93,10 @@ export class Game implements GameData {
 
     get teamMaxPlayers(): number {
         switch (this.teamMode) {
-            case "solo":  return 1;
-            case "duo":   return 2;
+            case "solo": return 1;
+            case "duo": return 2;
             case "squad": return 4;
-            case "duel":  return 1;
+            case "duel": return 1;
         }
     }
 
@@ -802,6 +802,10 @@ export class Game implements GameData {
             return;
         }
 
+        if (this.teamMode === "duel" && this.allowJoin && this.aliveCount >= 2) {
+            this.preventJoin();
+        }
+
         if (!player.noName) {
             player.name = cleanUsername(packet.name);
         }
@@ -914,7 +918,7 @@ export class Game implements GameData {
 
         if (this.isTeamMode && combatLogInfo === undefined && (selfKillWithinThreshold || selfDownWithinThreshold)) {
             const team = player.team;
-            if(team) {
+            if (team) {
                 team.removePlayer(player);
                 if (!team.players.length) this.teams.delete(team);
                 player.team = undefined;
