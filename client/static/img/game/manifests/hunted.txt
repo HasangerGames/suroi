@@ -117,6 +117,7 @@ static/img/game/obstacles/pan_stove
 static/img/game/obstacles/pebble
 static/img/game/obstacles/pickup_truck
 static/img/game/obstacles/pine_tree
+static/img/game/obstacles/pine_tree_normal
 static/img/game/obstacles/porta_potty
 static/img/game/obstacles/potted_plant
 static/img/game/obstacles/propane_tank
