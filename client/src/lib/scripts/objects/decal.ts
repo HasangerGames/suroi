@@ -1,6 +1,6 @@
-import { ObjectCategory, ZIndexes } from "$common/constants";
-import { type DecalDefinition } from "$common/definitions/decals";
-import { type ObjectsNetData } from "$common/utils/objectsSerializations";
+import { ObjectCategory, ZIndexes } from "#common/constants";
+import { type DecalDefinition } from "#common/definitions/decals";
+import { type ObjectsNetData } from "#common/utils/objectsSerializations";
 import { Game } from "../game";
 import { DIFF_LAYER_HITBOX_OPACITY, HITBOX_COLORS } from "../utils/constants";
 import { DebugRenderer } from "../utils/debugRenderer";

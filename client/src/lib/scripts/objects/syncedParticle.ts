@@ -1,8 +1,8 @@
-import { ObjectCategory } from "$common/constants";
-import { resolveNumericSpecifier, type InternalAnimation, type NumericSpecifier, type SyncedParticleDefinition } from "$common/definitions/syncedParticles";
-import { Angle, EaseFunctions, Numeric } from "$common/utils/math";
-import { type ObjectsNetData } from "$common/utils/objectsSerializations";
-import { Vec, type Vector } from "$common/utils/vector";
+import { ObjectCategory } from "#common/constants";
+import { resolveNumericSpecifier, type InternalAnimation, type NumericSpecifier, type SyncedParticleDefinition } from "#common/definitions/syncedParticles";
+import { Angle, EaseFunctions, Numeric } from "#common/utils/math";
+import { type ObjectsNetData } from "#common/utils/objectsSerializations";
+import { Vec, type Vector } from "#common/utils/vector";
 import { Game } from "../game";
 import { DIFF_LAYER_HITBOX_OPACITY, HITBOX_COLORS } from "../utils/constants";
 import { DebugRenderer } from "../utils/debugRenderer";

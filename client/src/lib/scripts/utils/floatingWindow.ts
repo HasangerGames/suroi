@@ -1,4 +1,4 @@
-import { Numeric } from "$common/utils/math";
+import { Numeric } from "#common/utils/math";
 import { GameConsole } from "../console/gameConsole";
 import type { BooleanCVars, NumberCVars } from "../console/variables";
 

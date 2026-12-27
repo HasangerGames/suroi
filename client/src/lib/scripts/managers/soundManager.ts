@@ -1,13 +1,13 @@
 import * as PixiSound from "@pixi/sound"; // add a namespace to pixi sound imports because it has annoying generic names like "sound" and "filters" without a namespace
-import { Layer } from "$common/constants";
-import { GameModes } from "$common/definitions/gameModes";
-import { Numeric } from "$common/utils/math";
-import { Vec, type Vector } from "$common/utils/vector";
+import { Layer } from "#common/constants";
+import { GameModes } from "#common/definitions/gameModes";
+import { Numeric } from "#common/utils/math";
+import { Vec, type Vector } from "#common/utils/vector";
 import type { AudioSpritesheetImporter } from "../../../../vite/plugins/audio-spritesheet-plugin";
 import { GameConsole } from "../console/gameConsole";
 import { Game } from "../game";
 import type { Tween } from "../utils/tween";
-import type { GameMode } from "$common/schemas/misc";
+import type { GameMode } from "#common/schemas/misc";
 
 export interface SoundOptions {
     position?: Vector

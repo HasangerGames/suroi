@@ -1,6 +1,6 @@
 import type { ColorSource } from "pixi.js";
-import type { DataSplitTypes } from "$common/packets/packet";
-import { Vec } from "$common/utils/vector";
+import type { DataSplitTypes } from "#common/packets/packet";
+import { Vec } from "#common/utils/vector";
 import { GameConsole } from "../../console/gameConsole";
 import type { CVarChangeListener } from "../../console/variables";
 import { Game } from "../../game";

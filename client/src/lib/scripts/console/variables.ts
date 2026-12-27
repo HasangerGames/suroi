@@ -1,9 +1,9 @@
-import { ExtendedMap, type Result, type ResultRes } from "$common/utils/misc";
+import { ExtendedMap, type Result, type ResultRes } from "#common/utils/misc";
 import { stringify } from "../utils/misc";
 import { GameConsole, type GameSettings, type PossibleError, type Stringable } from "./gameConsole";
-import { GameConstants } from "$common/constants";
+import { GameConstants } from "#common/constants";
 import { isMobile } from "pixi.js";
-import { DEFAULT_SCOPE } from "$common/definitions/items/scopes";
+import { DEFAULT_SCOPE } from "#common/definitions/items/scopes";
 
 // TODO figure out what flags we're gonna actually use and how we're gonna use them kekw
 //       expect breaking changes to this api (again)

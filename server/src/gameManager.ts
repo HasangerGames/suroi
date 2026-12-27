@@ -1,7 +1,7 @@
 import Cluster, { type Worker } from "node:cluster";
-import { GameInfo } from "$common/schemas/api/games";
-import { TeamMode } from "$common/schemas/misc";
-import { random, randomId } from "$common/utils/random";
+import { GameInfo } from "#common/schemas/api/games";
+import { TeamMode } from "#common/schemas/misc";
+import { random, randomId } from "#common/utils/random";
 import { MapName } from "./data/maps";
 import { Game } from "./game";
 import { PlayerSocketData } from "./objects/player";

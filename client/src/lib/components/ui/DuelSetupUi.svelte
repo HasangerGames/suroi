@@ -1,17 +1,17 @@
 <script lang="ts">
   import { asset } from "$app/paths";
   import { page } from "$app/state";
-  import { Ammos } from "$common/definitions/items/ammos";
-  import { Armors, ArmorType } from "$common/definitions/items/armors";
-  import { Backpacks } from "$common/definitions/items/backpacks";
-  import { type GunDefinition, Guns } from "$common/definitions/items/guns";
-  import { HealingItems } from "$common/definitions/items/healingItems";
-  import { Melees } from "$common/definitions/items/melees";
-  import { Scopes } from "$common/definitions/items/scopes";
-  import { Throwables } from "$common/definitions/items/throwables";
-  import { Loots } from "$common/definitions/loots";
-  import { DuelSetupPacket } from "$common/packets/duelSetupPacket";
-  import { DefinitionType, type ItemDefinition } from "$common/utils/objectDefinitions";
+  import { Ammos } from "#common/definitions/items/ammos";
+  import { Armors, ArmorType } from "#common/definitions/items/armors";
+  import { Backpacks } from "#common/definitions/items/backpacks";
+  import { type GunDefinition, Guns } from "#common/definitions/items/guns";
+  import { HealingItems } from "#common/definitions/items/healingItems";
+  import { Melees } from "#common/definitions/items/melees";
+  import { Scopes } from "#common/definitions/items/scopes";
+  import { Throwables } from "#common/definitions/items/throwables";
+  import { Loots } from "#common/definitions/loots";
+  import { DuelSetupPacket } from "#common/packets/duelSetupPacket";
+  import { DefinitionType, type ItemDefinition } from "#common/utils/objectDefinitions";
   import { getTranslationContext, type TranslationData } from "#lib/scripts/translations/translations";
   import type { TranslationKeys } from "#lib/scripts/translations/typings";
   import { LegacyBridge } from "#lib/scripts/utils/legacyBridge";

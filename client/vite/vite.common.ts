@@ -38,11 +38,7 @@ const commonConfig: UserConfig = {
  			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
             adapter: adapter(),
 
-            preprocess: vitePreprocess(),
-
-            alias: {
-               	"$common/*": "../common/src/*"
-  		    }
+            preprocess: vitePreprocess()
   		}),
         tailwindcss(),
         translations(),

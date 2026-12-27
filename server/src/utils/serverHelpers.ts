@@ -1,6 +1,6 @@
-import { PunishmentMessage } from "$common/typings";
-import { ColorStyles, Logger, styleText } from "$common/utils/logging";
-import { Numeric } from "$common/utils/math";
+import { PunishmentMessage } from "#common/typings";
+import { ColorStyles, Logger, styleText } from "#common/utils/logging";
+import { Numeric } from "#common/utils/math";
 import { Config } from "./config";
 
 export function serverLog(...message: unknown[]): void {

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Numeric } from "$common/utils/math";
+  import { Numeric } from "#common/utils/math";
   import { newsPosts as posts } from "virtual:news-posts";
   import { humanDate } from "../../lib/scripts/utils/misc";
   import Pagination from "./Pagination.svelte";

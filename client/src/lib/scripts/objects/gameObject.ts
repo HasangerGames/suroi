@@ -1,15 +1,15 @@
-import { Layer, type ObjectCategory } from "$common/constants";
-import { makeGameObjectTemplate } from "$common/utils/gameObject";
-import { Angle, Numeric } from "$common/utils/math";
-import { type Timeout } from "$common/utils/misc";
-import { type ObjectsNetData } from "$common/utils/objectsSerializations";
-import { Vec, type Vector } from "$common/utils/vector";
+import { Layer, type ObjectCategory } from "#common/constants";
+import { makeGameObjectTemplate } from "#common/utils/gameObject";
+import { Angle, Numeric } from "#common/utils/math";
+import { type Timeout } from "#common/utils/misc";
+import { type ObjectsNetData } from "#common/utils/objectsSerializations";
+import { Vec, type Vector } from "#common/utils/vector";
 import { Container } from "pixi.js";
 import { Game } from "../game";
 import { SoundManager, type GameSound, type SoundOptions } from "../managers/soundManager";
 import { toPixiCoords } from "../utils/pixi";
 import { CameraManager } from "../managers/cameraManager";
-import { getLayerContainer } from "$common/utils/layer";
+import { getLayerContainer } from "#common/utils/layer";
 
 export abstract class GameObject<Cat extends ObjectCategory = ObjectCategory> extends makeGameObjectTemplate() {
     damageable = false;

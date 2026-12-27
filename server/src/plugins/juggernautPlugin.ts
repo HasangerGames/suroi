@@ -1,6 +1,6 @@
-import { Armors } from "$common/definitions/items/armors";
-import { Backpacks } from "$common/definitions/items/backpacks";
-import { pickRandomInArray } from "$common/utils/random";
+import { Armors } from "#common/definitions/items/armors";
+import { Backpacks } from "#common/definitions/items/backpacks";
+import { pickRandomInArray } from "#common/utils/random";
 import { Player } from "../objects/player";
 import { GamePlugin } from "../pluginManager";
 

@@ -1,6 +1,6 @@
 import { type ColorSource, Graphics } from "pixi.js";
-import { CircleHitbox, type Hitbox, HitboxType, RectangleHitbox } from "$common/utils/hitbox";
-import { Vec, type Vector } from "$common/utils/vector";
+import { CircleHitbox, type Hitbox, HitboxType, RectangleHitbox } from "#common/utils/hitbox";
+import { Vec, type Vector } from "#common/utils/vector";
 import { PIXI_SCALE } from "./constants";
 import { traceHitbox } from "./pixi";
 

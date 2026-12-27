@@ -1,10 +1,10 @@
-import { GameConstants } from "$common/constants";
-import { Armors, ArmorType, type ArmorDefinition } from "$common/definitions/items/armors";
-import { Loots, type LootDefinition } from "$common/definitions/loots";
-import { DebugPacket } from "$common/packets/debugPacket";
-import { PacketType } from "$common/packets/packet";
-import { Numeric } from "$common/utils/math";
-import type { ObjectDefinition } from "$common/utils/objectDefinitions";
+import { GameConstants } from "#common/constants";
+import { Armors, ArmorType, type ArmorDefinition } from "#common/definitions/items/armors";
+import { Loots, type LootDefinition } from "#common/definitions/loots";
+import { DebugPacket } from "#common/packets/debugPacket";
+import { PacketType } from "#common/packets/packet";
+import { Numeric } from "#common/utils/math";
+import type { ObjectDefinition } from "#common/utils/objectDefinitions";
 import $ from "jquery";
 import { GameConsole } from "../console/gameConsole";
 import type { BooleanCVars, CVarTypeMapping, NumberCVars } from "../console/variables";

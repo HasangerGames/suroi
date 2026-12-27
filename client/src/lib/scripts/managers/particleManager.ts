@@ -1,8 +1,8 @@
-import { Layer } from "$common/constants";
-import { TintedParticles } from "$common/definitions/obstacles";
-import { Numeric } from "$common/utils/math";
-import { random, randomRotation } from "$common/utils/random";
-import { Vec, type Vector } from "$common/utils/vector";
+import { Layer } from "#common/constants";
+import { TintedParticles } from "#common/definitions/obstacles";
+import { Numeric } from "#common/utils/math";
+import { random, randomRotation } from "#common/utils/random";
+import { Vec, type Vector } from "#common/utils/vector";
 import { SuroiSprite, toPixiCoords } from "../utils/pixi";
 import { CameraManager } from "./cameraManager";
 

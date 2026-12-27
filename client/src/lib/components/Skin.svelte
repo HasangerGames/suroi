@@ -1,6 +1,6 @@
 <script lang="ts">
   import { asset } from "$app/paths";
-  import { type SkinDefinition, Skins } from "$common/definitions/items/skins";
+  import { type SkinDefinition, Skins } from "#common/definitions/items/skins";
 
   let { idString, ...props } = $props();
 

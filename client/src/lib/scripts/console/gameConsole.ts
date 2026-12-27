@@ -1,6 +1,6 @@
 import $ from "jquery";
-import { Badges } from "$common/definitions/badges";
-import { Numeric } from "$common/utils/math";
+import { Badges } from "#common/definitions/badges";
+import { Numeric } from "#common/utils/math";
 import { Game } from "../game";
 import { type CompiledAction, type CompiledTuple, InputManager } from "../managers/inputManager";
 import { FloatingWindow } from "../utils/floatingWindow";

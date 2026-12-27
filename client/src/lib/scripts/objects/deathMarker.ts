@@ -1,7 +1,7 @@
-import { ObjectCategory, ZIndexes } from "$common/constants";
-import { type BadgeDefinition } from "$common/definitions/badges";
-import { type ObjectsNetData } from "$common/utils/objectsSerializations";
-import { Vec, type Vector } from "$common/utils/vector";
+import { ObjectCategory, ZIndexes } from "#common/constants";
+import { type BadgeDefinition } from "#common/definitions/badges";
+import { type ObjectsNetData } from "#common/utils/objectsSerializations";
+import { Vec, type Vector } from "#common/utils/vector";
 import { Text, type Container } from "pixi.js";
 import { Game } from "../game";
 import { UIManager } from "../managers/uiManager";
@@ -10,7 +10,7 @@ import { DebugRenderer } from "../utils/debugRenderer";
 import { SuroiSprite, toPixiCoords } from "../utils/pixi";
 import { type Tween } from "../utils/tween";
 import { GameObject } from "./gameObject";
-import { getBadgeIdString } from "$common/definitions/emotes";
+import { getBadgeIdString } from "#common/definitions/emotes";
 
 export class DeathMarker extends GameObject.derive(ObjectCategory.DeathMarker) {
     playerName!: string;

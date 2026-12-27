@@ -1,10 +1,10 @@
-import { GameConstants, Layer, ZIndexes } from "$common/constants";
-import { type ExplosionDefinition } from "$common/definitions/explosions";
-import { adjacentOrEqualLayer } from "$common/utils/layer";
-import { EaseFunctions } from "$common/utils/math";
-import { randomFloat, randomPointInsideCircle } from "$common/utils/random";
-import { FloorTypes } from "$common/utils/terrain";
-import { Vec, type Vector } from "$common/utils/vector";
+import { GameConstants, Layer, ZIndexes } from "#common/constants";
+import { type ExplosionDefinition } from "#common/definitions/explosions";
+import { adjacentOrEqualLayer } from "#common/utils/layer";
+import { EaseFunctions } from "#common/utils/math";
+import { randomFloat, randomPointInsideCircle } from "#common/utils/random";
+import { FloorTypes } from "#common/utils/terrain";
+import { Vec, type Vector } from "#common/utils/vector";
 import { isMobile } from "pixi.js";
 import { GameConsole } from "../console/gameConsole";
 import { Game } from "../game";

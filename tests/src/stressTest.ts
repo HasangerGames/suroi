@@ -1,16 +1,16 @@
-import { PacketDataIn, PacketDataOut, PacketType } from "$common/packets/packet";
+import { PacketDataIn, PacketDataOut, PacketType } from "#common/packets/packet";
 import { WebSocket, type MessageEvent } from "ws";
-import { GameConstants, InputActions, ObjectCategory } from "../../common/src/constants";
-import { EmoteCategory, Emotes, type EmoteDefinition } from "../../common/src/definitions/emotes";
-import { Skins, type SkinDefinition } from "../../common/src/definitions/items/skins";
-import { InputPacket, areDifferent, type InputAction, type InputData } from "../../common/src/packets/inputPacket";
-import { JoinPacket } from "../../common/src/packets/joinPacket";
-import { PacketStream } from "../../common/src/packets/packetStream";
-import { Geometry, π, τ } from "../../common/src/utils/math";
-import { DefinitionType, type ReferenceTo } from "../../common/src/utils/objectDefinitions";
-import { type FullData } from "../../common/src/utils/objectsSerializations";
-import { pickRandomInArray, random, randomBoolean, randomFloat, randomSign } from "../../common/src/utils/random";
-import { Vec, type Vector } from "../../common/src/utils/vector";
+import { GameConstants, InputActions, ObjectCategory } from "#common/constants";
+import { EmoteCategory, Emotes, type EmoteDefinition } from "#common/definitions/emotes";
+import { Skins, type SkinDefinition } from "#common/definitions/items/skins";
+import { InputPacket, areDifferent, type InputAction, type InputData } from "#common/packets/inputPacket";
+import { JoinPacket } from "#common/packets/joinPacket";
+import { PacketStream } from "#common/packets/packetStream";
+import { Geometry, π, τ } from "#common/utils/math";
+import { DefinitionType, type ReferenceTo } from "#common/utils/objectDefinitions";
+import { type FullData } from "#common/utils/objectsSerializations";
+import { pickRandomInArray, random, randomBoolean, randomFloat, randomSign } from "#common/utils/random";
+import { Vec, type Vector } from "#common/utils/vector";
 
 console.log("start");
 

@@ -1,9 +1,9 @@
 import $ from "jquery";
 import { Graphics } from "pixi.js";
-import { GasState } from "$common/constants";
-import { type UpdateDataOut } from "$common/packets/updatePacket";
-import { Numeric } from "$common/utils/math";
-import { Vec, type Vector } from "$common/utils/vector";
+import { GasState } from "#common/constants";
+import { type UpdateDataOut } from "#common/packets/updatePacket";
+import { Numeric } from "#common/utils/math";
+import { Vec, type Vector } from "#common/utils/vector";
 import { Game } from "../game";
 import { Config } from "../utils/config";
 import { GAS_COLOR } from "../utils/constants";

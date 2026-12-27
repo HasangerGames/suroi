@@ -1,9 +1,9 @@
-import { Layer, ObjectCategory, ZIndexes } from "$common/constants";
-import { Numeric } from "$common/utils/math";
-import { type ObjectsNetData } from "$common/utils/objectsSerializations";
-import { randomFloat, randomPointInsideCircle } from "$common/utils/random";
-import { FloorNames, FloorTypes } from "$common/utils/terrain";
-import { Vec, type Vector } from "$common/utils/vector";
+import { Layer, ObjectCategory, ZIndexes } from "#common/constants";
+import { Numeric } from "#common/utils/math";
+import { type ObjectsNetData } from "#common/utils/objectsSerializations";
+import { randomFloat, randomPointInsideCircle } from "#common/utils/random";
+import { FloorNames, FloorTypes } from "#common/utils/terrain";
+import { Vec, type Vector } from "#common/utils/vector";
 import { Game } from "../game";
 import { MapManager } from "../managers/mapManager";
 import { ParticleManager } from "../managers/particleManager";

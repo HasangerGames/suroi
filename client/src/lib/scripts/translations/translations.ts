@@ -1,6 +1,6 @@
-import { Badges } from "$common/definitions/badges";
-import { Emotes } from "$common/definitions/emotes";
-import { Loots } from "$common/definitions/loots";
+import { Badges } from "#common/definitions/badges";
+import { Emotes } from "#common/definitions/emotes";
+import { Loots } from "#common/definitions/loots";
 import type { TranslationManifest } from "../../../../vite/plugins/translations-plugin";
 import type { TranslationKeys } from "./typings";
 

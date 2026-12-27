@@ -1,16 +1,16 @@
 import $ from "jquery";
 import nipplejs from "nipplejs";
 import { isMobile } from "pixi.js";
-import { GameConstants, InputActions } from "$common/constants";
-import { PerkIds } from "$common/definitions/items/perks";
-import { Scopes } from "$common/definitions/items/scopes";
-import { type ThrowableDefinition, Throwables } from "$common/definitions/items/throwables";
-import { type WeaponDefinition } from "$common/definitions/loots";
-import { areDifferent, type InputAction, type InputData, InputPacket, type SimpleInputActions } from "$common/packets/inputPacket";
-import { PacketType } from "$common/packets/packet";
-import { Geometry, Numeric } from "$common/utils/math";
-import { DefinitionType, type ItemDefinition } from "$common/utils/objectDefinitions";
-import { Vec } from "$common/utils/vector";
+import { GameConstants, InputActions } from "#common/constants";
+import { PerkIds } from "#common/definitions/items/perks";
+import { Scopes } from "#common/definitions/items/scopes";
+import { type ThrowableDefinition, Throwables } from "#common/definitions/items/throwables";
+import { type WeaponDefinition } from "#common/definitions/loots";
+import { areDifferent, type InputAction, type InputData, InputPacket, type SimpleInputActions } from "#common/packets/inputPacket";
+import { PacketType } from "#common/packets/packet";
+import { Geometry, Numeric } from "#common/utils/math";
+import { DefinitionType, type ItemDefinition } from "#common/utils/objectDefinitions";
+import { Vec } from "#common/utils/vector";
 import { GameConsole, type GameSettings, type PossibleError } from "../console/gameConsole";
 import { defaultBinds } from "../console/variables";
 import { Game } from "../game";
@@ -357,7 +357,7 @@ class InputManagerClass {
 
             this._focusController.clear();
 
-        
+
             if (this.isMobile) {
                 this.movement.moving = false;
                 this.attacking = false;

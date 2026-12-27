@@ -1,6 +1,6 @@
-import { GameConstants, Layer } from "$common/constants";
-import { Geometry } from "$common/utils/math";
-import { Vec, type Vector } from "$common/utils/vector";
+import { GameConstants, Layer } from "#common/constants";
+import { Geometry } from "#common/utils/math";
+import { Vec, type Vector } from "#common/utils/vector";
 import { Game } from "../game";
 import { CameraManager } from "../managers/cameraManager";
 import { SoundManager, type GameSound } from "../managers/soundManager";

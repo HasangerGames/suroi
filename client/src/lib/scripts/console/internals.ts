@@ -1,4 +1,4 @@
-import { Stack } from "$common/utils/misc";
+import { Stack } from "#common/utils/misc";
 import { GameConsole } from "./gameConsole";
 
 /**

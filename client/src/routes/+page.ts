@@ -1,4 +1,4 @@
-import { type GameInfo, GamesApiResponse } from "$common/schemas/api/games";
+import { type GameInfo, GamesApiResponse } from "#common/schemas/api/games";
 import { randomBackground } from "#lib/scripts/data/backgrounds";
 import { randomMarqueeText } from "#lib/scripts/data/marqueeTexts";
 import { Config } from "#lib/scripts/utils/config";

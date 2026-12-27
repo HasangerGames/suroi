@@ -1,11 +1,11 @@
-import type { BaseBulletDefinition } from "$common/utils/baseBullet";
-import { Explosions } from "../../common/src/definitions/explosions";
-import { Loots } from "../../common/src/definitions/loots";
-import { type Animated, type SyncedParticleDefinition, type ValueSpecifier } from "../../common/src/definitions/syncedParticles";
-import { HitboxType, type Hitbox } from "../../common/src/utils/hitbox";
-import { type EaseFunctions } from "../../common/src/utils/math";
-import { NullString, type InventoryItemDefinition, type ObjectDefinition, type ObjectDefinitions, type ReferenceOrRandom, type WearerAttributes } from "../../common/src/utils/objectDefinitions";
-import { type Vector } from "../../common/src/utils/vector";
+import type { BaseBulletDefinition } from "#common/utils/baseBullet";
+import { Explosions } from "#common/definitions/explosions";
+import { Loots } from "#common/definitions/loots";
+import { type Animated, type SyncedParticleDefinition, type ValueSpecifier } from "#common/definitions/syncedParticles";
+import { HitboxType, type Hitbox } from "#common/utils/hitbox";
+import { type EaseFunctions } from "#common/utils/math";
+import { NullString, type InventoryItemDefinition, type ObjectDefinition, type ObjectDefinitions, type ReferenceOrRandom, type WearerAttributes } from "#common/utils/objectDefinitions";
+import { type Vector } from "#common/utils/vector";
 import { LootTables } from "../../server/src/data/lootTables";
 import type { WeightedItem } from "../../server/src/utils/lootHelpers";
 

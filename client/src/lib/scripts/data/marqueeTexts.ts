@@ -1,4 +1,4 @@
-import { pickRandomInArray } from "$common/utils/random";
+import { pickRandomInArray } from "#common/utils/random";
 import pkg from "../../../../../package.json";
 
 export function randomMarqueeText(): string {

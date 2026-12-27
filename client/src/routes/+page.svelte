@@ -3,11 +3,11 @@
   import { invalidate } from "$app/navigation";
   import { asset } from "$app/paths";
   import { page } from "$app/state";
-  import { GameConstants } from "$common/constants";
-  import { getBadgeIdString, isEmoteBadge } from "$common/definitions/emotes";
-  import { GameModes } from "$common/definitions/gameModes";
-  import { GameMode, TeamMode } from "$common/schemas/misc";
-  import { CustomTeamMessages } from "$common/typings";
+  import { GameConstants } from "#common/constants";
+  import { getBadgeIdString, isEmoteBadge } from "#common/definitions/emotes";
+  import { GameModes } from "#common/definitions/gameModes";
+  import { GameMode, TeamMode } from "#common/schemas/misc";
+  import { CustomTeamMessages } from "#common/typings";
   import Icon from "#lib/components/Icon.svelte";
   import Nav from "#lib/components/Nav.svelte";
   import Skin from "#lib/components/Skin.svelte";

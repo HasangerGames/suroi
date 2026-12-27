@@ -1,6 +1,6 @@
-import { Perks, type PerkDefinition } from "$common/definitions/items/perks";
-import { removeFrom } from "$common/utils/misc";
-import type { ReferenceTo, ReifiableDef } from "$common/utils/objectDefinitions";
+import { Perks, type PerkDefinition } from "#common/definitions/items/perks";
+import { removeFrom } from "#common/utils/misc";
+import type { ReferenceTo, ReifiableDef } from "#common/utils/objectDefinitions";
 
 class PerkManagerClass {
     perks: PerkDefinition[] = [];

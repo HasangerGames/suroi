@@ -1,6 +1,6 @@
 import { Application, Assets, ColorMatrixFilter, Container, loadTextures, RendererType, Spritesheet, Texture, WebGLRenderer } from "pixi.js";
-import { GameModes } from "$common/definitions/gameModes";
-import { GameMode } from "$common/schemas/misc";
+import { GameModes } from "#common/definitions/gameModes";
+import { GameMode } from "#common/schemas/misc";
 import type { ImageSpritesheetImporter } from "../../../../vite/plugins/image-spritesheet-plugin";
 import { MenuUi } from "../../../routes/+page.svelte";
 import { GameConsole } from "../console/gameConsole";

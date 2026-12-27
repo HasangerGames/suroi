@@ -8,16 +8,16 @@
  */
 
 import { Rectangle, Sprite } from "pixi.js";
-import { GameConstants, InputActions, SpectateActions } from "$common/constants";
-import { type HealingItemDefinition, HealingItems } from "$common/definitions/items/healingItems";
-import { type ScopeDefinition, Scopes } from "$common/definitions/items/scopes";
-import { Throwables } from "$common/definitions/items/throwables";
-import { Loots } from "$common/definitions/loots";
-import { type InputAction } from "$common/packets/inputPacket";
-import { SpectatePacket } from "$common/packets/spectatePacket";
-import { Numeric } from "$common/utils/math";
-import { handleResult, type Result } from "$common/utils/misc";
-import { DefinitionType, type ReferenceTo } from "$common/utils/objectDefinitions";
+import { GameConstants, InputActions, SpectateActions } from "#common/constants";
+import { type HealingItemDefinition, HealingItems } from "#common/definitions/items/healingItems";
+import { type ScopeDefinition, Scopes } from "#common/definitions/items/scopes";
+import { Throwables } from "#common/definitions/items/throwables";
+import { Loots } from "#common/definitions/loots";
+import { type InputAction } from "#common/packets/inputPacket";
+import { SpectatePacket } from "#common/packets/spectatePacket";
+import { Numeric } from "#common/utils/math";
+import { handleResult, type Result } from "#common/utils/misc";
+import { DefinitionType, type ReferenceTo } from "#common/utils/objectDefinitions";
 import { Game } from "../game";
 import { CameraManager } from "../managers/cameraManager";
 import { EmoteWheelManager, MapPingWheelManager } from "../managers/emoteWheelManager";

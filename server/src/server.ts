@@ -1,9 +1,9 @@
 import Cluster from "node:cluster";
 import { BunRequest } from "bun";
 import os from "os";
-import { GameConstants } from "$common/constants";
-import { GameMode, TeamMode } from "$common/schemas/misc";
-import { PunishmentMessage } from "$common/typings";
+import { GameConstants } from "#common/constants";
+import { GameMode, TeamMode } from "#common/schemas/misc";
+import { PunishmentMessage } from "#common/typings";
 import { version } from "../../package.json";
 import { MapName } from "./data/maps";
 import { GameContainer, GameManager } from "./gameManager";

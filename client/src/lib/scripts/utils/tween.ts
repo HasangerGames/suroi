@@ -1,4 +1,4 @@
-import { Numeric } from "$common/utils/math";
+import { Numeric } from "#common/utils/math";
 import { Container } from "pixi.js";
 import { Game } from "../game";
 

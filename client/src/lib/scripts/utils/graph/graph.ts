@@ -2,9 +2,9 @@
 // Used and edited with permission
 // https://github.com/leia-uwu/Boom2D/blob/b4914253c4d0a503e45cc307beadfd3444453d2a/client/src/game/ui/graph.ts
 
-import { Numeric } from "$common/utils/math";
-import { type DeepPartial, mergeDeep } from "$common/utils/misc";
-import type { Vector } from "$common/utils/vector";
+import { Numeric } from "#common/utils/math";
+import { type DeepPartial, mergeDeep } from "#common/utils/misc";
+import type { Vector } from "#common/utils/vector";
 import { BitmapText, type CanvasTextOptions, type ColorSource, Container, type FillStyle, Graphics, type StrokeStyle, type TextOptions, type TextStyleOptions } from "pixi.js";
 
 export const defaultLabelTextOptions: TextOptions = {

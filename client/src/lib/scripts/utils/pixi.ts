@@ -1,5 +1,5 @@
-import { type Hitbox, HitboxType } from "$common/utils/hitbox";
-import { Vec, type Vector } from "$common/utils/vector";
+import { type Hitbox, HitboxType } from "#common/utils/hitbox";
+import { Vec, type Vector } from "#common/utils/vector";
 import { type ColorSource, Graphics, Sprite } from "pixi.js";
 import { PixiManager } from "../managers/pixiManager";
 import { PIXI_SCALE } from "./constants";

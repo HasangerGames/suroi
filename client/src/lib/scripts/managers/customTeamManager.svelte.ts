@@ -1,5 +1,5 @@
 import { Color } from "pixi.js";
-import { type CustomTeamMessage, CustomTeamMessages, type CustomTeamPlayerInfo } from "$common/typings";
+import { type CustomTeamMessage, CustomTeamMessages, type CustomTeamPlayerInfo } from "#common/typings";
 import { MenuUi } from "../../../routes/+page.svelte";
 import { LegacyBridge } from "../utils/legacyBridge";
 

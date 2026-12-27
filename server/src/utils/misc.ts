@@ -1,11 +1,11 @@
 import { memoryUsage } from "bun:jsc";
-import { GameConstants } from "$common/constants";
-import { GameModes } from "$common/definitions/gameModes";
-import { GameMode } from "$common/schemas/misc";
-import { halfπ, τ } from "$common/utils/math";
-import { type ObjectDefinition, ReferenceOrNull, ReferenceOrRandom } from "$common/utils/objectDefinitions";
-import { weightedRandom } from "$common/utils/random";
-import { Vec, type Vector } from "$common/utils/vector";
+import { GameConstants } from "#common/constants";
+import { GameModes } from "#common/definitions/gameModes";
+import { GameMode } from "#common/schemas/misc";
+import { halfπ, τ } from "#common/utils/math";
+import { type ObjectDefinition, ReferenceOrNull, ReferenceOrRandom } from "#common/utils/objectDefinitions";
+import { weightedRandom } from "#common/utils/random";
+import { Vec, type Vector } from "#common/utils/vector";
 import { MapName, Maps } from "../data/maps";
 import { Game } from "../game";
 import { Config } from "../utils/config";

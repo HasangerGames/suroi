@@ -1,10 +1,10 @@
 import { Color, type ColorSource, Container, Graphics } from "pixi.js";
-import { InputActions } from "$common/constants.js";
-import { type EmoteDefinition, Emotes } from "$common/definitions/emotes.js";
-import { MapPings } from "$common/definitions/mapPings.js";
-import { TAU } from "$common/utils/math.js";
-import type { ReferenceTo } from "$common/utils/objectDefinitions";
-import { Vec, type Vector } from "$common/utils/vector.js";
+import { InputActions } from "#common/constants.js";
+import { type EmoteDefinition, Emotes } from "#common/definitions/emotes.js";
+import { MapPings } from "#common/definitions/mapPings.js";
+import { TAU } from "#common/utils/math.js";
+import type { ReferenceTo } from "#common/utils/objectDefinitions";
+import { Vec, type Vector } from "#common/utils/vector.js";
 import { GameConsole } from "../console/gameConsole";
 import { PIXI_SCALE } from "../utils/constants";
 import { SuroiSprite } from "../utils/pixi";

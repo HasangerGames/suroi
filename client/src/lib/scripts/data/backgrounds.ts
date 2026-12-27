@@ -1,4 +1,4 @@
-import { pickRandomInArray } from "$common/utils/random";
+import { pickRandomInArray } from "#common/utils/random";
 
 const backgrounds: [string, string][] = [
     ["bridge_duel_precisederp.png", "@PreciseDerp"],
