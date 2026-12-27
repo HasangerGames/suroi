@@ -84,7 +84,7 @@ if (Cluster.isPrimary && require.main === module) {
                     .toArray();
                 return Response.json(response, corsHeaders);
             },
-            "/api/game/new/:gameMode/:teamMode": async(req: BunRequest) => {
+          "/api/game/new/:gameMode/:teamMode": async (req, res) => {
                 const gameMode = GameMode.safeParse(req.params.gameMode);
                 const teamMode = TeamMode.safeParse(req.params.teamMode);
                 if (!gameMode.success || !teamMode.success) {

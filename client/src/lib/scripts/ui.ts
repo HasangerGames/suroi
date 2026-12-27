@@ -14,7 +14,7 @@ import { type SkinDefinition, Skins } from "$common/definitions/items/skins";
 import { SpectatePacket } from "$common/packets/spectatePacket";
 import { ExtendedMap } from "$common/utils/misc";
 import { DefinitionType, type ReferenceTo, type ReifiableDef } from "$common/utils/objectDefinitions";
-import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
+import { gameUi } from "#lib/legacy/GameUi.svelte.ts";
 import { MenuUi } from "../../routes/+page.svelte";
 import { GameConsole } from "./console/gameConsole";
 import { type CVarTypeMapping, defaultClientCVars } from "./console/variables";

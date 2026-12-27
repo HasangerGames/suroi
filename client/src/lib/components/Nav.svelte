@@ -1,8 +1,8 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import NavItem from "$lib/components/NavItem.svelte";
-  import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
-  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
+  import NavItem from "#lib/components/NavItem.svelte";
+  import { gameUi } from "#lib/legacy/GameUi.svelte.ts";
+  import { getTranslationContext, type TranslationData } from "#lib/scripts/translations/translations";
   import { fade } from "svelte/transition";
 
   const translate = getTranslationContext(page.data as TranslationData);

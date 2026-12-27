@@ -12,9 +12,9 @@
   import { Loots } from "$common/definitions/loots";
   import { DuelSetupPacket } from "$common/packets/duelSetupPacket";
   import { DefinitionType, type ItemDefinition } from "$common/utils/objectDefinitions";
-  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
-  import type { TranslationKeys } from "$lib/scripts/translations/typings";
-  import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
+  import { getTranslationContext, type TranslationData } from "#lib/scripts/translations/translations";
+  import type { TranslationKeys } from "#lib/scripts/translations/typings";
+  import { LegacyBridge } from "#lib/scripts/utils/legacyBridge";
   import { gameUi } from "../../legacy/GameUi.svelte.ts";
   import Icon from "../Icon.svelte";
 

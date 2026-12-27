@@ -8,23 +8,23 @@
   import { GameModes } from "$common/definitions/gameModes";
   import { GameMode, TeamMode } from "$common/schemas/misc";
   import { CustomTeamMessages } from "$common/typings";
-  import Icon from "$lib/components/Icon.svelte";
-  import Nav from "$lib/components/Nav.svelte";
-  import Skin from "$lib/components/Skin.svelte";
-  import GameUi from "$lib/legacy/GameUi.svelte";
-  import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
-  import { randomMarqueeText } from "$lib/scripts/data/marqueeTexts";
-  import { CustomTeamManager } from "$lib/scripts/managers/customTeamManager.svelte";
-  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
-  import { Config } from "$lib/scripts/utils/config";
-  import { APP_VERSION } from "$lib/scripts/utils/constants";
-  import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
-  import { humanDate, millisToTime } from "$lib/scripts/utils/misc";
+  import Icon from "#lib/components/Icon.svelte";
+  import Nav from "#lib/components/Nav.svelte";
+  import Skin from "#lib/components/Skin.svelte";
+  import GameUi from "#lib/legacy/GameUi.svelte";
+  import { gameUi } from "#lib/legacy/GameUi.svelte.ts";
+  import { randomMarqueeText } from "#lib/scripts/data/marqueeTexts";
+  import { CustomTeamManager } from "#lib/scripts/managers/customTeamManager.svelte";
+  import { getTranslationContext, type TranslationData } from "#lib/scripts/translations/translations";
+  import { Config } from "#lib/scripts/utils/config";
+  import { APP_VERSION } from "#lib/scripts/utils/constants";
+  import { LegacyBridge } from "#lib/scripts/utils/legacyBridge";
+  import { humanDate, millisToTime } from "#lib/scripts/utils/misc";
   import { Color, isWebGLSupported } from "pixi.js";
   import { innerHeight, innerWidth } from "svelte/reactivity/window";
   import { fade, slide } from "svelte/transition";
   import type { TranslationsManifest } from "../../vite/plugins/translations-plugin";
-  import type { TranslationKeys } from "$lib/scripts/translations/typings";
+  import type { TranslationKeys } from "#lib/scripts/translations/typings";
 
   export const MenuUi = new (class MenuUi {
     state = $state<"menu" | "connecting" | "inGame">("menu");

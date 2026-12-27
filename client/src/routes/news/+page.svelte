@@ -4,9 +4,9 @@
   import { humanDate } from "../../lib/scripts/utils/misc";
   import Pagination from "./Pagination.svelte";
   import { asset } from "$app/paths";
-  import Nav from "$lib/components/Nav.svelte";
-  import Icon from "$lib/components/Icon.svelte";
-  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
+  import Nav from "#lib/components/Nav.svelte";
+  import Icon from "#lib/components/Icon.svelte";
+  import { getTranslationContext, type TranslationData } from "#lib/scripts/translations/translations";
   import { page } from "$app/state";
 
   const translate = getTranslationContext(page.data as TranslationData);

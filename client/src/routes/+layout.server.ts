@@ -1,7 +1,7 @@
-import { randomBackground } from "$lib/scripts/data/backgrounds";
-import { randomMarqueeText } from "$lib/scripts/data/marqueeTexts";
-import type { TranslationMap } from "$lib/scripts/translations/translations";
-import { DEFAULT_LANGUAGE } from "$lib/scripts/utils/constants";
+import { randomBackground } from "#lib/scripts/data/backgrounds";
+import { randomMarqueeText } from "#lib/scripts/data/marqueeTexts";
+import type { TranslationMap } from "#lib/scripts/translations/translations";
+import { DEFAULT_LANGUAGE } from "#lib/scripts/utils/constants";
 import type { TranslationManifest } from "../../vite/plugins/translations-plugin";
 import type { LayoutServerLoad } from "./$types";
 

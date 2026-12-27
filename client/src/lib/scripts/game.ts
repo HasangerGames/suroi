@@ -27,7 +27,7 @@ import { ObjectPool } from "$common/utils/objectPool";
 import { type ObjectsNetData } from "$common/utils/objectsSerializations";
 import { random, randomFloat, randomRotation, randomVector } from "$common/utils/random";
 import { Vec, type Vector } from "$common/utils/vector";
-import { gameUi } from "$lib/legacy/GameUi.svelte.ts";
+import { gameUi } from "#lib/legacy/GameUi.svelte.ts";
 import { colord } from "colord";
 import $ from "jquery";
 import { Color, Container } from "pixi.js";

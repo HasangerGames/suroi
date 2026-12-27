@@ -1,12 +1,12 @@
 <script lang="ts">
   import { asset } from "$app/paths";
   import { page } from "$app/state";
-  import Icon from "$lib/components/Icon.svelte";
-  import DuelSetupUi from "$lib/components/ui/DuelSetupUi.svelte";
-  import { CustomTeamManager } from "$lib/scripts/managers/customTeamManager.svelte";
-  import { getTranslationContext, type TranslationData } from "$lib/scripts/translations/translations";
-  import { LegacyBridge } from "$lib/scripts/utils/legacyBridge";
-  import { requestFullscreen } from "$lib/scripts/utils/misc";
+  import Icon from "#lib/components/Icon.svelte";
+  import DuelSetupUi from "#lib/components/ui/DuelSetupUi.svelte";
+  import { CustomTeamManager } from "#lib/scripts/managers/customTeamManager.svelte";
+  import { getTranslationContext, type TranslationData } from "#lib/scripts/translations/translations";
+  import { LegacyBridge } from "#lib/scripts/utils/legacyBridge";
+  import { requestFullscreen } from "#lib/scripts/utils/misc";
   import { onMount } from "svelte";
   import { gameUi } from "./GameUi.svelte.ts";
 
@@ -14,7 +14,7 @@
   LegacyBridge.translate = translate;
 
   onMount(async() => {
-    const { Game } = await import("$lib/scripts/game");
+    const { Game } = await import("#lib/scripts/game");
     if (!Game.initialized) {
       await Game.init();
     }

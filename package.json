@@ -3,7 +3,7 @@
   "version": "0.30.7",
   "description": "An open-source 2D battle royale game inspired by surviv.io.",
   "scripts": {
-    "build:client": "cd client && bun build:client",
+    "build:client": "cd client && bun run build",
     "start": "cd server && bun .",
     "dev": "bun -F '*' dev",
     "dev:client": "cd client && bun dev",

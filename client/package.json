@@ -10,35 +10,40 @@
 		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
 		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
 	},
+	"imports": {
+		"#lib": "./src/lib/index.js",
+		"#lib/*": "./src/lib/*"
+	},
 	"devDependencies": {
-		"@sveltejs/adapter-auto": "^7.0.1",
-		"@sveltejs/kit": "^2.70.1",
-		"@tailwindcss/vite": "^4.3.0",
+		"@sveltejs/adapter-auto": "^10.0.0",
+		"@sveltejs/kit": "^3.7.0",
+		"@tailwindcss/vite": "^4.3.5",
 		"@types/jquery": "^4.0.1",
-		"@types/node": "^26.1.0",
-		"sass-embedded": "^1.100.0",
-		"svelte": "^5.56.8",
-		"svelte-check": "^4.6.0",
-		"tailwindcss": "^4.3.0",
-		"typescript": "^7.0.2",
-		"vite": "^8.0.16"
+		"@types/node": "^26.6.12",
+		"sass-embedded": "^1.109.0",
+		"svelte": "^5.63.0",
+		"svelte-check": "^4.8.2",
+		"tailwindcss": "^4.3.5",
+		"typescript": "^7.1.2",
+		"vite": "^8.4.6"
 	},
 	"dependencies": {
-		"@pixi/sound": "^6.0.1",
+		"@pixi/sound": "^6.2.0",
+		"@sveltejs/adapter-node": "^6.0.8",
 		"@sveltejs/enhanced-img": "^0.11.0",
-		"@sveltejs/vite-plugin-svelte": "^7.2.0",
-		"colord": "^2.9.3",
+		"@sveltejs/vite-plugin-svelte": "^7.4.0",
+		"colord": "^2.14.1",
 		"front-matter": "^4.0.2",
 		"hjson": "^3.2.2",
-		"jquery": "^4.0.0",
-		"lucide-static": "^1.26.0",
-		"marked": "^18.0.5",
+		"jquery": "^4.1.0",
+		"lucide-static": "^1.96.0",
+		"marked": "^18.4.4",
 		"nipplejs": "^1.0.4",
 		"pixi-filters": "^6.1.5",
-		"pixi.js": "^8.19.0",
-		"simple-icons": "^16.27.0",
-		"spritesheetc": "../../spritesheetc",
-		"ws": "^8.21.1",
-		"zod": "^4.4.3"
+		"pixi.js": "^8.24.0",
+		"simple-icons": "^16.41.0",
+		"spritesheetc": "^1.0.0-alpha5",
+		"ws": "^8.23.4",
+		"zod": "^4.6.7"
 	}
 }
