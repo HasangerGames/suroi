@@ -64,9 +64,14 @@ To build the client for production, run this command in the project root:
 bun build:client
 ```
 
+To start the client, run this command:
+```sh
+bun start:client
+```
+
 To start the game server, run this command:
 ```sh
-bun start
+bun start:server
 ```
 
 Production builds are served using [NGINX](https://nginx.org). Visit [the wiki](https://github.com/HasangerGames/suroi/wiki/Self%E2%80%90hosting) for details on how to self-host.
