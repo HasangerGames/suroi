@@ -108,7 +108,7 @@ export class GameManager {
     newGame(map: MapName, teamMode: TeamMode, creatorIp: string): Promise<GameContainer | undefined> {
         return new Promise<GameContainer | undefined>(resolve => {
             if (
-                this.games.size >= Config.maxGames
+                (Config.maxGames !== undefined && this.games.size >= Config.maxGames)
                 || this.availablePorts.length === 0
                 || this.gamesPerIp?.isLimited(creatorIp)
             ) {
@@ -118,7 +118,7 @@ export class GameManager {
             const id = randomId(6);
             const port = this.availablePorts.splice(random(0, this.availablePorts.length - 1), 1)[0];
             serverLog(`Creating new game with ID ${id}`);
-            this.games.set(id, new GameContainer(this, id, port, map, teamMode, resolve));
+            this.games.set(id, new GameContainer(this, id, port, map, teamMode, creatorIp, resolve));
         });
     }
 
