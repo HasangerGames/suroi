@@ -8,7 +8,7 @@
   "exclude": ["node_modules"],
   "compilerOptions": {
     "paths": {
-      "#common/*": ["#/common/src/*"]
+      "#common/*": ["./common/src/*"]
     }
   }
 }
