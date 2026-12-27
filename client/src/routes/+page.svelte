@@ -311,8 +311,13 @@
 
         {#each data.games as game (game.id)}
           <label style={gameModeStyle(game.gameMode)} transition:slide>
-            <!-- FIXME hard coded join window -->
-            <input type="radio" bind:group={MenuUi.selectedGameId} value={game.id} class="sr-only" />
+            <input
+              type="radio"
+              bind:group={MenuUi.selectedGameId}
+              value={game.id}
+              class="sr-only"
+              disabled={!game.allowJoin}
+            />
 
             {@render gameIcons(game.gameMode, game.teamMode, game.region!)}
 

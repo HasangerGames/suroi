@@ -9,6 +9,8 @@ export const GameInfo = z.object({
     region: z.string().optional(),
     playerCount: z.number(),
     startedTime: z.number(),
+    allowJoin: z.boolean(),
+    // creatorId: z.string(),
     ping: z.number().optional()
 });
 export type GameInfo = z.infer<typeof GameInfo>;

@@ -23,6 +23,7 @@ export class GameContainer {
     readonly port: number;
     readonly map: string;
     readonly teamMode: TeamMode;
+    // readonly creatorId: string;
 
     private _data: GameData = {
         aliveCount: 0,
@@ -42,7 +43,9 @@ export class GameContainer {
             gameMode: modeFromMap(this.map),
             teamMode: this.teamMode,
             playerCount: this._data.aliveCount,
-            startedTime: this._data.startedTime
+            startedTime: this._data.startedTime,
+            allowJoin: this._data.allowJoin
+            // creatorId: this.creatorId
         };
     }
 
@@ -61,6 +64,12 @@ export class GameContainer {
         this.teamMode = teamMode;
 
         gameManager.gamesPerIp?.increment(creatorIp);
+        // if (!gameManager.idToIp.has(creatorIp)) {
+        //     this.creatorId = crypto.randomUUID();
+        //     gameManager.idToIp.set(creatorIp, this.creatorId);
+        // } else {
+        //     this.creatorId = gameManager.idToIp.get(creatorIp)!;
+        // }
 
         this.worker = Cluster.fork({ id, port, map, teamMode });
 
@@ -84,6 +93,7 @@ export class GameManager {
     readonly games = new Map<string, GameContainer>();
     readonly availablePorts: number[];
     readonly gamesPerIp?: RateLimiter;
+    // readonly idToIp = new Map<string, string>();
 
     constructor() {
         const [minPort, maxPort] = Config.gamePortRange;
@@ -94,7 +104,7 @@ export class GameManager {
         }
 
         if (Config.maxGamesPerIp !== undefined) {
-            this.gamesPerIp = new RateLimiter(Config.maxGamesPerIp);
+            this.gamesPerIp = new RateLimiter(Config.maxGamesPerIp - 1);
         }
     }
 
