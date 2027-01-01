@@ -54,6 +54,8 @@ public/img/game/decals/shed_ceiling_snow_decal
 public/img/game/decals/snow_decal
 public/img/game/decals/snow_decal_container
 
+public/img/game/loot/firework_rocket.svg
+
 public/img/game/obstacles/aegis_crate
 public/img/game/obstacles/aegis_golden_case
 public/img/game/obstacles/airdrop_crate
