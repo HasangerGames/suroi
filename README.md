@@ -70,3 +70,8 @@ bun start
 ```
 
 Production builds are served using [NGINX](https://nginx.org). Visit [the wiki](https://github.com/HasangerGames/suroi/wiki/Self%E2%80%90hosting) for details on how to self-host.
+
+## AI/LLM policy
+This is a human project, not an AI project. Usage of LLMs in this project's development is kept to a minimum. As such, **no pull requests or contributions containing LLM-generated code will be accepted under any circumstances.**
+
+Need a code editor that doesn't shove AI in your face? Check out the [Gram code editor](https://gram-editor.com/) (not sponsored, I just think it's an awesome project).
