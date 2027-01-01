@@ -2238,7 +2238,7 @@ export const Guns = new InventoryItemDefinitions<GunDefinition>(([
         shotsPerReload: 2,
         fireDelay: 250,
         switchDelay: 250,
-        speedMultiplier: 0.8,
+        speedMultiplier: 0.84,
         recoilMultiplier: 0.5,
         recoilDuration: 550,
         bulletCount: 7,
