@@ -99,7 +99,8 @@ export const Emotes = new ObjectDefinitions<EmoteDefinition>([
             "Weary Face",
             "Pensive Face",
             "Zipper Mouth Face",
-            "Zombie Face"
+            "Zombie Face",
+            "Still Life"
         ],
         [EmoteCategory.Icons]: [
             "Suroi Logo",
